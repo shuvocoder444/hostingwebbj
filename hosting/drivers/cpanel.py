@@ -398,18 +398,21 @@ class CPanelDriver(BaseServerDriver):
         Services: 'cpaneld', 'webmaild', 'whostmgrd'
         Apps: 'FileManager_Home', 'Email_Accounts', 'Database_MySQL', 'Database_phpMyAdmin', etc.
         """
-        port = 2096 if service == 'webmaild' else 2083
-        default_direct = f"https://{self.host}:{port}/"
-        try:
-            params = {'user': username, 'service': service}
-            if app:
-                params['app'] = app
+        params = {'user': username, 'service': service}
+        if app:
+            params['app'] = app
 
-            res = self._call('create_user_session', params=params, timeout=5)
-            data = res.get('data', {})
-            return data.get('url') or default_direct
-        except Exception:
-            return default_direct
+        # Session creation is a server-side WHM API call. The previous 5 second
+        # timeout caused slow WHM responses to silently fall back to the plain
+        # cPanel login page, which does not authenticate the customer.
+        res = self._call('create_user_session', params=params, timeout=4)
+        data = res.get('data') or {}
+        url = data.get('url')
+        if not url:
+            raise ServerDriverError(
+                f"WHM did not return a cPanel session URL for account '{username}'"
+            )
+        return url
 
     def get_live_usage(self, username: str) -> dict:
         """

@@ -968,7 +968,16 @@ def service_sso_view(request, account_id, shortcut=None):
                 if sso_url:
                     return redirect(sso_url)
         except Exception as exc:
-            logger.warning("SSO session generation note for %s: %s. Using resilient direct port fallback.", account.username, exc)
+            logger.warning("SSO session generation note for %s: %s. Using resilient direct fallback.", account.username, exc)
+
+    # Browser-side auto-POST fallback if cPanel password is stored in DB
+    cpanel_pwd = account.get_account_password()
+    if cpanel_pwd and account.username:
+        return render(request, 'cpanel_autologin.html', {
+            'login_url': f"https://{target_host}:{port}/login/",
+            'username': account.username,
+            'password': cpanel_pwd,
+        })
 
     # Resilient direct cPanel / Webmail redirect fallback
     direct_url = f"https://{target_host}:{port}/"
