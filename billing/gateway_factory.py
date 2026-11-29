@@ -26,7 +26,7 @@ import requests
 from django.conf import settings
 
 from core.exceptions import PaymentGatewayError, InvalidIPNSignature
-from billing.models import Invoice
+from billing.models import Invoice, Transaction
 
 logger = logging.getLogger('billing')
 
@@ -356,9 +356,25 @@ class CryptomusGateway(BasePaymentGateway):
             raise PaymentGatewayError(f"Cryptomus error: {data.get('message', 'Unknown error')}", detail=data)
 
         result = data.get('result', {})
+        payment_id = result.get('uuid')
+        if not payment_id:
+            raise PaymentGatewayError('Cryptomus did not return a payment ID.')
+
+        # Persist the exact USD checkout quote. The exchange rate can change
+        # before the IPN arrives, so the callback must match this stored quote.
+        Transaction.objects.create(
+            invoice=invoice,
+            user=invoice.user,
+            gateway='cryptomus',
+            status=Transaction.Status.PENDING,
+            gateway_transaction_id=payment_id,
+            amount=Decimal(payload['amount']),
+            currency='USD',
+            gateway_response={'checkout': result, 'quoted_amount': payload['amount']},
+        )
         return {
             'payment_url': result.get('url'),
-            'payment_id': result.get('uuid'),
+            'payment_id': payment_id,
             'gateway': 'cryptomus',
         }
 

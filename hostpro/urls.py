@@ -48,29 +48,29 @@ def admin_only_view(view_func):
             return redirect('dashboard')
         return view_func(request, *args, **kwargs)
     return _wrapped_view
-from accounts.google_auth import (
-    google_login_redirect_view,
-    google_login_callback_view,
-    google_one_tap_login_view,
-)
-from django.contrib.sitemaps.views import sitemap
 from django.conf import settings
+from django.contrib.sitemaps.views import sitemap
 from django.http import HttpResponse
 
+from accounts.google_auth import (
+    google_login_callback_view,
+    google_login_redirect_view,
+    google_one_tap_login_view,
+)
 from core.cart_views import (
     ajax_domain_ai_generate_view,
     ajax_domain_bulk_search_view,
     ajax_domain_check_view,
+    cart_ajax_send_otp_view,
+    cart_ajax_verify_otp_view,
+    cart_apply_coupon_view,
     cart_checkout_view,
     cart_clear_view,
     cart_complete_order_view,
     cart_configure_view,
     cart_domain_view,
-    cart_ajax_send_otp_view,
-    cart_ajax_verify_otp_view,
-    cart_verify_checkout_otp_view,
-    cart_apply_coupon_view,
     cart_remove_coupon_view,
+    cart_verify_checkout_otp_view,
 )
 from core.page_views import (
     about_us_view,
@@ -91,7 +91,6 @@ from core.page_views import (
     terms_of_service_view,
 )
 from core.sitemaps import StaticViewSitemap
-from tickets.views import ticket_create_view, ticket_list_view, ticket_detail_view
 from core.views import (
     dashboard_view,
     landing_page_view,
@@ -100,7 +99,6 @@ from core.views import (
     order_hosting_view,
     pay_invoice_view,
     register_view,
-    verify_otp_view,
     resend_otp_view,
     service_change_password_view,
     service_detail_view,
@@ -109,7 +107,9 @@ from core.views import (
     service_request_cancellation_view,
     service_sso_view,
     set_currency_view,
+    verify_otp_view,
 )
+from tickets.views import ticket_create_view
 
 sitemaps = {
     'static': StaticViewSitemap,

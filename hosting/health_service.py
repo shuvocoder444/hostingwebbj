@@ -9,10 +9,11 @@ Performs comprehensive real-time checks on hosted domains:
 5. Overall Composite Health Score (0 - 100%)
 """
 
-import time
 import socket
 import ssl
-from datetime import datetime, timezone
+import time
+from datetime import UTC, datetime
+
 import requests
 import urllib3
 from django.core.cache import cache
@@ -50,7 +51,7 @@ class DomainHealthScanner:
     @classmethod
     def _run_audit(cls, domain: str, expected_ip: str | None = None) -> dict:
         start_ts = time.time()
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
 
         report = {
             'domain': domain,
@@ -118,7 +119,7 @@ class DomainHealthScanner:
             if resp.status_code in (200, 301, 302, 304, 307, 308):
                 report['http_ok'] = True
             content = resp.text[:50000].lower()
-        except Exception as e:
+        except Exception:
             # Fallback to plain HTTP if HTTPS failed
             try:
                 t0_http = time.time()
@@ -158,7 +159,7 @@ class DomainHealthScanner:
                         report['ssl_ok'] = True
                         expiry_str = cert['notAfter']
                         # Format: 'May 15 12:00:00 2027 GMT'
-                        expiry_dt = datetime.strptime(expiry_str, '%b %d %H:%M:%S %Y %Z').replace(tzinfo=timezone.utc)
+                        expiry_dt = datetime.strptime(expiry_str, '%b %d %H:%M:%S %Y %Z').replace(tzinfo=UTC)
                         report['ssl_expiry'] = expiry_dt.strftime('%b %d, %Y')
                         days_left = (expiry_dt - now).days
                         report['ssl_days_left'] = max(0, days_left)

@@ -1,0 +1,1 @@
+"""HostPro automated tests."""

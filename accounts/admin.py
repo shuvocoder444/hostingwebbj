@@ -5,9 +5,9 @@ from .models import User, ClientProfile, EmailOTP
 
 @admin.register(EmailOTP)
 class EmailOTPAdmin(admin.ModelAdmin):
-    list_display = ['email', 'otp_code', 'purpose', 'is_used', 'attempts', 'created_at', 'expires_at']
+    list_display = ['email', 'purpose', 'is_used', 'attempts', 'created_at', 'expires_at']
     list_filter = ['purpose', 'is_used', 'created_at']
-    search_fields = ['email', 'otp_code']
+    search_fields = ['email']
     readonly_fields = ['created_at', 'expires_at']
 
 

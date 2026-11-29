@@ -27,7 +27,7 @@ from django.shortcuts import get_object_or_404, redirect
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
-from drf_spectacular.utils import extend_schema
+from drf_spectacular.utils import OpenApiTypes, extend_schema
 
 from .models import Invoice, Gateway
 from .serializers import InvoiceSerializer, InvoiceDetailSerializer
@@ -54,6 +54,8 @@ class InvoiceViewSet(viewsets.ReadOnlyModelViewSet):
         User-scoped queryset.
         select_related + prefetch_related eliminates N+1 on related objects.
         """
+        if getattr(self, 'swagger_fake_view', False):
+            return Invoice.objects.none()
         return (
             Invoice.objects
             .filter(user=self.request.user)
@@ -86,7 +88,7 @@ class PaymentInitiateView(APIView):
     """
     permission_classes = [permissions.IsAuthenticated]
 
-    @extend_schema(summary='Initiate payment for an invoice', tags=['Billing'])
+    @extend_schema(summary='Initiate payment for an invoice', tags=['Billing'], request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT)
     def post(self, request, invoice_id):
         try:
             invoice = Invoice.objects.get(id=invoice_id, user=request.user)
@@ -127,6 +129,7 @@ class SSLCommerzIPNView(APIView):
     permission_classes = [permissions.AllowAny]
     authentication_classes = []  # No JWT — this is called by SSLCommerz server
 
+    @extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT, tags=['Billing'])
     def post(self, request):
         data = request.data
         logger.info("SSLCommerz IPN received: tran_id=%s", data.get('tran_id'))
@@ -182,6 +185,7 @@ class BKashCallbackView(APIView):
     permission_classes = [permissions.AllowAny]
     authentication_classes = []
 
+    @extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT, tags=['Billing'])
     def post(self, request):
         payment_id = request.query_params.get('paymentID') or request.data.get('paymentID')
         status_param = request.query_params.get('status', '')
@@ -242,6 +246,7 @@ class CryptomusIPNView(APIView):
     permission_classes = [permissions.AllowAny]
     authentication_classes = []
 
+    @extend_schema(request=OpenApiTypes.OBJECT, responses=OpenApiTypes.OBJECT, tags=['Billing'])
     def post(self, request):
         data = request.data
         logger.info("Cryptomus IPN received: order_id=%s, uuid=%s, status=%s", data.get('order_id'), data.get('uuid'), data.get('status'))
@@ -257,8 +262,13 @@ class CryptomusIPNView(APIView):
             return Response({'status': 'error', 'message': str(exc)}, status=status.HTTP_400_BAD_REQUEST)
 
         order_id = data.get('order_id')
-        txid = data.get('txid') or data.get('uuid') or f"CRYPTO-{uuid.uuid4().hex[:8].upper()}"
+        # The payment UUID is the stable ID persisted at checkout; txid may be
+        # a blockchain transfer reference and is not a reliable correlation key.
+        txid = str(data.get('uuid') or '').strip()
         status_str = str(data.get('status', '')).lower()
+
+        if not txid:
+            return Response({'status': 'missing_payment_id'}, status=status.HTTP_400_BAD_REQUEST)
 
         if status_str in ('paid', 'paid_over'):
             try:
@@ -270,11 +280,46 @@ class CryptomusIPNView(APIView):
                     logger.error("Cryptomus IPN: Invoice not found for order_id=%s", order_id)
                     return Response({'status': 'not_found'}, status=status.HTTP_404_NOT_FOUND)
 
+                # Match the signed callback to the exact USD quote persisted
+                # when this Cryptomus payment session was created.
+                from .models import Transaction
+                successful_attempt = Transaction.objects.filter(
+                    invoice=invoice,
+                    gateway='cryptomus',
+                    gateway_transaction_id=txid,
+                    status=Transaction.Status.SUCCESS,
+                ).first()
+                if successful_attempt:
+                    return Response({'status': 'OK'}, status=status.HTTP_200_OK)
+
+                attempt = Transaction.objects.filter(
+                    invoice=invoice,
+                    gateway='cryptomus',
+                    gateway_transaction_id=txid,
+                    status=Transaction.Status.PENDING,
+                ).first()
+                if not attempt:
+                    return Response({'status': 'unknown_payment'}, status=status.HTTP_400_BAD_REQUEST)
+                try:
+                    callback_amount = Decimal(str(data.get('amount', '')))
+                    callback_currency = str(data.get('currency', '')).upper()
+                except (ArithmeticError, TypeError, ValueError):
+                    return Response({'status': 'invalid_amount'}, status=status.HTTP_400_BAD_REQUEST)
+
+                if callback_currency != attempt.currency or callback_amount != attempt.amount:
+                    logger.warning(
+                        "Cryptomus amount mismatch for invoice %s (currency=%s)",
+                        invoice.invoice_number, callback_currency,
+                    )
+                    return Response({'status': 'amount_mismatch'}, status=status.HTTP_400_BAD_REQUEST)
+
                 # Confirm payment in billing service (triggers automatic provisioning of WHM & Domain!)
                 PaymentService.confirm_payment(
                     invoice_id=str(invoice.id),
                     gateway='cryptomus',
                     gateway_transaction_id=txid,
+                    # Cryptomus is configured in USD; match the signed callback
+                    # against the checkout quote before recording the BDT invoice.
                     amount=invoice.total,
                     gateway_response=dict(data),
                 )
@@ -319,7 +364,7 @@ def payment_webhook_view(request):
 
     received = request.headers.get("X-Signature", "") or request.META.get("HTTP_X_SIGNATURE", "")
     if not received or not hmac.compare_digest(expected, received):
-        logger.warning("WebKoders webhook signature mismatch. Expected: %s, Received: %s", expected, received)
+        logger.warning("WebKoders webhook signature mismatch.")
         return HttpResponse("Invalid signature", status=400)
 
     # 2. Parse JSON payload

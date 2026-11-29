@@ -19,7 +19,6 @@ Test isolation:
   - Cache: Django's LocMemCache (configured in conftest.py)
   - Celery: tasks called directly (.apply()) or mocked
 """
-import pytest
 from decimal import Decimal
 from unittest.mock import patch, MagicMock, call
 from django.test import TestCase, override_settings
@@ -71,12 +70,23 @@ class TestEncryption(TestCase):
         # Both decrypt correctly but produce different ciphertexts (due to random IV)
         self.assertNotEqual(c1, c2)
 
+    def test_otp_is_stored_as_a_keyed_digest(self):
+        from accounts.otp_service import OTPService
+
+        digest = OTPService._otp_digest('person@example.com', 'registration', '123456')
+        self.assertNotEqual(digest, '123456')
+        self.assertEqual(len(digest), 64)
+        self.assertNotEqual(
+            digest,
+            OTPService._otp_digest('other@example.com', 'registration', '123456'),
+        )
+
 
 # ══════════════════════════════════════════════════════════════════════════════
 # 2. User Registration & Auth Tests
 # ══════════════════════════════════════════════════════════════════════════════
 
-@pytest.mark.django_db
+@override_settings(SECURE_SSL_REDIRECT=False)
 class TestUserRegistration(TestCase):
     """Test registration API and custom UserManager."""
 
@@ -157,7 +167,6 @@ class TestUserRegistration(TestCase):
 # 3. Invoice Service Tests
 # ══════════════════════════════════════════════════════════════════════════════
 
-@pytest.mark.django_db
 class TestInvoiceService(TestCase):
     """Test InvoiceService.create_hosting_invoice() and mark_overdue_invoices()."""
 
@@ -229,7 +238,6 @@ class TestInvoiceService(TestCase):
 # 4. Payment Service — Idempotency & Validation Tests
 # ══════════════════════════════════════════════════════════════════════════════
 
-@pytest.mark.django_db
 class TestPaymentService(TestCase):
     """Test PaymentService.confirm_payment() idempotency and validation."""
 
@@ -314,6 +322,36 @@ class TestPaymentService(TestCase):
         self.invoice.refresh_from_db()
         self.assertEqual(self.invoice.status, Invoice.Status.UNPAID)
 
+    @patch('billing.services.PaymentService._trigger_post_payment')
+    def test_confirm_payment_completes_existing_cryptomus_attempt(self, mock_trigger):
+        from billing.models import Transaction
+        from billing.services import PaymentService
+
+        pending = Transaction.objects.create(
+            invoice=self.invoice,
+            user=self.user,
+            gateway='cryptomus',
+            status=Transaction.Status.PENDING,
+            gateway_transaction_id='cryptomus-payment-id',
+            amount=Decimal('5.00'),
+            currency='USD',
+        )
+
+        completed = PaymentService.confirm_payment(
+            invoice_id=str(self.invoice.id),
+            gateway='cryptomus',
+            gateway_transaction_id='cryptomus-payment-id',
+            amount=Decimal('500.00'),
+            gateway_response={'amount': '5.00', 'currency': 'USD'},
+        )
+
+        pending.refresh_from_db()
+        self.assertEqual(completed.id, pending.id)
+        self.assertEqual(pending.status, Transaction.Status.SUCCESS)
+        self.assertEqual(pending.amount, Decimal('500.00'))
+        self.assertEqual(pending.currency, 'BDT')
+        mock_trigger.assert_called_once()
+
 
 # ══════════════════════════════════════════════════════════════════════════════
 # 5. cPanel Driver Tests (mocked HTTP)
@@ -390,7 +428,6 @@ class TestCPanelDriver(TestCase):
 # 6. Provisioning Service Tests
 # ══════════════════════════════════════════════════════════════════════════════
 
-@pytest.mark.django_db
 class TestProvisioningService(TestCase):
     """Test ProvisioningService with mocked driver."""
 
@@ -493,7 +530,6 @@ class TestProvisioningService(TestCase):
 # 7. Auto-Suspension Celery Task Tests
 # ══════════════════════════════════════════════════════════════════════════════
 
-@pytest.mark.django_db
 class TestAutoSuspendTask(TestCase):
     """Test the auto_suspend_overdue_accounts Celery task."""
 

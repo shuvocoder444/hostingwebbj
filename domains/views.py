@@ -7,7 +7,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect
 from django.views.decorators.http import require_http_methods
-from drf_spectacular.utils import OpenApiParameter, extend_schema
+from drf_spectacular.utils import OpenApiParameter, OpenApiTypes, extend_schema
 from rest_framework import permissions, status, viewsets
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -29,6 +29,7 @@ class DomainSearchView(APIView):
     @extend_schema(
         summary='Check domain availability and pricing',
         tags=['Domains'],
+        responses=OpenApiTypes.OBJECT,
         parameters=[OpenApiParameter('domain', str, description='Domain to search, e.g. "mybrand.com"')]
     )
     def get(self, request):
@@ -60,7 +61,7 @@ class TLDPricingListView(APIView):
     """
     permission_classes = [permissions.AllowAny]
 
-    @extend_schema(summary='List TLD prices', tags=['Domains'])
+    @extend_schema(summary='List TLD prices', tags=['Domains'], responses=OpenApiTypes.OBJECT)
     def get(self, request):
         try:
             from core.views import get_cached_tld_prices
@@ -80,6 +81,8 @@ class DomainViewSet(viewsets.ReadOnlyModelViewSet):
     permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self):
+        if getattr(self, 'swagger_fake_view', False):
+            return Domain.objects.none()
         return Domain.objects.filter(user=self.request.user).select_related('registrar', 'user').order_by('-created_at')
 
 
@@ -90,7 +93,7 @@ class OrderDomainAPIView(APIView):
     """
     permission_classes = [permissions.IsAuthenticated]
 
-    @extend_schema(summary='Order a domain', tags=['Domains'])
+    @extend_schema(summary='Order a domain', tags=['Domains'], request=OrderDomainSerializer, responses=OpenApiTypes.OBJECT)
     def post(self, request):
         serializer = OrderDomainSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)

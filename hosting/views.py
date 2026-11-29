@@ -56,6 +56,8 @@ class HostingAccountViewSet(viewsets.ReadOnlyModelViewSet):
         Scoped to current user.
         select_related/prefetch avoids N+1 on package + server + user.
         """
+        if getattr(self, 'swagger_fake_view', False):
+            return HostingAccount.objects.none()
         return (
             HostingAccount.objects
             .filter(user=self.request.user)

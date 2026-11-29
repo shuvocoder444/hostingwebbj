@@ -8,6 +8,7 @@ Used for:
   - Cart Checkout Email Verification
 """
 import logging
+import hmac
 import os
 import secrets
 import subprocess
@@ -32,15 +33,20 @@ class OTPService:
     RESEND_COOLDOWN_SECONDS = 60
     MAX_ATTEMPTS = 5
 
+    @staticmethod
+    def _otp_digest(email: str, purpose: str, code: str) -> str:
+        """Keyed digest prevents recovering a six-digit OTP from a database dump."""
+        key = settings.SECRET_KEY.encode('utf-8')
+        message = f'{email}:{purpose}:{code}'.encode('utf-8')
+        return hmac.new(key, message, 'sha256').hexdigest()
+
     @classmethod
     def get_client_ip(cls, request):
-        """Extract client IP from request headers."""
+        """Use the same trusted-proxy rules as request rate limiting."""
         if not request:
             return None
-        x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
-        if x_forwarded_for:
-            return x_forwarded_for.split(',')[0].strip()
-        return request.META.get('REMOTE_ADDR')
+        from core.security import get_client_ip
+        return get_client_ip(request)
 
     @classmethod
     def generate_and_send_otp(cls, email: str, first_name: str = None, purpose: str = EmailOTP.Purpose.REGISTRATION, request = None) -> tuple[bool, str]:
@@ -78,7 +84,7 @@ class OTPService:
         # Create record in database
         EmailOTP.objects.create(
             email=email,
-            otp_code=otp_code,
+            otp_code=cls._otp_digest(email, purpose, otp_code),
             purpose=purpose,
             expires_at=expires_at,
             ip_address=ip,
@@ -132,7 +138,7 @@ class OTPService:
             return False, "Too many incorrect attempts. For security, this code is now expired. Please request a new one."
 
         # Validate code match
-        if otp.otp_code != otp_code:
+        if not hmac.compare_digest(otp.otp_code, cls._otp_digest(email, purpose, otp_code)):
             otp.attempts += 1
             otp.save(update_fields=['attempts'])
             remaining = cls.MAX_ATTEMPTS - otp.attempts

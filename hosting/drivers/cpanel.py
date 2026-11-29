@@ -13,9 +13,10 @@ Security:
 import logging
 
 import requests
+import urllib3
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
-import urllib3
+
 urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 
 from core.exceptions import (
@@ -444,8 +445,8 @@ class CPanelDriver(BaseServerDriver):
                 except (ValueError, TypeError):
                     bw_limit_mb = 0.0
 
-                disk_pct = int((disk_used_mb / disk_limit_mb * 100)) if disk_limit_mb > 0 else 0
-                bw_pct = int((bw_used_mb / bw_limit_mb * 100)) if bw_limit_mb > 0 else 0
+                disk_pct = int(disk_used_mb / disk_limit_mb * 100) if disk_limit_mb > 0 else 0
+                bw_pct = int(bw_used_mb / bw_limit_mb * 100) if bw_limit_mb > 0 else 0
 
                 inodes_used = int(acct.get('inodesused', 0) or 0)
                 inodes_limit = str(acct.get('inodeslimit', 'unlimited'))
@@ -477,6 +478,3 @@ class CPanelDriver(BaseServerDriver):
             'domain': '',
             'plan': '',
         }
-
-
-

@@ -6,20 +6,48 @@ Provides:
   - Security headers injector middleware.
   - SQL query / connection optimization hooks.
 """
-import time
+import ipaddress
 from functools import wraps
+from django.conf import settings
 from django.core.cache import cache
 from django.http import HttpResponse, JsonResponse
 
 
 def get_client_ip(request):
-    """Extract real client IP address even when behind reverse proxies / Cloudflare."""
-    x_forwarded_for = request.META.get('HTTP_X_FORWARDED_FOR')
-    if x_forwarded_for:
-        ip = x_forwarded_for.split(',')[0].strip()
-    else:
-        ip = request.META.get('HTTP_X_REAL_IP') or request.META.get('REMOTE_ADDR', '127.0.0.1')
-    return ip
+    """Use forwarded client IPs only when REMOTE_ADDR is a trusted proxy."""
+    remote_addr = request.META.get('REMOTE_ADDR', '127.0.0.1')
+    try:
+        remote = ipaddress.ip_address(remote_addr)
+    except ValueError:
+        return '127.0.0.1'
+
+    trusted_networks = []
+    for value in getattr(settings, 'TRUSTED_PROXY_IPS', []):
+        try:
+            trusted_networks.append(ipaddress.ip_network(value, strict=False))
+        except ValueError:
+            continue
+
+    def is_trusted(address):
+        return any(address in network for network in trusted_networks)
+
+    if not is_trusted(remote):
+        return str(remote)
+
+    forwarded = request.META.get('HTTP_X_FORWARDED_FOR', '')
+    chain = []
+    for value in forwarded.split(','):
+        try:
+            chain.append(ipaddress.ip_address(value.strip()))
+        except ValueError:
+            continue
+    chain.append(remote)
+
+    # Walk from the app-facing proxy outward, skipping trusted proxy hops.
+    for address in reversed(chain):
+        if not is_trusted(address):
+            return str(address)
+    return str(chain[0])
 
 
 def rate_limit(key_prefix='rate_limit', max_requests=60, window_seconds=60):
@@ -34,8 +62,11 @@ def rate_limit(key_prefix='rate_limit', max_requests=60, window_seconds=60):
             cache_key = f"rl:{key_prefix}:{ip}"
             
             try:
-                current_count = cache.get(cache_key, 0)
-                if current_count >= max_requests:
+                # add + incr are atomic cache operations; get/set can lose
+                # increments when concurrent requests hit a new key.
+                cache.add(cache_key, 0, timeout=window_seconds)
+                current_count = cache.incr(cache_key)
+                if current_count > max_requests:
                     if request.headers.get('x-requested-with') == 'XMLHttpRequest' or request.path.startswith('/api/'):
                         return JsonResponse({
                             'error': 'Too Many Requests',
@@ -43,11 +74,6 @@ def rate_limit(key_prefix='rate_limit', max_requests=60, window_seconds=60):
                         }, status=429)
                     return HttpResponse('Too many requests. Please slow down and try again in a few moments.', status=429)
                 
-                # Increment counter
-                if current_count == 0:
-                    cache.set(cache_key, 1, timeout=window_seconds)
-                else:
-                    cache.incr(cache_key)
             except Exception:
                 # If cache is temporarily unavailable, don't block user traffic
                 pass

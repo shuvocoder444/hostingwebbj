@@ -135,7 +135,8 @@ class EmailOTP(models.Model):
 
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     email = models.EmailField(db_index=True)
-    otp_code = models.CharField(max_length=6)
+    # Store only an HMAC digest. A plain hash is insufficient for a six-digit code.
+    otp_code = models.CharField(max_length=64)
     purpose = models.CharField(max_length=30, choices=Purpose.choices, default=Purpose.REGISTRATION)
     created_at = models.DateTimeField(auto_now_add=True)
     expires_at = models.DateTimeField(db_index=True)
@@ -152,7 +153,7 @@ class EmailOTP(models.Model):
         ]
 
     def __str__(self) -> str:
-        return f'{self.email} - {self.otp_code} ({self.purpose})'
+        return f'{self.email} - [redacted] ({self.purpose})'
 
     @property
     def is_expired(self) -> bool:

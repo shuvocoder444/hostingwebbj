@@ -213,6 +213,8 @@ class PaymentService:
             status=Transaction.Status.SUCCESS,
         ).first()
         if existing:
+            if str(existing.invoice_id) != str(invoice_id) or existing.gateway != gateway:
+                raise BillingError("Gateway transaction ID is already linked to another payment.")
             logger.warning(
                 "Duplicate IPN for txn %s — returning existing record", gateway_transaction_id
             )
@@ -241,15 +243,30 @@ class PaymentService:
             )
 
         # ── Record the transaction ─────────────────────────────────────────
-        txn = Transaction.objects.create(
-            invoice=invoice,
-            user=invoice.user,
-            gateway=gateway,
-            status=Transaction.Status.SUCCESS,
+        pending = Transaction.objects.select_for_update().filter(
             gateway_transaction_id=gateway_transaction_id,
-            amount=amount,
-            gateway_response=gateway_response,
-        )
+            gateway=gateway,
+            status=Transaction.Status.PENDING,
+        ).first()
+        if pending:
+            if pending.invoice_id != invoice.id or pending.user_id != invoice.user_id:
+                raise BillingError("Pending gateway transaction does not match this invoice.")
+            pending.status = Transaction.Status.SUCCESS
+            pending.amount = amount
+            pending.currency = invoice.currency or 'BDT'
+            pending.gateway_response = gateway_response
+            pending.save(update_fields=['status', 'amount', 'currency', 'gateway_response', 'updated_at'])
+            txn = pending
+        else:
+            txn = Transaction.objects.create(
+                invoice=invoice,
+                user=invoice.user,
+                gateway=gateway,
+                status=Transaction.Status.SUCCESS,
+                gateway_transaction_id=gateway_transaction_id,
+                amount=amount,
+                gateway_response=gateway_response,
+            )
 
         # ── Mark invoice as paid ───────────────────────────────────────────
         invoice.mark_paid()

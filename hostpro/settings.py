@@ -35,6 +35,7 @@ CSRF_TRUSTED_ORIGINS = config(
     cast=Csv(),
 )
 SITE_DOMAIN = config('SITE_DOMAIN', default='velohoster.com')
+TRUSTED_PROXY_IPS = config('TRUSTED_PROXY_IPS', default='', cast=Csv())
 
 
 # ─── Installed Apps ───────────────────────────────────────────────────────────
@@ -211,6 +212,31 @@ SPECTACULAR_SETTINGS = {
     'DESCRIPTION': 'Web Hosting Automation & Billing Platform',
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
+    'ENUM_NAME_OVERRIDES': {
+        'InvoiceStatusEnum': [
+            ('draft', 'Draft'), ('unpaid', 'Unpaid'), ('paid', 'Paid'),
+            ('overdue', 'Overdue'), ('cancelled', 'Cancelled'), ('refunded', 'Refunded'),
+        ],
+        'TransactionStatusEnum': [
+            ('pending', 'Pending'), ('success', 'Success'),
+            ('failed', 'Failed'), ('refunded', 'Refunded'),
+        ],
+        'HostingAccountStatusEnum': [
+            ('pending', 'Pending Provisioning'), ('active', 'Active'),
+            ('suspended', 'Suspended'), ('terminated', 'Terminated'),
+            ('failed', 'Provisioning Failed'),
+        ],
+        'DomainStatusEnum': [
+            ('pending', 'Pending Payment'), ('processing', 'Processing Registration'),
+            ('active', 'Active'), ('suspended', 'Suspended'), ('expired', 'Expired'),
+            ('cancelled', 'Cancelled'),
+        ],
+        'TicketStatusEnum': [
+            ('open', 'Open'), ('answered', 'Staff Replied'),
+            ('customer_reply', 'Customer Reply'), ('in_progress', 'In Progress'),
+            ('closed', 'Closed'),
+        ],
+    },
 }
 
 # ─── Password Validation ──────────────────────────────────────────────────────
@@ -268,7 +294,7 @@ GOOGLE_CLIENT_SECRET = config('GOOGLE_CLIENT_SECRET', default='')
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 SECURE_BROWSER_XSS_FILTER = True
 SECURE_CONTENT_TYPE_NOSNIFF = True
-X_FRAME_OPTIONS = 'SAMEORIGIN'
+X_FRAME_OPTIONS = 'DENY'
 SESSION_COOKIE_HTTPONLY = True
 CSRF_COOKIE_HTTPONLY = True
 SECURE_REFERRER_POLICY = 'strict-origin-when-cross-origin'
