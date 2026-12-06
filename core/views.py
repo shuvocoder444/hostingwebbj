@@ -735,16 +735,18 @@ def service_detail_view(request, account_id):
         'bandwidth_used_mb': 0.0,
         'bandwidth_limit_mb': float(account.package.bandwidth_mb) if account.package else 0.0,
         'bandwidth_percent': 0,
-        'ip': server.ip_address if server else '195.250.26.201',
+        'ip': server.ip_address if server else '',
         'domain': account.domain,
         'plan': account.package.name if account.package else '',
     }
+    usage_available = False
 
     # ─── Live Resource Usage (Fast & Cached) ──────────────────────────
     cache_key_stats = f"live_stats_{account.id}"
     cached_stats = cache.get(cache_key_stats)
     if cached_stats:
         live_stats.update(cached_stats)
+        usage_available = True
     elif server and account.username and account.status == HostingAccount.Status.ACTIVE:
         try:
             from hosting.drivers import get_driver
@@ -754,6 +756,7 @@ def service_detail_view(request, account_id):
                 if res_stats:
                     live_stats.update(res_stats)
                     cache.set(cache_key_stats, res_stats, 600)
+                    usage_available = True
         except Exception as e_stats:
             logger.debug("Could not fetch live usage for %s: %s", account.username, e_stats)
 
@@ -853,31 +856,8 @@ def service_detail_view(request, account_id):
     # User's other accounts for domain switcher dropdown
     user_hosting_accounts = HostingAccount.objects.filter(user=account.user).exclude(status=HostingAccount.Status.TERMINATED)
 
-    # Analytics data matching Hostinger Access Logs screen
-    analytics = {
-        'total_bandwidth': f"{live_stats.get('bandwidth_used_mb', 995.09):.2f} MB" if live_stats.get('bandwidth_used_mb', 0) > 0 else "995.09 MB",
-        'total_requests': 20040,
-        'top_countries': [
-            {'name': 'United States of America', 'count': '12,345,678'},
-            {'name': 'United Kingdom', 'count': '32'},
-            {'name': 'Bangladesh', 'count': '28'},
-            {'name': 'Indonesia', 'count': '24'},
-            {'name': 'Lithuania', 'count': '16'},
-            {'name': 'Thailand', 'count': '14'},
-        ],
-        'top_ips': [
-            {'ip': '195.250.26.201', 'count': '10,240'},
-            {'ip': '103.114.98.12', 'count': '4,180'},
-            {'ip': '66.249.66.1', 'count': '2,400'},
-            {'ip': '54.210.12.89', 'count': '1,920'},
-        ],
-        'top_requests': [
-            {'path': '/', 'count': '14,290'},
-            {'path': '/wp-admin/', 'count': '3,410'},
-            {'path': '/wp-includes/css/', 'count': '1,980'},
-            {'path': '/api/v1/health', 'count': '360'},
-        ],
-    }
+    # The current provider integration does not expose traffic analytics.
+    analytics = None
 
     is_vps = bool(account.package and ('vps' in account.package.name.lower() or 'cloud' in account.package.name.lower())) or active_tab == 'servers'
 
@@ -895,6 +875,7 @@ def service_detail_view(request, account_id):
         'package': account.package,
         'server': server,
         'live_stats': live_stats,
+        'usage_available': usage_available,
         'shortcuts': shortcuts,
         'cpanel_password': cpanel_password,
         'domain_obj': domain_obj,
@@ -1059,11 +1040,37 @@ def service_request_cancellation_view(request, account_id):
         return redirect('dashboard')
 
     reason = request.POST.get('reason', '').strip()
-    cancellation_type = request.POST.get('cancellation_type', 'end_of_billing_period')
+    if not reason:
+        messages.error(request, "Please provide a reason so support can review your cancellation request.")
+        return redirect('service_detail', account_id=account.id)
 
-    logger.info("Cancellation requested for %s: type=%s, reason=%s", account.domain, cancellation_type, reason)
-    messages.success(request, f"Cancellation request for '{account.domain}' has been submitted. Our team will process it accordingly.")
-    return redirect('service_detail', account_id=account.id)
+    from django.db import transaction
+    from django.utils import timezone
+    from tickets.models import Ticket, TicketMessage
+
+    ticket_number = Ticket.generate_ticket_number()
+    while Ticket.objects.filter(ticket_number=ticket_number).exists():
+        ticket_number = Ticket.generate_ticket_number()
+
+    with transaction.atomic():
+        ticket = Ticket.objects.create(
+            ticket_number=ticket_number,
+            user=request.user,
+            subject=f"Cancellation request: {account.domain}",
+            priority=Ticket.Priority.MEDIUM,
+            status=Ticket.Status.OPEN,
+            hosting_account=account,
+            last_reply_at=timezone.now(),
+        )
+        TicketMessage.objects.create(
+            ticket=ticket,
+            user=request.user,
+            is_staff=False,
+            message=f"Please review my cancellation request for {account.domain}.\n\nReason: {reason}",
+        )
+
+    messages.success(request, f"Cancellation request recorded as support ticket #{ticket.ticket_number}.")
+    return redirect('ticket_detail', ticket_id=ticket.id)
 
 
 @login_required(login_url='login')
@@ -1217,33 +1224,11 @@ def service_hpanel_action_view(request, account_id, action_type):
         return redirect(f"/services/{account.id}/?tab=advanced")
 
     elif action_type == 'vps_power':
-        cmd = request.POST.get('power_cmd', 'reboot').strip()
-        if cmd == 'reboot':
-            messages.success(request, f"🔄 VPS ({account.domain}) has been rebooted successfully! System uptime reset.")
-        elif cmd == 'start':
-            messages.success(request, f"🟢 VPS ({account.domain}) is now powered ON and running.")
-        elif cmd == 'shutdown':
-            messages.warning(request, f"🔴 VPS ({account.domain}) has been safely powered OFF.")
+        messages.error(request, "VPS power controls are not connected yet. No server action was performed. Please contact support.")
         return redirect(f"/services/{account.id}/?tab=servers")
 
     elif action_type == 'vps_reinstall':
-        os_choice = request.POST.get('os_choice', 'ubuntu-2404').strip()
-        root_pwd = request.POST.get('root_password', '').strip()
-        os_names = {
-            'ubuntu-2404': 'Ubuntu 24.04 LTS (Noble Numbat)',
-            'ubuntu-2204': 'Ubuntu 22.04 LTS (Jammy Jellyfish)',
-            'debian-12': 'Debian 12 (Bookworm)',
-            'almalinux-9': 'AlmaLinux 9',
-            'ubuntu-aapanel': 'Ubuntu 24.04 LTS + aaPanel (Port 8888)',
-            'almalinux-cpanel': 'AlmaLinux 9 + cPanel/WHM',
-            'ubuntu-cyberpanel': 'Ubuntu 22.04 LTS + CyberPanel (OpenLiteSpeed)',
-            'ubuntu-docker': 'Ubuntu 24.04 LTS + Docker & Portainer',
-        }
-        friendly_os = os_names.get(os_choice, os_choice)
-        if not root_pwd:
-            messages.error(request, "Root password is required to reinstall the operating system.")
-        else:
-            messages.success(request, f"🎉 1-Click OS Reinstall triggered! Server is installing {friendly_os}. It will be online in ~2 minutes with your root credentials.")
+        messages.error(request, "OS reinstall is not connected to a server provider yet. No server action was performed. Please contact support.")
         return redirect(f"/services/{account.id}/?tab=servers")
 
     return redirect('service_detail', account_id=account.id)

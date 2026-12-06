@@ -8,13 +8,15 @@ Handles dedicated landing pages for:
 """
 from django.shortcuts import render, redirect
 from django.contrib import messages
+from django.conf import settings
+from django.core.mail import EmailMessage
 from core.views import get_cached_packages, get_cached_tld_prices, get_packages_for_page
 
 
 def about_us_view(request):
     """About Us & Company Overview Page."""
     return render(request, 'pages/about_us.html', {
-        'page_title': 'About Us — Next-Gen Cloud Infrastructure',
+        'page_title': 'About Us',
     })
 
 
@@ -27,33 +29,46 @@ def contact_us_view(request):
         message_text = request.POST.get('message', '').strip()
         
         if name and email and message_text:
-            messages.success(request, f"Thank you {name}! Your message has been received. Our technical team will reply to {email} shortly.")
+            try:
+                from core.models import SiteSetting
+                site_settings = SiteSetting.objects.first()
+                support_email = site_settings.support_email if site_settings and site_settings.support_email else 'support@velohoster.com'
+                EmailMessage(
+                    subject=f"VeloHoster website inquiry: {subject or 'General inquiry'}",
+                    body=f"From: {name} <{email}>\n\n{message_text}",
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    to=[support_email],
+                    reply_to=[email],
+                ).send(fail_silently=False)
+                messages.success(request, f"Thanks, {name}. Your message has been sent to our support team.")
+            except Exception:
+                messages.error(request, "We could not send your message right now. Please email the support address shown on this page.")
         else:
             messages.error(request, "Please fill in all required fields.")
             
     return render(request, 'pages/contact_us.html', {
-        'page_title': 'Contact Us — 24/7 Priority Support Desk',
+        'page_title': 'Contact Us',
     })
 
 
 def our_datacenter_view(request):
     """Datacenter Locations, Network Specs, and Speed Test Pings Page."""
     return render(request, 'pages/our_datacenter.html', {
-        'page_title': 'Our Global Datacenters & Tier-4 Network Infrastructure',
+        'page_title': 'Hosting Locations',
     })
 
 
 def blog_view(request):
     """Hosting Knowledge Base, Tutorials & Tech Articles."""
     return render(request, 'pages/blog.html', {
-        'page_title': 'VeloHoster Blog — Web Hosting, Cloud & WordPress Insights',
+        'page_title': 'Resources',
     })
 
 
 def domain_register_view(request):
     """Dedicated Domain Registration & Search Portal."""
     return render(request, 'pages/domain_register.html', {
-        'page_title': 'Register a Domain Name — Cheap & Instant Registration',
+        'page_title': 'Domain Registration & Pricing',
         'tld_prices': get_cached_tld_prices(),
     })
 
@@ -61,7 +76,7 @@ def domain_register_view(request):
 def domain_transfer_view(request):
     """Domain Transfer to VeloHoster with 1 Year Extension."""
     return render(request, 'pages/domain_transfer.html', {
-        'page_title': 'Transfer Your Domain — Zero Downtime & 1-Year Extension',
+        'page_title': 'Domain Transfers',
         'tld_prices': get_cached_tld_prices(),
     })
 
@@ -69,7 +84,7 @@ def domain_transfer_view(request):
 def hosting_singapore_view(request):
     """Singapore NVMe SSD High Performance Web Hosting."""
     return render(request, 'pages/hosting_singapore.html', {
-        'page_title': 'Singapore NVMe SSD Web Hosting — Ultra Low Latency',
+        'page_title': 'Singapore Web Hosting',
         'packages': get_packages_for_page('singapore'),
         'location': 'Singapore 🇸🇬',
     })
@@ -78,7 +93,7 @@ def hosting_singapore_view(request):
 def hosting_usa_view(request):
     """USA NVMe SSD Super Fast Web Hosting."""
     return render(request, 'pages/hosting_usa.html', {
-        'page_title': 'USA NVMe SSD Web Hosting — Super Fast Global CDN',
+        'page_title': 'USA Web Hosting',
         'packages': get_packages_for_page('usa'),
         'location': 'USA 🇺🇸',
     })
@@ -87,7 +102,7 @@ def hosting_usa_view(request):
 def hosting_germany_view(request):
     """Germany Frankfurt Datacenter High-Speed Web Hosting."""
     return render(request, 'pages/hosting_germany.html', {
-        'page_title': 'Germany NVMe SSD Web Hosting — Frankfurt European Hub',
+        'page_title': 'Germany Web Hosting',
         'packages': get_packages_for_page('germany'),
         'location': 'Frankfurt, Germany 🇩🇪',
     })
@@ -96,7 +111,7 @@ def hosting_germany_view(request):
 def hosting_finland_view(request):
     """Finland Helsinki Nordic Cloud Infrastructure Web Hosting."""
     return render(request, 'pages/hosting_finland.html', {
-        'page_title': 'Finland NVMe Cloud Web Hosting — 100% Green Energy Nordic Server',
+        'page_title': 'Finland Web Hosting',
         'packages': get_packages_for_page('finland'),
         'location': 'Helsinki, Finland 🇫🇮',
     })
@@ -105,7 +120,7 @@ def hosting_finland_view(request):
 def hosting_bdix_view(request):
     """Premium BDIX 10Gbps Bangladeshi Server Hosting."""
     return render(request, 'pages/hosting_bdix.html', {
-        'page_title': 'Premium BDIX Server Hosting — 1-5ms Ping Across Bangladesh',
+        'page_title': 'BDIX Web Hosting in Bangladesh',
         'packages': get_packages_for_page('bdix'),
         'location': 'Dhaka BDIX 🇧🇩',
     })
@@ -114,7 +129,7 @@ def hosting_bdix_view(request):
 def hosting_premium_view(request):
     """Premium Hosting for Business & High-Traffic Corporate Websites."""
     return render(request, 'pages/hosting_premium.html', {
-        'page_title': 'Premium Business Web Hosting — Dedicated Performance & VIP Support',
+        'page_title': 'Business Web Hosting',
         'packages': get_packages_for_page('premium'),
     })
 
@@ -122,7 +137,7 @@ def hosting_premium_view(request):
 def hosting_turbo_cloud_view(request):
     """Turbo Cloud Hosting Optimized for WooCommerce & E-Commerce."""
     return render(request, 'pages/hosting_turbo_cloud.html', {
-        'page_title': 'Turbo Cloud E-Commerce Hosting — LiteSpeed & Redis Cache',
+        'page_title': 'E-commerce Hosting',
         'packages': get_packages_for_page('turbo'),
     })
 
@@ -130,7 +145,7 @@ def hosting_turbo_cloud_view(request):
 def hosting_reseller_view(request):
     """Cheap & Powerful White-Label cPanel/WHM Reseller Hosting."""
     return render(request, 'pages/hosting_reseller.html', {
-        'page_title': 'Cheap Reseller Web Hosting — 100% White Label with WHM',
+        'page_title': 'Reseller Web Hosting',
         'packages': get_packages_for_page('reseller'),
     })
 
@@ -138,7 +153,7 @@ def hosting_reseller_view(request):
 def hosting_vps_view(request):
     """Managed Cloud KVM VPS Hosting."""
     return render(request, 'pages/hosting_vps.html', {
-        'page_title': 'Managed Cloud VPS Hosting — Dedicated KVM NVMe Performance',
+        'page_title': 'Cloud VPS Hosting',
         'packages': get_packages_for_page('vps'),
     })
 

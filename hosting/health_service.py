@@ -56,10 +56,10 @@ class DomainHealthScanner:
         report = {
             'domain': domain,
             'scanned_at': now.strftime('%Y-%m-%d %H:%M:%S UTC'),
-            'health_score': 100,
-            'status_label': 'Healthy',
-            'status_color': 'emerald',  # emerald, amber, rose
-            'status_badge': '100% Protected',
+            'health_score': 0,
+            'status_label': 'Checking',
+            'status_color': 'slate',  # emerald, amber, rose
+            'status_badge': 'Checking',
             
             # DNS Details
             'dns_ok': False,
@@ -83,6 +83,7 @@ class DomainHealthScanner:
 
             # Security & Malware
             'security_ok': True,
+            'security_checked': False,
             'malware_detected': False,
             'threats': [],
             'security_notes': [],
@@ -193,6 +194,7 @@ class DomainHealthScanner:
             if pat in content:
                 detected_threats.append(f"Suspicious signature detected: '{pat}'")
 
+        report['security_checked'] = bool(content)
         if detected_threats:
             report['security_ok'] = False
             report['malware_detected'] = True
@@ -200,7 +202,8 @@ class DomainHealthScanner:
         else:
             report['security_ok'] = True
             report['malware_detected'] = False
-            report['security_notes'].append("No known malware, web shell, or defacement scripts found.")
+            if report['security_checked']:
+                report['security_notes'].append("No configured suspicious pattern was found in the inspected page content.")
 
         # 5. Composite Health Score Calculation
         score = 100

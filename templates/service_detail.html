@@ -200,7 +200,7 @@
                                         {{ health_data.status_badge }}
                                     </span>
                                 </div>
-                                <p class="text-[11px] text-slate-400">Continuous automated audit: Uptime, SSL validity, DNS resolution, and Malware detection</p>
+                                <p class="text-[11px] text-slate-400">Latest checks: page response, SSL certificate, DNS, and common suspicious page patterns.</p>
                             </div>
                         </div>
 
@@ -252,7 +252,7 @@
                                 {% if health_data.dns_ok %}IP: {{ health_data.resolved_ip }}{% else %}DNS Resolution Pending{% endif %}
                             </div>
                             <div class="text-[11px] text-slate-500">
-                                Server: {{ server.ip_address|default:"131.153.233.53" }}
+                                {% if server.ip_address %}Server: {{ server.ip_address }}{% else %}No server IP available{% endif %}
                             </div>
                         </div>
 
@@ -260,13 +260,13 @@
                         <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1">
                             <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider flex items-center justify-between">
                                 <span>Malware &amp; Security</span>
-                                <i class="fa-solid fa-shield-virus {% if health_data.security_ok %}text-emerald-500{% else %}text-rose-600{% endif %}"></i>
+                                <i class="fa-solid fa-shield-virus {% if health_data.security_checked and health_data.security_ok %}text-emerald-500{% elif health_data.security_checked %}text-rose-600{% else %}text-slate-400{% endif %}"></i>
                             </div>
-                            <div id="health-malware-val" class="text-sm font-extrabold {% if health_data.security_ok %}text-emerald-700{% else %}text-rose-700{% endif %}">
-                                {% if health_data.security_ok %}100% Clean / Safe{% else %}Threat Detected{% endif %}
+                            <div id="health-malware-val" class="text-sm font-extrabold {% if health_data.security_checked and health_data.security_ok %}text-emerald-700{% elif health_data.security_checked %}text-rose-700{% else %}text-slate-500{% endif %}">
+                                {% if not health_data.security_checked %}Not checked{% elif health_data.security_ok %}No configured pattern found{% else %}Flagged page content found{% endif %}
                             </div>
                             <div id="health-malware-notes" class="text-[11px] text-slate-500 truncate">
-                                No malware or defacement found
+                                Checks limited patterns in the inspected page HTML; this is not a full malware scan.
                             </div>
                         </div>
                     </div>
@@ -350,12 +350,12 @@
                                 <span class="text-slate-700 flex items-center gap-1.5">
                                     <i class="fa-solid fa-hard-drive text-brand-600"></i> NVMe SSD Storage
                                 </span>
-                                <span class="text-slate-900">{{ live_stats.disk_used_human|default:"0 MB" }} / {{ live_stats.disk_limit_human|default:"10 GB" }}</span>
+                                <span class="text-slate-900">{% if usage_available %}{{ live_stats.disk_used_human }} / {{ live_stats.disk_limit_human }}{% else %}Usage currently unavailable{% endif %}</span>
                             </div>
                             <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden p-0.5">
-                                <div class="bg-gradient-to-r from-brand-600 to-indigo-600 h-2 rounded-full transition-all duration-500" style="width: {{ live_stats.disk_percent|default:5 }}%;"></div>
+                                {% if usage_available %}<div class="bg-brand-600 h-2 rounded-full transition-all duration-500" style="width: {{ live_stats.disk_percent|default:0 }}%;"></div>{% endif %}
                             </div>
-                            <p class="text-[10px] text-slate-400">Enterprise Gen4 NVMe with redundant RAID protection</p>
+                            <p class="text-[10px] text-slate-400">Plan storage limit</p>
                         </div>
 
                         <!-- Bandwidth Usage Gauge -->
@@ -364,12 +364,12 @@
                                 <span class="text-slate-700 flex items-center gap-1.5">
                                     <i class="fa-solid fa-bolt text-indigo-600"></i> Monthly Traffic / Bandwidth
                                 </span>
-                                <span class="text-slate-900">{{ live_stats.bandwidth_used_human|default:"0 MB" }} / {{ live_stats.bandwidth_limit_human|default:"Unlimited" }}</span>
+                                <span class="text-slate-900">{% if usage_available %}{{ live_stats.bandwidth_used_human }} / {{ live_stats.bandwidth_limit_human }}{% else %}Usage currently unavailable{% endif %}</span>
                             </div>
                             <div class="w-full bg-slate-100 rounded-full h-3 overflow-hidden p-0.5">
-                                <div class="bg-gradient-to-r from-indigo-500 to-teal-500 h-2 rounded-full transition-all duration-500" style="width: {{ live_stats.bandwidth_percent|default:5 }}%;"></div>
+                                {% if usage_available %}<div class="bg-brand-600 h-2 rounded-full transition-all duration-500" style="width: {{ live_stats.bandwidth_percent|default:0 }}%;"></div>{% endif %}
                             </div>
-                            <p class="text-[10px] text-slate-400">Unmetered premium tier-1 bandwidth allocation</p>
+                            <p class="text-[10px] text-slate-400">Plan bandwidth limit</p>
                         </div>
                     </div>
 
@@ -589,7 +589,7 @@ function triggerHealthScan(forceRefresh = true) {
                 document.getElementById('health-ssl-val').textContent = h.ssl_ok ? 'Active & Secure' : 'Missing / Unverified';
                 document.getElementById('health-ssl-exp').textContent = `${h.ssl_issuer || 'AutoSSL'} (${h.ssl_days_left} days left)`;
                 document.getElementById('health-dns-val').textContent = h.dns_ok ? `IP: ${h.resolved_ip}` : 'DNS Error';
-                document.getElementById('health-malware-val').textContent = h.security_ok ? '100% Clean / Safe' : 'Threat Detected';
+                document.getElementById('health-malware-val').textContent = h.security_ok ? 'No issue found' : 'Review needed';
             }
         })
         .catch(err => console.error(err))

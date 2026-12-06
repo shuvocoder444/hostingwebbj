@@ -2,16 +2,14 @@
 {% load static %}
 {% load currency_tags %}
 
-{% block title %}{{ SITE_TITLE|default:'VeloHoster — World Class Web Hosting, Domains & Cloud Infrastructure' }}{% endblock %}
+{% block title %}{{ SITE_TITLE|default:'VeloHoster — Web Hosting and Domains' }}{% endblock %}
 
 {% block content %}
 <!-- ─── 1. HERO SECTION (Clean Enterprise SaaS with Soft Ambient Auras) ────────── -->
 {% if SHOW_HERO_SECTION %}
-<section class="relative pt-10 sm:pt-16 pb-16 sm:pb-24 bg-gradient-to-b from-blue-50/70 via-white to-slate-50/70 border-b border-slate-200/80 overflow-hidden text-slate-900">
+<section class="relative pt-10 sm:pt-16 pb-16 sm:pb-24 bg-white border-b border-slate-200 overflow-hidden text-slate-900">
     <!-- Soft Gradient Ambient Auras -->
-    <div class="absolute top-10 left-10 w-[500px] h-[500px] bg-blue-400/15 blur-[140px] rounded-full pointer-events-none"></div>
-    <div class="absolute top-20 right-10 w-[500px] h-[500px] bg-cyan-400/15 blur-[140px] rounded-full pointer-events-none"></div>
-    <div class="absolute -bottom-10 left-1/3 w-[450px] h-[450px] bg-emerald-400/10 blur-[130px] rounded-full pointer-events-none"></div>
+    <div class="absolute inset-y-0 right-0 w-1/3 bg-slate-50/80 pointer-events-none hidden lg:block"></div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -19,23 +17,18 @@
             <!-- Left Column: Copy & Hero Actions -->
             <div class="lg:col-span-7 text-left space-y-6">
                 <!-- Top Pill Badge -->
-                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200/90 text-xs font-semibold text-blue-700 shadow-xs hover:bg-blue-100/70 transition cursor-default">
-                    <span class="flex h-2 w-2 rounded-full bg-blue-600 relative">
-                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                    </span>
-                    <span class="tracking-widest uppercase text-[10px] font-bold text-slate-600">Enterprise Cloud</span>
-                    <span class="text-slate-300">|</span>
-                    <span class="text-blue-700 font-semibold">Pure NVMe Gen4 + LiteSpeed Enterprise</span>
+                <div class="inline-flex items-center gap-2 border-l-2 border-blue-600 pl-3 text-sm font-semibold text-slate-600">
+                    <span>Web hosting, domains and cloud servers</span>
                 </div>
 
                 <!-- Main Headline -->
                 <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-[1.15] sm:leading-[1.12]">
-                    High Performance Web Hosting for <span class="bg-gradient-to-r from-blue-600 via-cyan-600 to-blue-800 bg-clip-text text-transparent">Fast Growing Businesses.</span>
+                    Hosting for the websites and services you depend on.
                 </h1>
 
                 <!-- Subheadline -->
                 <p class="text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl font-normal leading-relaxed">
-                    Deploy your websites on blazing-fast NVMe cloud servers. Powered by official cPanel, LiteSpeed LSCache, automated daily backups, and instant bKash/Nagad/Card auto-activation.
+                    Choose a hosting plan, register a domain, or manage your existing services from one account. Compare available locations and plan details before you order.
                 </p>
 
                 <!-- Hero Action Buttons -->
@@ -50,63 +43,38 @@
 
                 <!-- Trust Badges -->
                 <div class="pt-3 flex flex-wrap items-center gap-5 sm:gap-6 text-xs text-slate-600 font-medium">
-                    <div class="flex items-center gap-2">
-                        <i class="fa-solid fa-circle-check text-emerald-500 text-sm"></i>
-                        <span>99.99% Uptime SLA</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <i class="fa-solid fa-shield-halved text-blue-600 text-sm"></i>
-                        <span>30-Day Money Back</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <i class="fa-solid fa-bolt text-amber-500 text-sm"></i>
-                        <span>Instant Auto-Provisioning</span>
-                    </div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-server text-blue-600"></i><span>Hosting plans for different needs</span></div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-globe text-blue-600"></i><span>Domain registration and transfer</span></div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-user text-blue-600"></i><span>Account and billing portal</span></div>
                 </div>
             </div>
 
-            <!-- Right Column: Hero Banner GIF / Illustration -->
-            <div class="lg:col-span-5 flex items-center justify-center">
-                <div class="relative w-full max-w-lg">
-                    <img src="{% static 'images/banner-3.gif' %}" alt="VeloHoster Cloud Hosting Infrastructure" class="w-full h-auto object-contain select-none pointer-events-none drop-shadow-2xl" />
+            <aside class="lg:col-span-5 lg:pl-8" aria-label="Hosting locations">
+                <div class="border-y border-slate-300">
+                    <p class="py-4 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Browse hosting locations</p>
+                    <a href="{% url 'hosting_bdix' %}" class="flex items-center justify-between border-t border-slate-200 py-4 text-sm group">
+                        <span class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-slate-500">BD</span><span class="font-semibold text-slate-800 group-hover:text-brand-700">Bangladesh</span></span><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">→</span>
+                    </a>
+                    <a href="{% url 'hosting_singapore' %}" class="flex items-center justify-between border-t border-slate-200 py-4 text-sm group">
+                        <span class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-slate-500">SG</span><span class="font-semibold text-slate-800 group-hover:text-brand-700">Singapore</span></span><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">→</span>
+                    </a>
+                    <a href="{% url 'hosting_usa' %}" class="flex items-center justify-between border-t border-slate-200 py-4 text-sm group">
+                        <span class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-slate-500">US</span><span class="font-semibold text-slate-800 group-hover:text-brand-700">United States</span></span><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">→</span>
+                    </a>
+                    <a href="{% url 'hosting_germany' %}" class="flex items-center justify-between border-t border-slate-200 py-4 text-sm group">
+                        <span class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-slate-500">DE</span><span class="font-semibold text-slate-800 group-hover:text-brand-700">Germany</span></span><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">→</span>
+                    </a>
+                    <a href="{% url 'hosting_finland' %}" class="flex items-center justify-between border-t border-slate-200 py-4 text-sm group">
+                        <span class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-slate-500">FI</span><span class="font-semibold text-slate-800 group-hover:text-brand-700">Finland</span></span><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">→</span>
+                    </a>
                 </div>
-            </div>
+            </aside>
 
         </div>
 
         <!-- ─── Trust Tech Stack Ribbon ─────────────────────────────── -->
-        <div class="mt-12 sm:mt-16 pt-8 border-t border-slate-200/80">
-            <p class="text-center text-[11px] uppercase tracking-widest font-bold text-slate-400 mb-6">
-                Powered by Industry-Leading Infrastructure &amp; Technologies
-            </p>
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 sm:gap-6 items-center justify-center opacity-80 hover:opacity-100 transition duration-300">
-                <!-- PureStorage NVMe -->
-                <div class="flex items-center justify-center px-4 py-2.5 bg-white/80 rounded-2xl border border-slate-200 shadow-2xs">
-                    <img src="{% static 'images/images (5).png' %}" alt="PureStorage NVMe Gen4" class="h-6 sm:h-7 w-auto object-contain" />
-                </div>
-                <!-- LiteSpeed -->
-                <div class="flex items-center justify-center px-4 py-2.5 bg-white/80 rounded-2xl border border-slate-200 shadow-2xs">
-                    <img src="{% static 'images/litespeed-logo-square.svg' %}" alt="LiteSpeed Web Server" class="h-6 sm:h-7 w-auto object-contain" />
-                </div>
-                <!-- cPanel -->
-                <div class="flex items-center justify-center px-4 py-2.5 bg-white/80 rounded-2xl border border-slate-200 shadow-2xs">
-                    <span class="font-black text-orange-600 text-sm sm:text-base tracking-wider flex items-center gap-1.5">
-                        <i class="fa-brands fa-cpanel text-xl"></i> cPanel
-                    </span>
-                </div>
-                <!-- BDIX Peering -->
-                <div class="flex items-center justify-center px-4 py-2.5 bg-white/80 rounded-2xl border border-slate-200 shadow-2xs">
-                    <img src="{% static 'images/images (4).png' %}" alt="BDIX Peering" class="h-6 sm:h-7 w-auto object-contain" />
-                </div>
-                <!-- WordPress -->
-                <div class="flex items-center justify-center px-4 py-2.5 bg-white/80 rounded-2xl border border-slate-200 shadow-2xs">
-                    <img src="{% static 'images/wordpress.png' %}" alt="WordPress Ready" class="h-6 sm:h-7 w-auto object-contain" />
-                </div>
-                <!-- Node.js -->
-                <div class="flex items-center justify-center px-4 py-2.5 bg-white/80 rounded-2xl border border-slate-200 shadow-2xs">
-                    <img src="{% static 'images/images (2).png' %}" alt="Node.js Enabled" class="h-6 sm:h-7 w-auto object-contain" />
-                </div>
-            </div>
+        <div class="mt-10 border-t border-slate-200 pt-5 text-center">
+            <p class="text-sm text-slate-600">Storage, control panel, SSL and software inclusions vary by plan. Review the package details before ordering.</p>
         </div>
     </div>
 </section>
@@ -115,19 +83,15 @@
 
 
 <!-- ─── 2. SEPARATE DEDICATED DOMAIN SEARCH & AI GENERATOR SECTION ───────── -->
-<section id="domain-search" class="relative py-14 sm:py-20 bg-gradient-to-b from-white via-slate-50/90 to-blue-50/40 border-b border-slate-200/80 overflow-hidden text-slate-900">
-    <!-- Soft Gradient Ambient Auras -->
-    <div class="absolute top-10 right-1/4 w-[500px] h-[400px] bg-cyan-400/15 blur-[140px] rounded-full pointer-events-none"></div>
-    <div class="absolute bottom-10 left-1/4 w-[450px] h-[450px] bg-blue-600/10 blur-[140px] rounded-full pointer-events-none"></div>
-
+<section id="domain-search" class="relative py-14 sm:py-20 bg-white border-b border-slate-200 overflow-hidden text-slate-900">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <!-- Section Header -->
         <div class="text-center max-w-3xl mx-auto mb-8">
             <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
-                Find, Report &amp; Generate <span class="bg-gradient-to-r from-blue-600 via-cyan-600 to-sky-700 bg-clip-text text-transparent">Your Dream Domain</span>
+                Search a name or explore domain ideas
             </h2>
             <p class="mt-2.5 text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed font-normal">
-                Search any name to check availability across all extensions (.com, .net, .xyz, .com.bd, etc.) or let our AI generate catchy, available domain names for your brand.
+                Check a domain name or use the name generator for suggestions. Availability is confirmed during registration.
             </p>
 
             <!-- Mode Switcher Tabs -->
@@ -261,7 +225,7 @@
                     <i class="fa-solid fa-arrows-rotate text-purple-600"></i> +1 Year Extension Included
                 </div>
                 <div class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold flex items-center gap-1.5 shadow-2xs text-[11px]">
-                    <i class="fa-solid fa-circle-check text-emerald-600"></i> Zero Downtime Migration
+                    <i class="fa-solid fa-circle-check text-emerald-600"></i> Domain transfer options
                 </div>
                 <div class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-blue-50 border border-blue-200 text-blue-900 font-semibold flex items-center gap-1.5 shadow-2xs text-[11px]">
                     <i class="fa-solid fa-shield-halved text-blue-600"></i> Free DNS Management
@@ -288,7 +252,7 @@
                 Choose Your Hosting Package
             </h2>
             <p class="mt-3 text-sm sm:text-base text-slate-600">
-                All plans include pure NVMe storage, official cPanel control panel, free AutoSSL, LiteSpeed Enterprise caching, and 24/7 dedicated support.
+                Plan features vary. Review each package for its storage, control panel, SSL, support and billing details.
             </p>
 
             <!-- Dynamic Category Navigation Tabs -->
@@ -378,7 +342,7 @@
                             <i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i> Billed Annually (1 Year Plan)
                         </div>
                         <div class="text-[10px] text-slate-400 mt-0.5 font-medium">
-                            Instant automated setup with {% if IS_USD %}Crypto, Binance &amp; Cards{% else %}bKash, Nagad, Crypto &amp; Cards{% endif %}
+                            Service options include {% if IS_USD %}Crypto, Binance &amp; Cards{% else %}bKash, Nagad, Crypto &amp; Cards{% endif %}
                         </div>
                     </div>
 
@@ -440,10 +404,10 @@
         <div class="text-center max-w-3xl mx-auto mb-16">
             <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3.5 py-1.5 rounded-full border border-indigo-200 shadow-2xs">Engineered For Performance</span>
             <h2 class="text-3xl sm:text-5xl font-black text-slate-900 mt-3 tracking-tight">
-                Why Thousands Choose VeloHoster
+                Explore VeloHoster Services
             </h2>
             <p class="mt-3 text-sm sm:text-base text-slate-600">
-                We combine industry-leading enterprise cloud hardware, ultra-fast caching technology, and direct localized optical network peering.
+                Compare hosting, domain, and server options using the features listed for each plan.
             </p>
         </div>
 
@@ -457,11 +421,11 @@
                     </div>
                     <h3 class="text-xl font-bold text-slate-900 mb-2.5">PureStorage NVMe Gen4 SSD</h3>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Industry-grade Enterprise NVMe Gen4 arrays delivering up to 7,000 MB/s read/write speeds. Database queries run up to 10x faster than standard SSD storage.
+                        Storage technology is listed in the plan details. Application performance depends on your website and workload.
                     </p>
                 </div>
                 <div class="mt-6 pt-4 border-t border-slate-200/60 flex items-center justify-center gap-2 text-xs font-bold text-blue-600">
-                    <i class="fa-solid fa-bolt"></i> <span>10x Faster Read/Write Speeds</span>
+                    <i class="fa-solid fa-hard-drive"></i> <span>Storage details by plan</span>
                 </div>
             </div>
 
@@ -471,13 +435,13 @@
                     <div class="w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex items-center justify-center p-3.5 group-hover:scale-110 group-hover:shadow-md transition duration-300">
                         <img src="{% static 'images/litespeed-logo-square.svg' %}" alt="LiteSpeed Web Server" class="max-h-14 sm:max-h-16 w-auto object-contain" />
                     </div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-2.5">LiteSpeed + LSCache Turbo</h3>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2.5">Web server and caching</h3>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Full LiteSpeed Enterprise web server license with built-in LSCache caching plugin. Delivers instant static &amp; dynamic page caching for seamless traffic surges.
+                        Web server and caching features vary by plan. Check the plan details before ordering.
                     </p>
                 </div>
                 <div class="mt-6 pt-4 border-t border-slate-200/60 flex items-center justify-center gap-2 text-xs font-bold text-emerald-600">
-                    <i class="fa-solid fa-rocket"></i> <span>Handles 10k+ Concurrent Visitors</span>
+                    <i class="fa-solid fa-rocket"></i> <span>See included features</span>
                 </div>
             </div>
 
@@ -489,11 +453,11 @@
                     </div>
                     <h3 class="text-xl font-bold text-slate-900 mb-2.5">Singapore &amp; BDIX Direct Peering</h3>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Direct optical connection to Bangladesh Internet Exchange (BDIX) with ultra-low &lt;5ms local latency and 30ms regional routing across South Asia.
+                        Bangladesh hosting options are available. Review each plan for its location and included features.
                     </p>
                 </div>
                 <div class="mt-6 pt-4 border-t border-slate-200/60 flex items-center justify-center gap-2 text-xs font-bold text-cyan-700">
-                    <i class="fa-solid fa-signal"></i> <span>Sub-5ms Bangladesh Optical Latency</span>
+                    <i class="fa-solid fa-signal"></i> <span>Bangladesh hosting plans</span>
                 </div>
             </div>
 
@@ -525,23 +489,23 @@
                     </p>
                 </div>
                 <div class="mt-6 pt-4 border-t border-slate-200/60 flex items-center justify-center gap-2 text-xs font-bold text-purple-600">
-                    <i class="fa-solid fa-shield-halved"></i> <span>99.9% Spam Free &amp; Clean Inbox</span>
+                    <i class="fa-solid fa-shield-halved"></i> <span>Custom domain email</span>
                 </div>
             </div>
 
-            <!-- Feature 6: 24/7 Human Technical Support -->
+            <!-- Feature 6: Customer Support -->
             <div class="p-8 rounded-3xl bg-slate-50/70 border border-slate-200 hover:bg-white hover:border-rose-400 hover:shadow-xl transition-all duration-300 group flex flex-col justify-between text-center">
                 <div>
                     <div class="w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex items-center justify-center p-3.5 group-hover:scale-110 group-hover:shadow-md transition duration-300">
-                        <img src="{% static 'images/17373262.png' %}" alt="24/7 Customer Support Headset" class="max-h-14 sm:max-h-16 w-auto object-contain" />
+                        <img src="{% static 'images/17373262.png' %}" alt="Customer support" class="max-h-14 sm:max-h-16 w-auto object-contain" />
                     </div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-2.5">24/7 Dedicated Human Support</h3>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2.5">Customer Support</h3>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Our expert systems engineers are available 24/7/365 via WhatsApp Live Chat and support tickets with average reply times under 15 minutes.
+                        Contact the team through WhatsApp or open a support ticket from your account.
                     </p>
                 </div>
                 <div class="mt-6 pt-4 border-t border-slate-200/60 flex items-center justify-center gap-2 text-xs font-bold text-rose-600">
-                    <i class="fa-brands fa-whatsapp text-emerald-500 text-sm"></i> <span>WhatsApp &amp; Ticket Live Assistance</span>
+                    <i class="fa-brands fa-whatsapp text-emerald-500 text-sm"></i> <span>WhatsApp and support tickets</span>
                 </div>
             </div>
 
@@ -616,7 +580,7 @@
                         </div>
                         <div>
                             <h4 class="text-sm font-bold text-white">Web File Manager &amp; Lifetime AutoSSL</h4>
-                            <p class="text-xs text-slate-400 mt-0.5">Instant browser file uploads, extraction, and automated SSL for all domains.</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Manage site files and SSL from the available control panel tools.</p>
                         </div>
                     </div>
                 </div>
@@ -631,7 +595,7 @@
                     <!-- Floating Feature Pill 1 -->
                     <div class="absolute -bottom-3 -left-3 sm:bottom-6 sm:left-6 px-4 py-2 rounded-xl bg-[#0b1b36]/90 border border-cyan-500/40 text-xs font-bold text-white shadow-xl flex items-center gap-2 backdrop-blur-md">
                         <i class="fa-solid fa-circle-check text-emerald-400"></i>
-                        <span>100% Genuine cPanel License</span>
+                        <span>cPanel plans available</span>
                     </div>
 
                     <!-- Floating Feature Pill 2 -->
@@ -718,281 +682,25 @@
 
 
 
-<!-- ─── 6.5 SEO AUTHORITY & COMPARISON: BEST HOSTING BANGLADESH & ALTERNATIVE TO HOSTINGER / NAMECHEAP ─── -->
-<section id="hosting-comparison-seo" class="py-20 sm:py-24 bg-white border-b border-slate-200 relative overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-16">
-        
-        <!-- Section Header -->
-        <div class="text-center max-w-3xl mx-auto space-y-4">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold text-blue-700 shadow-xs">
-                <i class="fa-solid fa-trophy text-amber-500"></i>
-                <span class="tracking-wider uppercase text-[11px]">Best Hosting in Bangladesh &bull; Hostinger &amp; Namecheap Alternative</span>
+<section id="choose-service" class="border-y border-slate-200 bg-slate-50 py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
+            <div class="lg:col-span-4">
+                <p class="text-sm font-semibold text-brand-700">Choose a service</p>
+                <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Start with what you need.</h2>
             </div>
-            <h2 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-                আন্তর্জাতিক মানের হোস্টিং, <span class="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">দেশীয় সুবিধায়</span>
-            </h2>
-            <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                আন্তর্জাতিক প্রোভাইডার Hostinger বা Namecheap থেকে ডোমেইন-হোস্টিং কিনতে গেলে পাসপোর্ট ও ডুয়াল কারেন্সি কার্ডের প্রয়োজন হয়। ভেলোহোস্টারে পাচ্ছেন একই প্রিমিয়াম টেকনোলজি — সরাসরি বিকাশ, নগদ বা কার্ডে পেমেন্ট এবং আল্ট্রা-ফাস্ট BDIX ও সিঙ্গাপুর ক্লাউড স্পিড।
-            </p>
-        </div>
-
-        <!-- Comparison Table (Desktop & Mobile Responsive) -->
-        <div class="bg-gradient-to-b from-slate-50 to-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-lg overflow-x-auto">
-            <table class="w-full text-left border-collapse min-w-[650px]">
-                <thead>
-                    <tr class="border-b border-slate-200 text-xs font-extrabold uppercase tracking-wider text-slate-500">
-                        <th class="py-4 px-4 w-1/3">ফিচার / সুবিধা</th>
-                        <th class="py-4 px-4 w-1/4 bg-blue-600/5 text-blue-700 font-black rounded-t-2xl">
-                            <span class="flex items-center gap-1.5 text-sm">
-                                <i class="fa-solid fa-bolt text-amber-500"></i> {{ COMPANY_NAME|default:'VeloHoster' }}
-                            </span>
-                        </th>
-                        <th class="py-4 px-4 w-1/5 text-slate-600 font-bold">Hostinger</th>
-                        <th class="py-4 px-4 w-1/5 text-slate-600 font-bold">Namecheap</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 text-xs sm:text-sm">
-                    <tr class="hover:bg-slate-50/50 transition">
-                        <td class="py-4 px-4 font-bold text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-credit-card text-blue-500"></i>
-                            <span>লোকাল পেমেন্ট (বিকাশ / নগদ)</span>
-                        </td>
-                        <td class="py-4 px-4 bg-blue-600/5 font-black text-emerald-600">
-                            <i class="fa-solid fa-circle-check text-emerald-500 mr-1.5"></i> হ্যাঁ (ইনস্ট্যান্ট একটিভ)
-                        </td>
-                        <td class="py-4 px-4 text-rose-500 font-medium">
-                            <i class="fa-solid fa-circle-xmark text-rose-400 mr-1.5"></i> নেই (ডলার কার্ড আবশ্যক)
-                        </td>
-                        <td class="py-4 px-4 text-rose-500 font-medium">
-                            <i class="fa-solid fa-circle-xmark text-rose-400 mr-1.5"></i> নেই (ডলার কার্ড আবশ্যক)
-                        </td>
-                    </tr>
-                    <tr class="hover:bg-slate-50/50 transition">
-                        <td class="py-4 px-4 font-bold text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-gauge-high text-emerald-500"></i>
-                            <span>বাংলাদেশ লেটেন্সি (Ping)</span>
-                        </td>
-                        <td class="py-4 px-4 bg-blue-600/5 font-black text-emerald-600">
-                            <i class="fa-solid fa-bolt text-amber-500 mr-1.5"></i> 1-5ms (BDIX) / 30ms (SG)
-                        </td>
-                        <td class="py-4 px-4 text-slate-600">
-                            150 - 220ms (ধীরগতি)
-                        </td>
-                        <td class="py-4 px-4 text-slate-600">
-                            180 - 260ms (ধীরগতি)
-                        </td>
-                    </tr>
-                    <tr class="hover:bg-slate-50/50 transition">
-                        <td class="py-4 px-4 font-bold text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-hard-drive text-indigo-500"></i>
-                            <span>স্টোরেজ ড্রাইভ</span>
-                        </td>
-                        <td class="py-4 px-4 bg-blue-600/5 font-black text-slate-900">
-                            Pure NVMe Gen4 (7,000 MB/s)
-                        </td>
-                        <td class="py-4 px-4 text-slate-600">
-                            Standard SSD
-                        </td>
-                        <td class="py-4 px-4 text-slate-600">
-                            Shared SSD
-                        </td>
-                    </tr>
-                    <tr class="hover:bg-slate-50/50 transition">
-                        <td class="py-4 px-4 font-bold text-slate-900 flex items-center gap-2">
-                            <i class="fa-brands fa-cpanel text-orange-500 text-base"></i>
-                            <span>কন্ট্রোল প্যানেল</span>
-                        </td>
-                        <td class="py-4 px-4 bg-blue-600/5 font-black text-slate-900">
-                            অফিসিয়াল cPanel + Softaculous
-                        </td>
-                        <td class="py-4 px-4 text-slate-600">
-                            hPanel (কাস্টম)
-                        </td>
-                        <td class="py-4 px-4 text-slate-600">
-                            Standard cPanel
-                        </td>
-                    </tr>
-                    <tr class="hover:bg-slate-50/50 transition">
-                        <td class="py-4 px-4 font-bold text-slate-900 flex items-center gap-2">
-                            <i class="fa-solid fa-server text-teal-500"></i>
-                            <span>সার্ভার লোকেশন</span>
-                        </td>
-                        <td class="py-4 px-4 bg-blue-600/5 font-black text-blue-700">
-                            ঢাকা (BDIX), সিঙ্গাপুর, USA, জার্মানি
-                        </td>
-                        <td class="py-4 px-4 text-slate-600">
-                            সীমিত লোকেশন
-                        </td>
-                        <td class="py-4 px-4 text-slate-600">
-                            USA ও UK
-                        </td>
-                    </tr>
-                    <tr class="hover:bg-slate-50/50 transition">
-                        <td class="py-4 px-4 font-bold text-slate-900 flex items-center gap-2">
-                            <i class="fa-brands fa-whatsapp text-emerald-500 text-base"></i>
-                            <span>কাস্টমার সাপোর্ট</span>
-                        </td>
-                        <td class="py-4 px-4 bg-blue-600/5 font-black text-emerald-600 rounded-b-2xl">
-                            ২৪/৭ সরাসরি হোয়াটসঅ্যাপ ও বাংলা কল
-                        </td>
-                        <td class="py-4 px-4 text-slate-600">
-                            বট ও ইংলিশ চ্যাট
-                        </td>
-                        <td class="py-4 px-4 text-slate-600">
-                            টিকেট ও ইংলিশ চ্যাট
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-
-        <!-- 5 High-Intent Keyword Feature Cards (BDIX, Singapore, USA, Germany/Europe, Cheap Domain) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- 1. BDIX Hosting Bangladesh -->
-            <div class="p-7 rounded-3xl bg-slate-50/80 border border-slate-200 hover:border-emerald-500 hover:bg-white hover:shadow-xl transition-all duration-300 space-y-4">
-                <div class="flex items-center justify-between">
-                    <span class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-base">
-                        🇧🇩
-                    </span>
-                    <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">
-                        1-5ms Ping
-                    </span>
-                </div>
-                <div>
-                    <h3 class="text-lg font-black text-slate-900">BDIX হোস্টিং (bdx hosting)</h3>
-                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-                        বাংলাদেশের ভিজিটরদের জন্য সবচেয়ে দ্রুতগতির ওয়েবসাইট তৈরি করুন। সকল লোকাল আইএসপি (GP, Robi, Link3, AmberIT) এর সাথে সরাসরি ফাইবার পেয়ারিং।
-                    </p>
-                </div>
-                <div class="pt-2">
-                    <a href="{% url 'hosting_bdix' %}" class="text-xs font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1.5">
-                        <span>BDIX প্যাকেজ দেখুন</span>
-                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                    </a>
-                </div>
-            </div>
-
-            <!-- 2. Singapore NVMe Cloud -->
-            <div class="p-7 rounded-3xl bg-slate-50/80 border border-slate-200 hover:border-rose-500 hover:bg-white hover:shadow-xl transition-all duration-300 space-y-4">
-                <div class="flex items-center justify-between">
-                    <span class="w-10 h-10 rounded-2xl bg-rose-100 text-rose-700 flex items-center justify-center font-bold text-base">
-                        🇸🇬
-                    </span>
-                    <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-rose-50 text-rose-700 border border-rose-200">
-                        30ms Latency
-                    </span>
-                </div>
-                <div>
-                    <h3 class="text-lg font-black text-slate-900">সিঙ্গাপুর হোস্টিং (singapur hosting)</h3>
-                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-                        দক্ষিণ এশিয়া ও বাংলাদেশ উভয় ট্রাফিকের জন্য আদর্শ। Equinix SG ডেটাসেন্টার, LiteSpeed এন্টারপ্রাইজ ওয়েব সার্ভার ও Pure NVMe ড্রাইভ।
-                    </p>
-                </div>
-                <div class="pt-2">
-                    <a href="{% url 'hosting_singapore' %}" class="text-xs font-bold text-rose-700 hover:text-rose-800 flex items-center gap-1.5">
-                        <span>সিঙ্গাপুর প্ল্যান দেখুন</span>
-                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                    </a>
-                </div>
-            </div>
-
-            <!-- 3. USA Super-Fast Cloud -->
-            <div class="p-7 rounded-3xl bg-slate-50/80 border border-slate-200 hover:border-blue-500 hover:bg-white hover:shadow-xl transition-all duration-300 space-y-4">
-                <div class="flex items-center justify-between">
-                    <span class="w-10 h-10 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-base">
-                        🇺🇸
-                    </span>
-                    <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-blue-50 text-blue-700 border border-blue-200">
-                        Global Reach
-                    </span>
-                </div>
-                <div>
-                    <h3 class="text-lg font-black text-slate-900">USA হোস্টিং (usa hosting)</h3>
-                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-                        বিশ্বব্যাপী ভিজিটর ও আন্তর্জাতিক ক্লায়েন্টদের জন্য সেরা ড্যালাস ও নিউ জার্সি সার্ভার। 100Gbps DDoS প্রোটেকশন ও 99.99% আপটাইম।
-                    </p>
-                </div>
-                <div class="pt-2">
-                    <a href="{% url 'hosting_usa' %}" class="text-xs font-bold text-blue-700 hover:text-blue-800 flex items-center gap-1.5">
-                        <span>USA প্ল্যান দেখুন</span>
-                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                    </a>
-                </div>
-            </div>
-
-            <!-- 4. Germany & Europe Cloud -->
-            <div class="p-7 rounded-3xl bg-slate-50/80 border border-slate-200 hover:border-amber-500 hover:bg-white hover:shadow-xl transition-all duration-300 space-y-4">
-                <div class="flex items-center justify-between">
-                    <span class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-base">
-                        🇩🇪
-                    </span>
-                    <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-amber-50 text-amber-800 border border-amber-200">
-                        Frankfurt &amp; Europe
-                    </span>
-                </div>
-                <div>
-                    <h3 class="text-lg font-black text-slate-900">জার্মানি ও ইউরোপ হোস্টিং (garmany / erup hosting)</h3>
-                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-                        ইউরোপিয়ান ক্লায়েন্টদের জন্য ফ্রাঙ্কফুর্ট DE-CIX পেয়ারিং ও ফিনল্যান্ড গ্রীন ক্লাউড। ১০০% GDPR ডাটা প্রাইভেসি কমপ্লায়েন্ট।
-                    </p>
-                </div>
-                <div class="pt-2">
-                    <a href="{% url 'hosting_germany' %}" class="text-xs font-bold text-amber-800 hover:text-amber-900 flex items-center gap-1.5">
-                        <span>জার্মানি ও ইউরোপ প্ল্যান দেখুন</span>
-                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                    </a>
-                </div>
-            </div>
-
-            <!-- 5. Cheap Domain Registration -->
-            <div class="p-7 rounded-3xl bg-slate-50/80 border border-slate-200 hover:border-purple-500 hover:bg-white hover:shadow-xl transition-all duration-300 space-y-4">
-                <div class="flex items-center justify-between">
-                    <span class="w-10 h-10 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-base">
-                        🌐
-                    </span>
-                    <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-purple-50 text-purple-700 border border-purple-200">
-                        Best Rate BD
-                    </span>
-                </div>
-                <div>
-                    <h3 class="text-lg font-black text-slate-900">কম দামে ডোমেইন কিনুন (kom dame domain)</h3>
-                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-                        .com, .net, .org, .xyz ও .com.bd ডোমেইন রেজিস্ট্রেশন করুন সবচেয়ে কম খরচে। সাথে আজীবন ফ্রি DNS ও WHOIS প্রাইভেসি সুবিধা।
-                    </p>
-                </div>
-                <div class="pt-2">
-                    <a href="{% url 'domain_register' %}" class="text-xs font-bold text-purple-700 hover:text-purple-800 flex items-center gap-1.5">
-                        <span>ডোমেইন রেট ও সার্চ</span>
-                        <i class="fa-solid fa-arrow-right text-[10px]"></i>
-                    </a>
-                </div>
-            </div>
-
-            <!-- 6. 24/7 Bangla Support & cPanel -->
-            <div class="p-7 rounded-3xl bg-slate-50/80 border border-slate-200 hover:border-teal-500 hover:bg-white hover:shadow-xl transition-all duration-300 space-y-4">
-                <div class="flex items-center justify-between">
-                    <span class="w-10 h-10 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center font-bold text-base">
-                        <i class="fa-solid fa-shield-halved"></i>
-                    </span>
-                    <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase bg-teal-50 text-teal-700 border border-teal-200">
-                        100% Reliable
-                    </span>
-                </div>
-                <div>
-                    <h3 class="text-lg font-black text-slate-900">অফিসিয়াল cPanel ও ২৪/৭ বাংলা সাপোর্ট</h3>
-                    <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-                        কোনো থার্ড পার্টি জটিলতা নয়—১০০% আসল cPanel, সফটাকুলাস দিয়ে ১-ক্লিক ওয়ার্ডপ্রেস এবং যেকোনো সময় সরাসরি হোয়াটসঅ্যাপে সাপোর্ট।
-                    </p>
-                </div>
-                <div class="pt-2">
-                    <a href="https://wa.me/{{ WHATSAPP_NUMBER }}?text=Hello%20{{ COMPANY_NAME|default:'VeloHoster' }}%20Support,%20I%20want%20to%20know%20more." target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-emerald-600 hover:text-emerald-700 flex items-center gap-1.5">
-                        <i class="fa-brands fa-whatsapp text-sm"></i>
-                        <span>হোয়াটসঅ্যাপে কথা বলুন</span>
-                    </a>
-                </div>
+            <div class="lg:col-span-8 divide-y divide-slate-200">
+                <a href="#packages" class="flex items-center justify-between gap-6 py-5 group">
+                    <div><h3 class="font-semibold text-slate-900 group-hover:text-brand-700">Web hosting</h3><p class="mt-1 text-sm text-slate-600">Compare locations, billing periods and package limits.</p></div><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">?</span>
+                </a>
+                <a href="{% url 'domain_register' %}" class="flex items-center justify-between gap-6 py-5 group">
+                    <div><h3 class="font-semibold text-slate-900 group-hover:text-brand-700">Domain registration</h3><p class="mt-1 text-sm text-slate-600">Search extensions and review registration pricing.</p></div><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">?</span>
+                </a>
+                <a href="{% url 'hosting_reseller' %}" class="flex items-center justify-between gap-6 py-5 group">
+                    <div><h3 class="font-semibold text-slate-900 group-hover:text-brand-700">Reseller and VPS plans</h3><p class="mt-1 text-sm text-slate-600">Review available plans and their listed resources.</p></div><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">?</span>
+                </a>
             </div>
         </div>
-
     </div>
 </section>
 
@@ -1007,7 +715,7 @@
             Launch Your Website on {{ COMPANY_NAME|default:'VeloHoster' }} Today
         </h2>
         <p class="mt-4 text-sm text-cyan-100 max-w-xl mx-auto leading-relaxed">
-            Join thousands of businesses powered by next-generation NVMe cloud servers, instant payment automation, and 24/7 dedicated support.
+            Review available plans and service details, then choose the setup that fits your project.
         </p>
         <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a href="{% url 'register' %}" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white text-slate-950 font-black text-sm hover:bg-slate-50 transition shadow-lg flex items-center justify-center gap-2">
@@ -1271,7 +979,7 @@
                                 </span>
                             </div>
                             <p class="text-xs text-slate-500 mt-1">
-                                ${primary.is_available ? 'Primary recommendation! Ready for instant registry activation.' : 'This domain is already registered. Check alternative TLD extensions below.'}
+                                ${primary.is_available ? 'This domain appears available. Continue to checkout to review registration details.' : 'This domain is already registered. Check alternative TLD extensions below.'}
                             </p>
                         </div>
                     </div>
@@ -1304,7 +1012,7 @@
                             <p class="text-xs text-slate-500 mt-0.5">Showing ${visibleResults.length} of ${totalCount} extension reports</p>
                         </div>
                         <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-[11px] font-bold border border-blue-200">
-                            100% Live Availability
+                            Availability results
                         </span>
                     </div>
 

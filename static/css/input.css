@@ -10,6 +10,7 @@ body {
   -webkit-tap-highlight-color: transparent;
   font-family: 'Inter', sans-serif;
   -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
 }
 
 *,
@@ -18,9 +19,71 @@ body {
   box-sizing: border-box;
 }
 
-.gradient-brand { background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%); }
-.gradient-subtle { background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); }
-.border-subtle { border-color: #e2e8f0; }
+:root {
+  color-scheme: light;
+  --vh-navy: #101b35;
+  --vh-blue: #3978f6;
+  --vh-blue-hover: #2865df;
+  --vh-surface: #f5f7fa;
+  --vh-border: #e2e7ef;
+  --vh-muted: #5d687b;
+}
+
+.gradient-brand { background: var(--vh-blue); }
+.gradient-subtle { background: linear-gradient(180deg, #ffffff 0%, var(--vh-surface) 100%); }
+.border-subtle { border-color: var(--vh-border); }
+
+.site-content h1 {
+  color: var(--vh-navy);
+  font-weight: 720;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.site-content h2 {
+  color: var(--vh-navy);
+  font-weight: 680;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.site-content input,
+.site-content select,
+.site-content textarea {
+  border-radius: 0.7rem;
+}
+
+.site-content input:focus,
+.site-content select:focus,
+.site-content textarea:focus {
+  border-color: var(--vh-blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--vh-blue) 16%, transparent);
+}
+
+body[data-route^="hosting_"] .site-content > div.bg-surface-50 {
+  background-color: #fff;
+}
+
+body[data-route^="hosting_"] .site-content > div.bg-surface-50 > div.max-w-7xl {
+  max-width: 76rem;
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--vh-blue) 58%, white);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
 
 .overflow-x-auto {
   -webkit-overflow-scrolling: touch;

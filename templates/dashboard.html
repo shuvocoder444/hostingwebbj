@@ -111,7 +111,7 @@
                             <div class="w-6 text-center text-base shrink-0 text-slate-500 group-hover:text-brand-600"><i class="fa-solid fa-headset"></i></div>
                             <span class="sidebar-text-element whitespace-nowrap">Support Tickets</span>
                         </div>
-                        <span class="sidebar-text-element text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">24/7</span>
+                        <span class="sidebar-text-element text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">Support</span>
                     </a>
 
  {% if user.is_staff or user.role == 'admin' %}
@@ -319,7 +319,7 @@
  </div>
  <div class="text-3xl font-extrabold text-emerald-600">{{ CURRENCY_SYMBOL }}{{ profile.credit_balance|currency_val:CURRENT_CURRENCY }}</div>
  <div class="text-xs text-emerald-700 font-semibold mt-2 flex items-center gap-1">
- <span>Instant 1-Click Pay Ready</span>
+ <span>Online payment options</span>
  </div>
  </div>
  </div>
@@ -330,7 +330,7 @@
  <div>
  <span class="text-[10px] font-bold uppercase tracking-wider bg-brand-600 text-white px-2 py-0.5 rounded-full">WHOIS LIVE SEARCH</span>
  <h3 class="text-lg font-bold text-slate-900 mt-1">Search & Register a New Domain</h3>
- <p class="text-xs text-slate-500">Instant automated registration with global DNS protection.</p>
+ <p class="text-xs text-slate-500">Domain registration options and DNS settings are available from this page.</p>
  </div>
  <div class="flex gap-2">
  <button onclick="openDomainOrderModal()" class="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs rounded-xl shadow-xs transition">
@@ -543,7 +543,7 @@
  </a>
  {% if acc.status == 'active' %}
  <a href="{% url 'service_sso' acc.id %}" target="_blank"
- class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 rounded-lg text-xs font-semibold transition border border-slate-200 shadow-2xs" title="Instant SSO login to cPanel">
+ class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white hover:bg-slate-50 text-slate-700 rounded-lg text-xs font-semibold transition border border-slate-200 shadow-2xs" title="Open cPanel">
  <i class="fa-solid fa-arrow-up-right-from-square"></i> cPanel
  </a>
  {% elif acc.status == 'pending' %}
@@ -787,7 +787,7 @@
  <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
  <div>
  <h2 class="text-xl font-bold text-slate-900">Order Web Hosting Services</h2>
- <p class="text-xs text-slate-500">Pick a high-performance plan with instant automated cloud provisioning.</p>
+ <p class="text-xs text-slate-500">Compare available plans and their included resources.</p>
  </div>
  </div>
 
@@ -947,7 +947,7 @@
  </div>
  <div>
  <h3 class="text-xl font-bold text-slate-900">Order Web Hosting</h3>
- <p class="text-xs text-slate-500">Instant automated provisioning upon invoice payment.</p>
+ <p class="text-xs text-slate-500">Service activation begins after payment confirmation. Processing time varies by service.</p>
  </div>
  </div>
 
@@ -1002,7 +1002,7 @@
  </div>
  <div>
  <h3 class="text-xl font-bold text-slate-900">Register a New Domain</h3>
- <p class="text-xs text-slate-500">Instant automated domain registration with global DNS protection.</p>
+ <p class="text-xs text-slate-500">Review domain registration options and DNS settings from this page.</p>
  </div>
  </div>
 
@@ -1143,19 +1143,21 @@
             </div>
             <div>
                 <h3 class="text-base font-extrabold text-slate-900" id="health-modal-domain">domain.com</h3>
-                <p class="text-xs text-slate-400">Automated Website Health &amp; Security Inspection</p>
+                <p class="text-xs text-slate-400">Website response, certificate, DNS and page-content checks</p>
             </div>
         </div>
+
+        <p id="health-modal-error" class="hidden rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900" role="status"></p>
 
         <!-- Overall Score Card -->
         <div class="p-4 rounded-2xl bg-gradient-to-r from-emerald-50 via-teal-50 to-slate-50 border border-emerald-200 flex items-center justify-between">
             <div>
                 <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Security &amp; Health Grade</div>
                 <div class="text-xl font-black text-emerald-800 flex items-center gap-2 mt-0.5">
-                    <span id="health-modal-score">100%</span>
-                    <span class="text-xs font-bold text-emerald-700" id="health-modal-label">Optimal &amp; Clean</span>
+                    <span id="health-modal-score">—</span>
+                    <span class="text-xs font-bold text-slate-600" id="health-modal-label">Awaiting check</span>
                 </div>
-                <div class="text-[10px] text-slate-400 mt-0.5" id="health-modal-scanned">Continuous scanning active</div>
+                <div class="text-[10px] text-slate-400 mt-0.5" id="health-modal-scanned">Checks run when you open this panel.</div>
             </div>
             <button type="button" onclick="fetchHealthData(true)" id="btn-rescan-health"
                 class="px-3.5 py-2 rounded-xl bg-white hover:bg-emerald-50 text-emerald-700 font-bold text-xs border border-emerald-200 shadow-2xs transition flex items-center gap-1.5 cursor-pointer">
@@ -1172,8 +1174,8 @@
                     <span>HTTP Status</span>
                     <i class="fa-solid fa-signal text-emerald-500"></i>
                 </div>
-                <div id="health-card-http-status" class="font-bold text-slate-900">200 OK (Online)</div>
-                <div class="text-[10px] text-slate-500">Response: <span id="health-card-http-latency">95 ms</span></div>
+                <div id="health-card-http-status" class="font-bold text-slate-900">Not checked</div>
+                <div class="text-[10px] text-slate-500">Response: <span id="health-card-http-latency">—</span></div>
             </div>
 
             <!-- SSL Encryption -->
@@ -1182,8 +1184,8 @@
                     <span>SSL Certificate</span>
                     <i class="fa-solid fa-lock text-emerald-500"></i>
                 </div>
-                <div id="health-card-ssl-status" class="font-bold text-slate-900">Valid &amp; Secure</div>
-                <div class="text-[10px] text-slate-500 truncate" id="health-card-ssl-issuer">Let's Encrypt / AutoSSL</div>
+                <div id="health-card-ssl-status" class="font-bold text-slate-900">Not checked</div>
+                <div class="text-[10px] text-slate-500 truncate" id="health-card-ssl-issuer">—</div>
             </div>
 
             <!-- DNS Resolution -->
@@ -1192,8 +1194,8 @@
                     <span>DNS Routing</span>
                     <i class="fa-solid fa-network-wired text-emerald-500"></i>
                 </div>
-                <div id="health-card-dns-status" class="font-bold text-slate-900">Pointed &amp; Resolved</div>
-                <div class="text-[10px] font-mono text-slate-500 truncate" id="health-card-dns-ip">131.153.233.53</div>
+                <div id="health-card-dns-status" class="font-bold text-slate-900">Not checked</div>
+                <div class="text-[10px] font-mono text-slate-500 truncate" id="health-card-dns-ip">—</div>
             </div>
 
             <!-- Malware & Safety -->
@@ -1202,8 +1204,8 @@
                     <span>Malware Guard</span>
                     <i class="fa-solid fa-shield-virus text-emerald-500"></i>
                 </div>
-                <div id="health-card-malware-status" class="font-bold text-emerald-700">Clean &amp; Safe</div>
-                <div class="text-[10px] text-slate-500 truncate" id="health-card-malware-notes">No threats found</div>
+                <div id="health-card-malware-status" class="font-bold text-slate-700">Not checked</div>
+                <div class="text-[10px] text-slate-500 truncate" id="health-card-malware-notes">Checks a limited set of suspicious page patterns.</div>
             </div>
         </div>
 
@@ -1596,6 +1598,18 @@
      currentHealthDomain = domain;
 
      document.getElementById('health-modal-domain').textContent = domain || 'domain.com';
+     const errorEl = document.getElementById('health-modal-error');
+     if (errorEl) { errorEl.textContent = ''; errorEl.classList.add('hidden'); }
+     document.getElementById('health-modal-score').textContent = '—';
+     document.getElementById('health-modal-label').textContent = 'Checking';
+     document.getElementById('health-modal-scanned').textContent = 'Running website checks…';
+     document.getElementById('health-card-http-status').textContent = 'Checking…';
+     document.getElementById('health-card-http-latency').textContent = '—';
+     document.getElementById('health-card-ssl-status').textContent = 'Checking…';
+     document.getElementById('health-card-ssl-issuer').textContent = '—';
+     document.getElementById('health-card-dns-status').textContent = 'Checking…';
+     document.getElementById('health-card-dns-ip').textContent = '—';
+     document.getElementById('health-card-malware-status').textContent = 'Checking…';
      const modal = document.getElementById('health-check-modal');
      modal.classList.remove('hidden');
      modal.classList.add('flex');
@@ -1618,16 +1632,22 @@
      const url = `/services/${currentHealthAccId}/health-check/${forceRefresh ? '?refresh=1' : ''}`;
 
      fetch(url)
-         .then(res => res.json())
+         .then(res => {
+             if (!res.ok) throw new Error('Health checks could not be loaded.');
+             return res.json();
+         })
          .then(data => {
              if (icon) icon.classList.remove('fa-spin');
              if (data.success && data.health) {
                  renderHealthUI(data.health);
+             } else {
+                 throw new Error('Health checks could not be loaded.');
              }
          })
-         .catch(err => {
+         .catch(() => {
              if (icon) icon.classList.remove('fa-spin');
-             console.error('Health check error:', err);
+             const errorEl = document.getElementById('health-modal-error');
+             if (errorEl) { errorEl.textContent = 'We could not load website checks. Try again in a moment.'; errorEl.classList.remove('hidden'); }
          });
  }
 
@@ -1677,11 +1697,11 @@
      const malwareStatus = document.getElementById('health-card-malware-status');
      const malwareNotes = document.getElementById('health-card-malware-notes');
      if (malwareStatus) {
-         malwareStatus.textContent = h.security_ok ? 'Clean & Safe' : 'Threats Detected';
-         malwareStatus.className = h.security_ok ? 'font-bold text-emerald-700' : 'font-bold text-rose-600';
+         malwareStatus.textContent = !h.security_checked ? 'Not checked' : (h.security_ok ? 'No configured pattern found' : 'Flagged page content found');
+         malwareStatus.className = !h.security_checked ? 'font-bold text-slate-700' : (h.security_ok ? 'font-bold text-emerald-700' : 'font-bold text-rose-600');
      }
      if (malwareNotes) {
-         malwareNotes.textContent = h.threats && h.threats.length > 0 ? h.threats.join(', ') : 'No threats found';
+         malwareNotes.textContent = h.threats && h.threats.length > 0 ? h.threats.join(', ') : (h.security_checked ? 'Limited pattern check of inspected page content.' : 'Page content could not be checked.');
      }
  }
 
