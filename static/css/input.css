@@ -34,16 +34,14 @@ body {
 .border-subtle { border-color: var(--vh-border); }
 
 .site-content h1 {
-  color: var(--vh-navy);
-  font-weight: 720;
+  font-weight: 800;
   letter-spacing: -0.035em;
   line-height: 1.08;
   text-wrap: balance;
 }
 
 .site-content h2 {
-  color: var(--vh-navy);
-  font-weight: 680;
+  font-weight: 800;
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
