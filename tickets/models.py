@@ -124,3 +124,28 @@ class TicketAttachment(models.Model):
 
     def __str__(self):
         return self.filename
+
+
+class LiveChatMessage(models.Model):
+    """Per-account persistent live support chat messages."""
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    user = models.ForeignKey(
+        User, on_delete=models.CASCADE, related_name='live_chat_messages', db_index=True,
+        help_text='Client account that owns this conversation thread.'
+    )
+    sender = models.ForeignKey(
+        User, on_delete=models.SET_NULL, null=True, blank=True, related_name='sent_live_chats'
+    )
+    is_staff = models.BooleanField(default=False, db_index=True)
+    message = models.TextField()
+    is_read = models.BooleanField(default=False, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ['created_at']
+        verbose_name = 'Live Chat Message'
+        verbose_name_plural = 'Live Chat Messages'
+
+    def __str__(self):
+        role = 'Support' if self.is_staff else 'Client'
+        return f"[{role}] {self.user.email}: {self.message[:40]}"

@@ -205,3 +205,192 @@ def ticket_attachment_download_view(request, attachment_id):
         raise Http404("Attachment not found.")
 
     return FileResponse(open(attachment.file.path, 'rb'), as_attachment=True, filename=attachment.filename)
+
+
+# ─── LIVE SUPPORT CHAT (PER-ACCOUNT PERSISTENT CONVERSATIONS) ────────────────
+
+def _is_admin_user(user) -> bool:
+    return bool(user and user.is_authenticated and (user.is_staff or getattr(user, 'role', '') == 'admin'))
+
+
+def _serialize_chat_msg(m):
+    return {
+        'id': str(m.id),
+        'is_staff': m.is_staff,
+        'sender_name': (m.sender.get_full_name() or m.sender.email) if m.sender else ('Support Team' if m.is_staff else 'Client'),
+        'message': m.message,
+        'is_read': m.is_read,
+        'created_at': timezone.localtime(m.created_at).strftime('%b %d, %I:%M %p'),
+    }
+
+
+@login_required
+def client_chat_messages_api(request):
+    """Return full saved live chat history for the logged-in client account."""
+    from django.http import JsonResponse
+    from .models import LiveChatMessage
+
+    qs = LiveChatMessage.objects.filter(user=request.user).select_related('sender').order_by('created_at')
+    msgs = [_serialize_chat_msg(m) for m in qs]
+
+    if request.GET.get('mark_read') == '1':
+        LiveChatMessage.objects.filter(user=request.user, is_staff=True, is_read=False).update(is_read=True)
+
+    unread = LiveChatMessage.objects.filter(user=request.user, is_staff=True, is_read=False).count()
+    return JsonResponse({'success': True, 'messages': msgs, 'unread_count': unread})
+
+
+@login_required
+def client_chat_send_api(request):
+    """Save a new live chat message from the logged-in client."""
+    import json
+    from django.http import JsonResponse
+    from .models import LiveChatMessage
+
+    if request.method != 'POST':
+        return JsonResponse({'success': False, 'error': 'POST required'}, status=405)
+
+    text = ''
+    if request.content_type and 'application/json' in request.content_type:
+        try:
+            body = json.loads(request.body.decode('utf-8'))
+            text = (body.get('message') or '').strip()
+        except Exception:
+            pass
+    else:
+        text = (request.POST.get('message') or '').strip()
+
+    if not text:
+        return JsonResponse({'success': False, 'error': 'Message cannot be empty'}, status=400)
+
+    msg = LiveChatMessage.objects.create(
+        user=request.user,
+        sender=request.user,
+        is_staff=False,
+        message=text[:2000],
+        is_read=False,
+    )
+    return JsonResponse({'success': True, 'message': _serialize_chat_msg(msg)})
+
+
+@login_required
+def admin_chat_threads_api(request):
+    """Admin: List all client accounts with saved chat history, sorted by latest activity."""
+    from django.http import JsonResponse
+    from django.contrib.auth import get_user_model
+    from django.db.models import Max, Count
+    from .models import LiveChatMessage
+
+    if not _is_admin_user(request.user):
+        return JsonResponse({'success': False, 'error': 'Permission denied'}, status=403)
+
+    User = get_user_model()
+    # Get all users who have chat messages, plus recent clients
+    chatted_user_ids = (
+        LiveChatMessage.objects.values('user')
+        .annotate(last_at=Max('created_at'))
+        .order_by('-last_at')
+    )
+    ordered_ids = [row['user'] for row in chatted_user_ids]
+
+    threads = []
+    seen = set()
+    for uid in ordered_ids:
+        u = User.objects.filter(id=uid).first()
+        if not u:
+            continue
+        seen.add(u.id)
+        last_msg = LiveChatMessage.objects.filter(user=u).order_by('-created_at').first()
+        unread = LiveChatMessage.objects.filter(user=u, is_staff=False, is_read=False).count()
+        threads.append({
+            'user_id': str(u.id),
+            'name': u.get_full_name() or u.email,
+            'email': u.email,
+            'last_message': (last_msg.message[:65] + '...') if (last_msg and len(last_msg.message) > 65) else (last_msg.message if last_msg else ''),
+            'last_at': timezone.localtime(last_msg.created_at).strftime('%b %d, %I:%M %p') if last_msg else '',
+            'unread_count': unread,
+        })
+
+    # Also include active non-admin clients who haven't chatted yet so admin can initiate chat
+    for u in User.objects.filter(is_staff=False).exclude(id__in=seen).order_by('-date_joined')[:30]:
+        threads.append({
+            'user_id': str(u.id),
+            'name': u.get_full_name() or u.email,
+            'email': u.email,
+            'last_message': 'No messages yet',
+            'last_at': '',
+            'unread_count': 0,
+        })
+
+    total_unread = LiveChatMessage.objects.filter(is_staff=False, is_read=False).count()
+    return JsonResponse({'success': True, 'threads': threads, 'total_unread': total_unread})
+
+
+@login_required
+def admin_chat_messages_api(request, user_id):
+    """Admin: Load full saved chat history for a specific client account."""
+    from django.http import JsonResponse
+    from django.contrib.auth import get_user_model
+    from .models import LiveChatMessage
+
+    if not _is_admin_user(request.user):
+        return JsonResponse({'success': False, 'error': 'Permission denied'}, status=403)
+
+    User = get_user_model()
+    client_user = get_object_or_404(User, id=user_id)
+
+    qs = LiveChatMessage.objects.filter(user=client_user).select_related('sender').order_by('created_at')
+    msgs = [_serialize_chat_msg(m) for m in qs]
+
+    # Mark client messages as read by admin
+    LiveChatMessage.objects.filter(user=client_user, is_staff=False, is_read=False).update(is_read=True)
+
+    return JsonResponse({
+        'success': True,
+        'client': {
+            'user_id': str(client_user.id),
+            'name': client_user.get_full_name() or client_user.email,
+            'email': client_user.email,
+        },
+        'messages': msgs,
+    })
+
+
+@login_required
+def admin_chat_send_api(request, user_id):
+    """Admin: Send a live chat reply to a specific client account."""
+    import json
+    from django.http import JsonResponse
+    from django.contrib.auth import get_user_model
+    from .models import LiveChatMessage
+
+    if not _is_admin_user(request.user):
+        return JsonResponse({'success': False, 'error': 'Permission denied'}, status=403)
+
+    if request.method != 'POST':
+        return JsonResponse({'success': False, 'error': 'POST required'}, status=405)
+
+    User = get_user_model()
+    client_user = get_object_or_404(User, id=user_id)
+
+    text = ''
+    if request.content_type and 'application/json' in request.content_type:
+        try:
+            body = json.loads(request.body.decode('utf-8'))
+            text = (body.get('message') or '').strip()
+        except Exception:
+            pass
+    else:
+        text = (request.POST.get('message') or '').strip()
+
+    if not text:
+        return JsonResponse({'success': False, 'error': 'Message cannot be empty'}, status=400)
+
+    msg = LiveChatMessage.objects.create(
+        user=client_user,
+        sender=request.user,
+        is_staff=True,
+        message=text[:2000],
+        is_read=False,
+    )
+    return JsonResponse({'success': True, 'message': _serialize_chat_msg(msg)})
