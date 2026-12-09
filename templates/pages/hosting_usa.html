@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load i18n_tags %}
 {% load currency_tags %}
 
 {% block title %}USA NVMe SSD Web Hosting (ইউএস হোস্টিং) | {{ COMPANY_NAME }}{% endblock %}
@@ -15,7 +16,7 @@
                 <i class="fa-solid fa-server text-brand-600 mr-1.5"></i> United States hosting location
             </span>
             <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-                Web Hosting in the <span class="text-brand-600">United States</span>
+                {% t "Web Hosting in the" "ওয়েব হোস্টিং —" %} <span class="text-brand-600">{% t "United States" "যুক্তরাষ্ট্র (USA)" %}</span>
             </h1>
             <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
                 Choose a plan hosted in the United States. Available features, storage limits and billing terms are listed with each plan.

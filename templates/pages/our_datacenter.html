@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load i18n_tags %}
 
 {% block title %}{{ page_title }} | {{ COMPANY_NAME }}{% endblock %}
 
@@ -8,7 +9,7 @@
         <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
             <p class="mb-4 text-sm font-semibold text-brand-700">Hosting locations</p>
             <h1 class="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-slate-900 sm:text-5xl">
-                Choose a location for your hosting plan.
+                {% t "Choose a location for your hosting plan." "আপনার হোস্টিং প্ল্যানের জন্য পছন্দের সার্ভার লোকেশন বেছে নিন।" %}
             </h1>
             <p class="mt-6 max-w-2xl text-base leading-7 text-slate-600">
                 Location availability and plan specifications vary. Review the details on each product page before ordering.

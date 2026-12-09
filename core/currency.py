@@ -150,6 +150,46 @@ def get_current_currency(request) -> str:
     return auto_curr
 
 
+def get_current_language(request) -> str:
+    """
+    Determine active display language for current request:
+      - If explicitly chosen in URL (?lang=bn or ?lang=en), session, or cookie, use that.
+      - Otherwise, automatically detect visitor country:
+          'BD' -> 'bn' (Bangla)
+          Outside 'BD' -> 'en' (English)
+    """
+    if not request:
+        return 'en'
+
+    # 1. Query parameter override
+    q_lang = request.GET.get('lang', '').strip().lower()
+    if q_lang in ('bn', 'en'):
+        if hasattr(request, 'session'):
+            request.session['site_lang'] = q_lang
+        return q_lang
+
+    # 2. Session value
+    if hasattr(request, 'session') and request.session.get('site_lang'):
+        s_lang = str(request.session.get('site_lang')).strip().lower()
+        if s_lang in ('bn', 'en'):
+            return s_lang
+
+    # 3. Cookie value
+    cookie_lang = request.COOKIES.get('site_lang', '').strip().lower()
+    if cookie_lang in ('bn', 'en'):
+        if hasattr(request, 'session'):
+            request.session['site_lang'] = cookie_lang
+        return cookie_lang
+
+    # 4. Auto-detect from Country Geolocation
+    country = get_client_country(request)
+    auto_lang = 'bn' if country == 'BD' else 'en'
+
+    if hasattr(request, 'session'):
+        request.session['site_lang'] = auto_lang
+    return auto_lang
+
+
 def convert_bdt_to_usd(amount_bdt, rate=None) -> Decimal:
     """Convert BDT amount to USD with 2 decimal precision."""
     if amount_bdt is None or amount_bdt == '':

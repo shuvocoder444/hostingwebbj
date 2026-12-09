@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load i18n_tags %}
 
 {% block title %}{{ page_title }} | {{ COMPANY_NAME }}{% endblock %}
 
@@ -7,7 +8,7 @@
     <section class="border-b border-slate-200 bg-slate-50 py-16 sm:py-24">
         <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
             <p class="mb-4 text-sm font-semibold text-brand-700">Resources</p>
-            <h1 class="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-slate-900 sm:text-5xl">Guidance for choosing and managing your services.</h1>
+            <h1 class="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-slate-900 sm:text-5xl">{% t "Guidance for choosing and managing your services." "আপনার হোস্টিং ও ডোমেইন সার্ভিস বেছে নেওয়া এবং পরিচালনার গাইডলাইন।" %}</h1>
             <p class="mt-6 max-w-2xl text-base leading-7 text-slate-600">Browse hosting locations, compare current plan details, or start a domain transfer. Product availability and included features are shown on each service page.</p>
         </div>
     </section>

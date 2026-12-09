@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load i18n_tags %}
 {% load static currency_tags %}
 
 {% block title %}{{ page_title }} | {{ COMPANY_NAME }}{% endblock %}
@@ -13,7 +14,7 @@
  <i class="fa-solid fa-bolt text-amber-600 mr-1.5"></i> Optimized for WooCommerce & Online Stores
  </span>
  <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
- Turbo Cloud Hosting <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-rose-600">For E-Commerce</span>
+ {% t "Turbo Cloud Hosting" "টার্বো ক্লাউড হোস্টিং" %} <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-600 to-rose-600">For E-Commerce</span>
  </h1>
  <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
  Review the plan details for available server and caching features. Store performance depends on your site, configuration, and visitor traffic.

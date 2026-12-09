@@ -107,6 +107,7 @@ from core.views import (
     service_request_cancellation_view,
     service_sso_view,
     set_currency_view,
+    set_language_view,
     verify_otp_view,
 )
 from tickets.views import ticket_create_view
@@ -137,6 +138,7 @@ urlpatterns = [
     # ── Client Web UI Pages ───────────────────────────────────────────────────
     path('', landing_page_view, name='landing'),
     path('set-currency/', set_currency_view, name='set_currency'),
+    path('set-language/', set_language_view, name='set_language'),
     path('login/', login_view, name='login'),
     path('register/', register_view, name='register'),
     path('verify-otp/', verify_otp_view, name='verify_otp'),

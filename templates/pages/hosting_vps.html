@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load i18n_tags %}
 {% load static currency_tags %}
 
 {% block title %}{{ page_title }} | {{ COMPANY_NAME }}{% endblock %}
@@ -14,7 +15,7 @@
                     <i class="fa-solid fa-terminal mr-1"></i> VPS plans
                 </span>
                 <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-                    Cloud <span class="text-brand-700">VPS Hosting</span>
+                    {% t "Cloud" "ক্লাউড" %} <span class="text-brand-700">{% t "VPS Hosting" "ভিপিএস হোস্টিং" %}</span>
                 </h1>
                 <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
                     Compare available VPS plans and review their listed resources, operating system options, access and management terms.

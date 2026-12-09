@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load i18n_tags %}
 {% load currency_tags %}
 
 {% block title %}
@@ -80,7 +81,7 @@ Search &amp; Register Domain — {{ COMPANY_NAME|default:'VeloHoster' }}
                 Authoritative WHOIS Lookup
             </span>
             <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight mt-2">
-                Search &amp; Register Your Domain
+                {% t "Search & Register Your Domain" "ডোমেইন খুঁজুন ও রেজিস্টার করুন" %}
             </h1>
             <p class="text-xs sm:text-sm text-slate-600">
                 Find your perfect brand name with instant multi-TLD availability and free DNS management.

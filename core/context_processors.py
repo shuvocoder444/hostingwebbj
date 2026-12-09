@@ -76,12 +76,14 @@ def global_brand_context(request):
     )
     is_indexable = not current_path.startswith(private_prefixes)
 
-    # ── Currency & Geolocation ──
-    from .currency import get_current_currency, get_client_country, get_exchange_rate
+    # ── Currency, Language & Geolocation ──
+    from .currency import get_current_currency, get_current_language, get_client_country, get_exchange_rate
     current_currency = get_current_currency(request)
+    current_lang = get_current_language(request)
     client_country = get_client_country(request)
     exchange_rate = get_exchange_rate()
     is_usd = (current_currency == 'USD')
+    is_bn = (current_lang == 'bn')
     currency_symbol = '$' if is_usd else '৳'
 
     # ── Shopping Cart State from Session ──
@@ -131,6 +133,9 @@ def global_brand_context(request):
         'CURRENCY_SYMBOL': currency_symbol,
         'IS_USD': is_usd,
         'IS_BDT': not is_usd,
+        'CURRENT_LANG': current_lang,
+        'IS_BN': is_bn,
+        'IS_EN': not is_bn,
         'EXCHANGE_RATE': exchange_rate,
         'CLIENT_COUNTRY': client_country,
         'CART_COUNT': cart_count,

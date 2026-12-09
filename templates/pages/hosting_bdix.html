@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load i18n_tags %}
 {% load static currency_tags %}
 
 {% block title %}BDIX Web Hosting in Bangladesh | {{ COMPANY_NAME }}{% endblock %}
@@ -16,7 +17,7 @@
                     <span class="font-mono font-bold mr-1">BD</span> Bangladesh hosting location
                 </span>
                 <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-                    BDIX Web Hosting in <span class="text-brand-600">Bangladesh</span>
+                    {% t "BDIX Web Hosting in" "বাংলাদেশ BDIX ওয়েব হোস্টিং" %} <span class="text-brand-600">{% t "Bangladesh" "(Dhaka)" %}</span>
                 </h1>
                 <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
                     Choose a plan hosted in Bangladesh. Available features and plan specifications are listed below.

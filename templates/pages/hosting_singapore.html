@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load i18n_tags %}
 {% load static %}
 {% load currency_tags %}
 
@@ -17,7 +18,7 @@
                     <span class="font-mono font-bold mr-1">SG</span> Singapore hosting location
                 </span>
                 <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-                    Web Hosting in <span class="text-brand-600">Singapore</span>
+                    {% t "Web Hosting in" "ওয়েব হোস্টিং —" %} <span class="text-brand-600">{% t "Singapore" "সিঙ্গাপুর" %}</span>
                 </h1>
                 <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
                     Choose a plan hosted in Singapore. Available features, storage limits and billing terms are listed with each plan.

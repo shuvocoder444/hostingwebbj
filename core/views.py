@@ -163,6 +163,26 @@ def set_currency_view(request):
     return response
 
 
+def set_language_view(request):
+    """
+    Switch active display language (en or bn).
+    Saves to user session and long-lived cookie, then redirects back to previous page.
+    """
+    lang = (request.GET.get('lang') or request.POST.get('lang') or 'en').strip().lower()
+    if lang not in ('en', 'bn'):
+        lang = 'en'
+
+    request.session['site_lang'] = lang
+
+    next_url = request.GET.get('next') or request.POST.get('next') or request.META.get('HTTP_REFERER') or '/'
+    if 'set-language' in next_url:
+        next_url = '/'
+
+    response = redirect(next_url)
+    response.set_cookie('site_lang', lang, max_age=365 * 24 * 3600, samesite='Lax')
+    return response
+
+
 
 @rate_limit(key_prefix='login', max_requests=15, window_seconds=60)
 def login_view(request):

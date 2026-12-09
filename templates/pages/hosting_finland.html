@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load i18n_tags %}
 {% load currency_tags %}
 
 {% block title %}Europe Nordic NVMe Cloud Hosting (ইউরোপ হোস্টিং) | {{ COMPANY_NAME }}{% endblock %}
@@ -15,7 +16,7 @@
                 <i class="fa-solid fa-leaf text-teal-600 mr-1.5"></i> Finland hosting location 🇫🇮
             </span>
             <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-                Web Hosting in <span class="text-brand-600">Finland</span>
+                {% t "Web Hosting in" "ওয়েব হোস্টিং —" %} <span class="text-brand-600">{% t "Finland" "ফিনল্যান্ড" %}</span>
             </h1>
             <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
                 Choose a plan hosted in Finland. Available features, storage limits and billing terms are listed with each plan.

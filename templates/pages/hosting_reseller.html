@@ -1,4 +1,5 @@
 {% extends 'base.html' %}
+{% load i18n_tags %}
 {% load static currency_tags %}
 
 {% block title %}{{ page_title }} | {{ COMPANY_NAME }}{% endblock %}
@@ -14,7 +15,7 @@
                     <i class="fa-solid fa-users mr-1"></i> White-Label Reseller Hosting
                 </span>
                 <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-                    Start Your Own Hosting Business with <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-indigo-600">WHM Reseller Hosting</span>
+                    {% t "Start Your Own Hosting Business with" "নিজের হোস্টিং ব্যবসা শুরু করুন" %} <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-600 to-indigo-600">WHM Reseller Hosting</span>
                 </h1>
                 <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
                     Create and sell customized cPanel packages to your clients under your own brand with private nameservers, LiteSpeed web server, and automated WHM provisioning.

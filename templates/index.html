@@ -1,8 +1,9 @@
 {% extends 'base.html' %}
 {% load static %}
 {% load currency_tags %}
+{% load i18n_tags %}
 
-{% block title %}{{ SITE_TITLE|default:'VeloHoster — Web Hosting and Domains' }}{% endblock %}
+{% block title %}{% t "VeloHoster — Human-Backed Web Hosting & Domains" "VeloHoster — নির্ভরযোগ্য ওয়েব হোস্টিং ও ডোমেইন সার্ভিস" %}{% endblock %}
 
 {% block content %}
 <!-- ─── 1. HERO SECTION (Clean Enterprise SaaS with Soft Ambient Auras) ────────── -->
@@ -18,54 +19,54 @@
             <div class="lg:col-span-7 text-left space-y-6">
                 <!-- Top Pill Badge -->
                 <div class="inline-flex items-center gap-2 border-l-2 border-blue-600 pl-3 text-sm font-semibold text-slate-600">
-                    <span>Web hosting, domains and cloud servers</span>
+                    <span>{% t "Web hosting, domains and personal support" "ওয়েব হোস্টিং, ডোমেইন এবং সরাসরি সাপোর্ট" %}</span>
                 </div>
 
                 <!-- Main Headline -->
                 <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-[1.15] sm:leading-[1.12]">
-                    Hosting for the websites and services you depend on.
+                    {% t "Reliable hosting built for the websites you care about." "আপনার গুরুত্বপূর্ণ ওয়েবসাইটের জন্য নির্ভরযোগ্য ও দ্রুতগতির হোস্টিং।" %}
                 </h1>
 
                 <!-- Subheadline -->
                 <p class="text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl font-normal leading-relaxed">
-                    Choose a hosting plan, register a domain, or manage your existing services from one account. Compare available locations and plan details before you order.
+                    {% t "Pick a clear hosting plan, register your domain name, and manage everything from one straightforward dashboard—with real people ready to help when you need it." "সহজ হোস্টিং প্ল্যান বেছে নিন, আপনার পছন্দের ডোমেইন রেজিস্টার করুন এবং একটি ড্যাশবোর্ড থেকেই সব পরিচালনা করুন—প্রয়োজনে সরাসরি আমাদের সাপোর্ট টিমের সাথে কথা বলুন।" %}
                 </p>
 
                 <!-- Hero Action Buttons -->
                 <div class="pt-1 flex flex-wrap items-center gap-3.5 sm:gap-4">
                     <a href="#packages" class="px-6 sm:px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm transition shadow-lg shadow-blue-600/25 flex items-center gap-2">
-                        <i class="fa-solid fa-server"></i> View Hosting Plans
+                        <i class="fa-solid fa-server"></i> {% t "View Hosting Plans" "হোস্টিং প্ল্যান দেখুন" %}
                     </a>
                     <a href="#domain-search" class="px-6 sm:px-7 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs sm:text-sm border border-slate-300/80 transition shadow-sm flex items-center gap-2">
-                        <i class="fa-solid fa-magnifying-glass text-blue-600"></i> Search Domain
+                        <i class="fa-solid fa-magnifying-glass text-blue-600"></i> {% t "Search Domain" "ডোমেইন খুঁজুন" %}
                     </a>
                 </div>
 
                 <!-- Trust Badges -->
                 <div class="pt-3 flex flex-wrap items-center gap-5 sm:gap-6 text-xs text-slate-600 font-medium">
-                    <div class="flex items-center gap-2"><i class="fa-solid fa-server text-blue-600"></i><span>Hosting plans for different needs</span></div>
-                    <div class="flex items-center gap-2"><i class="fa-solid fa-globe text-blue-600"></i><span>Domain registration and transfer</span></div>
-                    <div class="flex items-center gap-2"><i class="fa-solid fa-user text-blue-600"></i><span>Account and billing portal</span></div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-server text-blue-600"></i><span>{% t "Transparent plans & NVMe storage" "স্বচ্ছ প্যাকেজ ও NVMe স্টোরেজ" %}</span></div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-globe text-blue-600"></i><span>{% t "Domain registration & transfer" "ডোমেইন রেজিস্ট্রেশন ও ট্রান্সফার" %}</span></div>
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-headset text-blue-600"></i><span>{% t "Direct human support" "সরাসরি হিউম্যান সাপোর্ট" %}</span></div>
                 </div>
             </div>
 
             <aside class="lg:col-span-5 lg:pl-8" aria-label="Hosting locations">
                 <div class="border-y border-slate-300">
-                    <p class="py-4 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">Browse hosting locations</p>
+                    <p class="py-4 text-xs font-semibold uppercase tracking-[0.14em] text-slate-500">{% t "Browse hosting locations" "হোস্টিং সার্ভার লোকেশন" %}</p>
                     <a href="{% url 'hosting_bdix' %}" class="flex items-center justify-between border-t border-slate-200 py-4 text-sm group">
-                        <span class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-slate-500">BD</span><span class="font-semibold text-slate-800 group-hover:text-brand-700">Bangladesh</span></span><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">→</span>
+                        <span class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-slate-500">BD</span><span class="font-semibold text-slate-800 group-hover:text-brand-700">{% t "Bangladesh (BDIX)" "বাংলাদেশ (BDIX)" %}</span></span><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">→</span>
                     </a>
                     <a href="{% url 'hosting_singapore' %}" class="flex items-center justify-between border-t border-slate-200 py-4 text-sm group">
-                        <span class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-slate-500">SG</span><span class="font-semibold text-slate-800 group-hover:text-brand-700">Singapore</span></span><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">→</span>
+                        <span class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-slate-500">SG</span><span class="font-semibold text-slate-800 group-hover:text-brand-700">{% t "Singapore" "সিঙ্গাপুর" %}</span></span><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">→</span>
                     </a>
                     <a href="{% url 'hosting_usa' %}" class="flex items-center justify-between border-t border-slate-200 py-4 text-sm group">
-                        <span class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-slate-500">US</span><span class="font-semibold text-slate-800 group-hover:text-brand-700">United States</span></span><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">→</span>
+                        <span class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-slate-500">US</span><span class="font-semibold text-slate-800 group-hover:text-brand-700">{% t "United States" "যুক্তরাষ্ট্র (USA)" %}</span></span><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">→</span>
                     </a>
                     <a href="{% url 'hosting_germany' %}" class="flex items-center justify-between border-t border-slate-200 py-4 text-sm group">
-                        <span class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-slate-500">DE</span><span class="font-semibold text-slate-800 group-hover:text-brand-700">Germany</span></span><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">→</span>
+                        <span class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-slate-500">DE</span><span class="font-semibold text-slate-800 group-hover:text-brand-700">{% t "Germany" "জার্মানি" %}</span></span><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">→</span>
                     </a>
                     <a href="{% url 'hosting_finland' %}" class="flex items-center justify-between border-t border-slate-200 py-4 text-sm group">
-                        <span class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-slate-500">FI</span><span class="font-semibold text-slate-800 group-hover:text-brand-700">Finland</span></span><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">→</span>
+                        <span class="flex items-center gap-3"><span class="font-mono text-xs font-semibold text-slate-500">FI</span><span class="font-semibold text-slate-800 group-hover:text-brand-700">{% t "Finland" "ফিনল্যান্ড" %}</span></span><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">→</span>
                     </a>
                 </div>
             </aside>
@@ -74,7 +75,7 @@
 
         <!-- ─── Trust Tech Stack Ribbon ─────────────────────────────── -->
         <div class="mt-10 border-t border-slate-200 pt-5 text-center">
-            <p class="text-sm text-slate-600">Storage, control panel, SSL and software inclusions vary by plan. Review the package details before ordering.</p>
+            <p class="text-sm text-slate-600">{% t "Storage, control panel, SSL and software inclusions vary by plan. Review the package details before ordering." "প্যাকেজ ভেদে স্টোরেজ, কন্ট্রোল প্যানেল ও SSL সুবিধা ভিন্ন হতে পারে। অর্ডার করার আগে প্রতিটি প্যাকেজের বিবরণ দেখে নিন।" %}</p>
         </div>
     </div>
 </section>
@@ -88,16 +89,16 @@
         <!-- Section Header -->
         <div class="text-center max-w-3xl mx-auto mb-8">
             <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
-                Search a name or explore domain ideas
+                {% t "Find the right domain name for your site" "আপনার ওয়েবসাইটের জন্য সঠিক ডোমেইন খুঁজুন" %}
             </h2>
             <p class="mt-2.5 text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed font-normal">
-                Check a domain name or use the name generator for suggestions. Availability is confirmed during registration.
+                {% t "Check domain availability across popular extensions or generate brand name ideas in seconds." "জনপ্রিয় সব এক্সটেনশনে ডোমেইন খালি আছে কিনা দেখুন অথবা ব্র্যান্ড নামের আইডিয়া নিন।" %}
             </p>
 
             <!-- Mode Switcher Tabs -->
             <div class="mt-5 sm:mt-6 p-1 rounded-xl sm:rounded-2xl bg-slate-200/80 border border-slate-300/80 shadow-inner w-full max-w-[471px] mx-auto grid grid-cols-3 justify-center gap-1">
                 <button type="button" id="tab-btn-multi" onclick="switchDomainMode('multi')" class="px-3 py-2 rounded-lg sm:rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-blue-600 text-white shadow-xs cursor-pointer">
-                    <i class="fa-solid fa-layer-group text-xs"></i> <span class="truncate">Search TLDs</span>
+                    <i class="fa-solid fa-layer-group text-xs"></i> <span class="truncate">{% t "Search TLDs" "ডোমেইন সার্চ" %}</span>
                 </button>
                 <button type="button" id="tab-btn-ai" onclick="switchDomainMode('ai')" class="px-3 py-2 rounded-lg sm:rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 cursor-pointer">
                     <i class="fa-solid fa-wand-magic-sparkles text-cyan-600 text-xs"></i> <span class="truncate">AI Generator</span>
@@ -247,12 +248,12 @@
 <section id="packages" class="py-20 sm:py-28 bg-[#f8fafc] border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-10">
-            <span class="text-xs font-bold uppercase tracking-widest text-blue-600 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200 shadow-2xs">Affordable &amp; Scalable</span>
+            <span class="text-xs font-bold uppercase tracking-widest text-blue-600 bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-200 shadow-2xs">{% t "Clear & Honest Pricing" "স্বচ্ছ ও সাশ্রয়ী মূল্য" %}</span>
             <h2 class="text-3xl sm:text-5xl font-black text-slate-900 mt-3 tracking-tight">
-                Choose Your Hosting Package
+                {% t "Choose Your Hosting Package" "আপনার পছন্দের হোস্টিং প্যাকেজ বেছে নিন" %}
             </h2>
             <p class="mt-3 text-sm sm:text-base text-slate-600">
-                Plan features vary. Review each package for its storage, control panel, SSL, support and billing details.
+                {% t "No hidden renewals or confusing tiers. Review each package's storage, bandwidth, and control panel details before ordering." "কোনো গোপন চার্জ নেই। অর্ডার করার আগে প্রতিটি প্যাকেজের স্টোরেজ, ব্যান্ডউইথ ও কন্ট্রোল প্যানেল সুবিধা দেখে নিন।" %}
             </p>
 
             <!-- Dynamic Category Navigation Tabs -->
@@ -260,7 +261,7 @@
             <div class="mt-8 flex items-center justify-center gap-2 sm:gap-3 overflow-x-auto py-2 px-2 no-scrollbar">
                 <button type="button" onclick="selectCategoryTab('all')" id="cat-tab-all"
                     class="cat-tab-btn px-5 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-extrabold transition shadow-xs whitespace-nowrap cursor-pointer bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-blue-500/25">
-                    All Offers
+                    {% t "All Offers" "সকল প্যাকেজ" %}
                 </button>
                 {% for cat in categories %}
                 <button type="button" onclick="selectCategoryTab('{{ cat.slug }}')" id="cat-tab-{{ cat.slug }}"
@@ -336,13 +337,13 @@
                             <span class="text-4xl font-black text-slate-900">
                                 {% if pkg.annual_price and pkg.annual_price > 0 %}{{ pkg.annual_price|currency_val:CURRENT_CURRENCY }}{% else %}{{ pkg.monthly_price|currency_val:CURRENT_CURRENCY }}{% endif %}
                             </span>
-                            <span class="text-xs text-slate-500 font-bold">/ year</span>
+                            <span class="text-xs text-slate-500 font-bold">/ {% t "year" "বছর" %}</span>
                         </div>
                         <div class="text-[11px] text-emerald-700 font-semibold mt-1">
-                            <i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i> Billed Annually (1 Year Plan)
+                            <i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i> {% t "Billed Annually (1 Year Plan)" "বাৎসরিক বিলিং (১ বছরের প্যাকেজ)" %}
                         </div>
                         <div class="text-[10px] text-slate-400 mt-0.5 font-medium">
-                            Service options include {% if IS_USD %}Crypto, Binance &amp; Cards{% else %}bKash, Nagad, Crypto &amp; Cards{% endif %}
+                            {% t "Accepted:" "পেমেন্ট মাধ্যম:" %} {% if IS_USD %}Crypto, Binance &amp; Cards{% else %}{% t "bKash, Nagad, Crypto & Cards" "বিকাশ, নগদ, ক্রিপ্টো ও কার্ড" %}{% endif %}
                         </div>
                     </div>
 
@@ -365,7 +366,7 @@
                         {% else %}
                         bg-slate-900 hover:bg-slate-800 text-white
                         {% endif %}">
-                        Buy Yearly Plan <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
+                        {% t "Buy Yearly Plan" "প্যাকেজ অর্ডার করুন" %} <i class="fa-solid fa-arrow-right ml-1.5 text-xs"></i>
                     </a>
                 </div>
             </div>
@@ -389,7 +390,7 @@
         <div class="mt-14 text-center">
             <a href="{% url 'hosting_singapore' %}" class="inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-extrabold text-sm sm:text-base transition shadow-xl shadow-blue-500/25 transform hover:-translate-y-0.5 cursor-pointer">
                 <i class="fa-solid fa-server text-xs"></i>
-                <span>See More All Hosting Plans</span>
+                <span>{% t "See More All Hosting Plans" "সকল হোস্টিং প্ল্যান দেখুন" %}</span>
                 <i class="fa-solid fa-arrow-right text-xs ml-1"></i>
             </a>
         </div>
@@ -402,12 +403,12 @@
 <section class="py-20 sm:py-28 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-3xl mx-auto mb-16">
-            <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3.5 py-1.5 rounded-full border border-indigo-200 shadow-2xs">Engineered For Performance</span>
+            <span class="text-xs font-bold uppercase tracking-widest text-indigo-600 bg-indigo-50 px-3.5 py-1.5 rounded-full border border-indigo-200 shadow-2xs">{% t "Built for Real Websites" "বাস্তব প্রজেক্টের জন্য তৈরি" %}</span>
             <h2 class="text-3xl sm:text-5xl font-black text-slate-900 mt-3 tracking-tight">
-                Explore VeloHoster Services
+                {% t "What You Get With VeloHoster" "VeloHoster-এ আপনি যা পাচ্ছেন" %}
             </h2>
             <p class="mt-3 text-sm sm:text-base text-slate-600">
-                Compare hosting, domain, and server options using the features listed for each plan.
+                {% t "Every plan is set up for stability, simple management, and direct help from people who know hosting." "স্থিতিশীল সার্ভার, সহজ ম্যানেজমেন্ট এবং অভিজ্ঞ টিমের সরাসরি সাপোর্ট প্রতিটি প্ল্যানের সাথেই থাকছে।" %}
             </p>
         </div>
 
@@ -499,13 +500,13 @@
                     <div class="w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-6 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex items-center justify-center p-3.5 group-hover:scale-110 group-hover:shadow-md transition duration-300">
                         <img src="{% static 'images/17373262.png' %}" alt="Customer support" class="max-h-14 sm:max-h-16 w-auto object-contain" />
                     </div>
-                    <h3 class="text-xl font-bold text-slate-900 mb-2.5">Customer Support</h3>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2.5">{% t "Customer Support" "সরাসরি কাস্টমার সাপোর্ট" %}</h3>
                     <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                        Contact the team through WhatsApp or open a support ticket from your account.
+                        {% t "Talk directly with our technical team via WhatsApp or open a support ticket from your client area." "যেকোনো সমস্যায় সরাসরি WhatsApp বা ক্লায়েন্ট ড্যাশবোর্ডের সাপোর্ট টিকিটের মাধ্যমে আমাদের টিমের সাহায্য নিন।" %}
                     </p>
                 </div>
                 <div class="mt-6 pt-4 border-t border-slate-200/60 flex items-center justify-center gap-2 text-xs font-bold text-rose-600">
-                    <i class="fa-brands fa-whatsapp text-emerald-500 text-sm"></i> <span>WhatsApp and support tickets</span>
+                    <i class="fa-brands fa-whatsapp text-emerald-500 text-sm"></i> <span>{% t "WhatsApp and support tickets" "WhatsApp ও সাপোর্ট টিকিট" %}</span>
                 </div>
             </div>
 
@@ -526,13 +527,13 @@
             <!-- Left Info Column -->
             <div class="lg:col-span-5 space-y-6">
                 <span class="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-blue-500/20 text-cyan-300 border border-cyan-500/30">
-                    Industry Leading Control
+                    {% t "Industry Leading Control" "সহজ ও শক্তিশালী কন্ট্রোল প্যানেল" %}
                 </span>
                 <h2 class="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight">
-                    Manage Everything with Official cPanel &amp; 1-Click Tools
+                    {% t "Manage Everything with Official cPanel & 1-Click Tools" "অফিশিয়াল cPanel ও ১-ক্লিক টুলস দিয়ে সব নিয়ন্ত্রণ করুন" %}
                 </h2>
                 <p class="text-sm text-slate-300 leading-relaxed">
-                    Enjoy total simplicity with the world's #1 web hosting control panel. Manage files, MySQL databases, custom domain emails, Node.js apps, and security certificates seamlessly.
+                    {% t "Manage your website files, MySQL databases, business email accounts, Node.js or Python apps, and free AutoSSL certificates from one familiar interface." "একই ড্যাশবোর্ড থেকে আপনার ওয়েবসাইটের ফাইল, MySQL ডাটাবেজ, বিজনেস ইমেইল, Node.js/Python অ্যাপ এবং ফ্রি SSL সার্টিফিকেট সহজেই পরিচালনা করুন।" %}
                 </p>
 
                 <!-- Detailed cPanel Capabilities List -->
@@ -686,18 +687,18 @@
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
             <div class="lg:col-span-4">
-                <p class="text-sm font-semibold text-brand-700">Choose a service</p>
-                <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">Start with what you need.</h2>
+                <p class="text-sm font-semibold text-brand-700">{% t "Choose a service" "সার্ভিস বেছে নিন" %}</p>
+                <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{% t "Start with what you need." "আপনার প্রয়োজন অনুযায়ী শুরু করুন।" %}</h2>
             </div>
             <div class="lg:col-span-8 divide-y divide-slate-200">
                 <a href="#packages" class="flex items-center justify-between gap-6 py-5 group">
-                    <div><h3 class="font-semibold text-slate-900 group-hover:text-brand-700">Web hosting</h3><p class="mt-1 text-sm text-slate-600">Compare locations, billing periods and package limits.</p></div><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">?</span>
+                    <div><h3 class="font-semibold text-slate-900 group-hover:text-brand-700">{% t "Web hosting" "ওয়েব হোস্টিং" %}</h3><p class="mt-1 text-sm text-slate-600">{% t "Compare locations, billing periods and package limits." "সার্ভার লোকেশন, বিলিং পিরিয়ড ও প্যাকেজ সীমা তুলনা করুন।" %}</p></div><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">→</span>
                 </a>
                 <a href="{% url 'domain_register' %}" class="flex items-center justify-between gap-6 py-5 group">
-                    <div><h3 class="font-semibold text-slate-900 group-hover:text-brand-700">Domain registration</h3><p class="mt-1 text-sm text-slate-600">Search extensions and review registration pricing.</p></div><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">?</span>
+                    <div><h3 class="font-semibold text-slate-900 group-hover:text-brand-700">{% t "Domain registration" "ডোমেইন রেজিস্ট্রেশন" %}</h3><p class="mt-1 text-sm text-slate-600">{% t "Search extensions and review registration pricing." "বিভিন্ন এক্সটেনশন সার্চ করুন ও রেজিস্ট্রেশন মূল্য দেখুন।" %}</p></div><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">→</span>
                 </a>
                 <a href="{% url 'hosting_reseller' %}" class="flex items-center justify-between gap-6 py-5 group">
-                    <div><h3 class="font-semibold text-slate-900 group-hover:text-brand-700">Reseller and VPS plans</h3><p class="mt-1 text-sm text-slate-600">Review available plans and their listed resources.</p></div><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">?</span>
+                    <div><h3 class="font-semibold text-slate-900 group-hover:text-brand-700">{% t "Reseller and VPS plans" "রিসেলার ও ভিপিএস প্ল্যান" %}</h3><p class="mt-1 text-sm text-slate-600">{% t "Review available plans and their listed resources." "উপলব্ধ রিসেলার ও ভিপিএস প্ল্যানগুলো দেখে নিন।" %}</p></div><span aria-hidden="true" class="text-slate-400 group-hover:text-brand-700">→</span>
                 </a>
             </div>
         </div>
@@ -709,20 +710,20 @@
 <section class="w-full bg-gradient-to-r from-[#06142a] via-[#092248] to-[#030a16] text-white relative overflow-hidden py-16 sm:py-20 border-t border-cyan-500/20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
         <span class="px-3.5 py-1.5 rounded-full bg-cyan-500/15 text-cyan-300 text-[11px] font-bold uppercase tracking-wider border border-cyan-500/30 inline-block">
-            Ready to Experience Lightning Speed?
+            {% t "Ready to Get Started?" "শুরু করতে প্রস্তুত?" %}
         </span>
         <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight mt-4">
-            Launch Your Website on {{ COMPANY_NAME|default:'VeloHoster' }} Today
+            {% t "Launch Your Website on VeloHoster Today" "আজই VeloHoster-এ আপনার ওয়েবসাইট চালু করুন" %}
         </h2>
         <p class="mt-4 text-sm text-cyan-100 max-w-xl mx-auto leading-relaxed">
-            Review available plans and service details, then choose the setup that fits your project.
+            {% t "Review our plans and service details, or message our team directly if you need help choosing the right setup." "প্ল্যানের বিস্তারিত দেখে অর্ডার করুন, অথবা কোন প্যাকেজটি আপনার জন্য সেরা তা জানতে সরাসরি আমাদের সাথে কথা বলুন।" %}
         </p>
         <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a href="{% url 'register' %}" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white text-slate-950 font-black text-sm hover:bg-slate-50 transition shadow-lg flex items-center justify-center gap-2">
-                <i class="fa-solid fa-user-plus"></i> Create Free Account
+                <i class="fa-solid fa-user-plus"></i> {% t "Create Free Account" "ফ্রি অ্যাকাউন্ট খুলুন" %}
             </a>
             <a href="https://wa.me/{{ WHATSAPP_NUMBER }}?text=Hello%20{{ COMPANY_NAME|default:'VeloHoster' }}%20Support,%20I%20have%20a%20sales%20question." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-blue-700 hover:bg-blue-600 text-white font-bold text-sm border border-cyan-500/40 transition flex items-center justify-center gap-2">
-                <i class="fa-brands fa-whatsapp text-emerald-400"></i> Talk to Sales on WhatsApp
+                <i class="fa-brands fa-whatsapp text-emerald-400"></i> {% t "Talk to Us on WhatsApp" "WhatsApp-এ কথা বলুন" %}
             </a>
         </div>
     </div>
