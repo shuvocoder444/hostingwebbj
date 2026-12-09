@@ -23,6 +23,7 @@ from django.conf import settings as dj_settings
 from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
+from django.db import IntegrityError
 from django.db.models import Q, Sum
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -1020,6 +1021,10 @@ def admin_action_handler_view(request, action_type):
             messages.error(request, "Package Name, WHM Server, and WHM Package Name are required.")
             return redirect_to_admin_tab(action_type, request)
 
+        if HostingPackage.objects.filter(name=name).exists():
+            messages.error(request, f"A hosting package named '{name}' already exists. Please use a unique package name.")
+            return redirect_to_admin_tab(action_type, request)
+
         # Sanitize panel_package_name for WHM compatibility
         panel_package_name = panel_package_name.replace('&', 'and')
         panel_package_name = re.sub(r'[^a-zA-Z0-9 ._\-]', '', panel_package_name).strip()
@@ -1069,7 +1074,14 @@ def admin_action_handler_view(request, action_type):
     elif action_type == 'edit_package':
         package_id = request.POST.get('package_id')
         pkg = get_object_or_404(HostingPackage, id=package_id)
-        pkg.name = request.POST.get('name', pkg.name).strip()
+        new_name = request.POST.get('name', pkg.name).strip()
+        if not new_name:
+            messages.error(request, "Package Name cannot be empty.")
+            return redirect_to_admin_tab(action_type, request)
+        if HostingPackage.objects.filter(name=new_name).exclude(id=pkg.id).exists():
+            messages.error(request, f"Another package named '{new_name}' already exists. Please choose a different name.")
+            return redirect_to_admin_tab(action_type, request)
+        pkg.name = new_name
         
         raw_panel_name = request.POST.get('panel_package_name', pkg.panel_package_name).strip() or request.POST.get('package_name', pkg.panel_package_name).strip()
         raw_panel_name = raw_panel_name.replace('&', 'and')
@@ -1103,7 +1115,10 @@ def admin_action_handler_view(request, action_type):
         
         sort_order_val = request.POST.get('sort_order')
         if sort_order_val is not None:
-            pkg.sort_order = int(sort_order_val or 0)
+            try:
+                pkg.sort_order = int(sort_order_val or 0)
+            except (ValueError, TypeError):
+                pass
 
         # Pricing update
         monthly_val = request.POST.get('monthly_price', '').strip()
@@ -1149,7 +1164,11 @@ def admin_action_handler_view(request, action_type):
 
         pkg.is_featured = request.POST.get('is_featured') in ('on', '1', 'true')
         pkg.is_active = request.POST.get('is_active') in ('on', '1', 'true')
-        pkg.save()
+        try:
+            pkg.save()
+        except IntegrityError:
+            messages.error(request, f"Could not update package: a package named '{pkg.name}' already exists.")
+            return redirect_to_admin_tab(action_type, request)
         cache.clear()
         messages.success(request, f"Hosting Package '{pkg.name}' updated successfully.")
 
