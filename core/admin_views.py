@@ -831,22 +831,39 @@ def admin_action_handler_view(request, action_type):
                     if not pkg_name:
                         continue
 
-                    # Try to find existing HostingPackage for this server and plan
-                    existing = HostingPackage.objects.filter(server=srv, panel_package_name=pkg_name).first()
+                    # Clean WHM reseller username prefix (e.g. resellerperfect_ or velohoster_)
+                    clean_title = re.sub(r'^' + re.escape(srv.api_username) + r'_', '', pkg_name, flags=re.IGNORECASE).strip()
+                    base_title = re.sub(r'\s+', ' ', clean_title.replace('_', ' ').replace('-', ' ')).strip().title()
+
+                    # Try to find existing HostingPackage without creating duplicates:
+                    # 1) Exact panel_package_name match (case-insensitive)
+                    existing = HostingPackage.objects.filter(server=srv, panel_package_name__iexact=pkg_name).first()
+
+                    # 2) Match by stripped plan name (handles reseller username prefix changes like resellerperfect_ -> velohoster_)
+                    if not existing:
+                        for candidate in HostingPackage.objects.filter(server=srv):
+                            cand_panel = candidate.panel_package_name or ''
+                            cand_stripped = cand_panel.split('_', 1)[1] if '_' in cand_panel else cand_panel
+                            if cand_stripped.strip().lower() == clean_title.lower():
+                                existing = candidate
+                                break
+
+                    # 3) Match by display name (case-insensitive)
+                    if not existing:
+                        existing = HostingPackage.objects.filter(name__iexact=base_title).first()
+
                     if existing:
+                        existing.panel_package_name = pkg_name
                         existing.disk_quota_mb = p.get('disk_quota_mb', existing.disk_quota_mb)
                         existing.bandwidth_mb = p.get('bandwidth_mb', existing.bandwidth_mb)
                         existing.is_active = True
-                        existing.save(update_fields=['disk_quota_mb', 'bandwidth_mb', 'is_active', 'updated_at'])
+                        existing.save(update_fields=['panel_package_name', 'disk_quota_mb', 'bandwidth_mb', 'is_active', 'updated_at'])
                         total_updated += 1
                     else:
-                        # Clean WHM reseller username prefix (e.g. resellerperfect_)
-                        clean_title = re.sub(r'^' + re.escape(srv.api_username) + r'_', '', pkg_name, flags=re.IGNORECASE).strip()
-                        base_title = clean_title.replace('_', ' ').replace('-', ' ').title()
-
                         candidate_name = base_title
-                        if HostingPackage.objects.filter(name=candidate_name).exists():
-                            candidate_name = f"{base_title} ({srv.name})"
+                        if HostingPackage.objects.filter(name__iexact=candidate_name).exists():
+                            # Already exists; skip creating duplicate
+                            continue
 
                         # Smart category & target page matching
                         matched_cats = []
