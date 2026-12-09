@@ -105,6 +105,24 @@
 </section>
 {% endif %}
 
+<!-- ─── 1.5. TRUSTED PAYMENT & TECH ECOSYSTEM BAR ─────────────────────────── -->
+<section class="bg-slate-900 text-slate-300 border-b border-slate-800 py-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-wrap items-center justify-center sm:justify-between gap-4 text-xs font-semibold">
+        <div class="flex items-center gap-2 text-slate-400">
+            <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+            <span>{% t "Trusted Infrastructure & Instant Payments:" "বিশ্বস্ত ইনফ্রাস্ট্রাকচার ও তাৎক্ষণিক পেমেন্ট:" %}</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-pink-300">bKash</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-orange-300">Nagad</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-sky-300">SSLCommerz</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-emerald-300">Visa / Mastercard</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-amber-300">Binance / Crypto</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-cyan-300">cPanel &amp; LiteSpeed</span>
+        </div>
+    </div>
+</section>
+
 
 
 <!-- ─── 2. SEPARATE DEDICATED DOMAIN SEARCH & AI GENERATOR SECTION ───────── -->
@@ -410,11 +428,18 @@
             <p class="text-xs text-slate-400 mt-1">You can add and assign packages to this category from the Admin Dashboard.</p>
         </div>
 
-        <!-- See More All Hosting Plans CTA Button -->
-        <div class="mt-14 text-center">
-            <a href="{% url 'hosting_singapore' %}" class="inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-extrabold text-sm sm:text-base transition shadow-xl shadow-blue-500/25 transform hover:-translate-y-0.5 cursor-pointer">
+        <!-- See More / Show All Plans Toggle -->
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+            {% if packages|length > 6 %}
+            <button type="button" id="btn-toggle-all-pkgs" onclick="toggleShowAllPackages()"
+                class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs sm:text-sm border border-slate-300 shadow-sm transition cursor-pointer">
+                <i class="fa-solid fa-layer-group text-blue-600"></i>
+                <span id="btn-toggle-all-pkgs-text">{% t "Show All Hosting Plans" "সব হোস্টিং প্ল্যান দেখুন" %} ({{ packages|length }})</span>
+            </button>
+            {% endif %}
+            <a href="{% url 'hosting_singapore' %}" class="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-extrabold text-xs sm:text-sm transition shadow-lg shadow-blue-500/25 transform hover:-translate-y-0.5 cursor-pointer">
                 <i class="fa-solid fa-server text-xs"></i>
-                <span>{% t "See More All Hosting Plans" "সকল হোস্টিং প্ল্যান দেখুন" %}</span>
+                <span>{% t "Compare All Server Locations" "সব সার্ভার লোকেশন তুলনা করুন" %}</span>
                 <i class="fa-solid fa-arrow-right text-xs ml-1"></i>
             </a>
         </div>
@@ -742,6 +767,73 @@
 </section>
 
 
+<!-- ─── 6.5. 3-STEP LAUNCH JOURNEY & MODERN FAQ ──────────────────────────── -->
+<section class="py-16 sm:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+        <!-- 3-Step Launch -->
+        <div>
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider border border-emerald-200">{% t "Simple Setup" "সহজ ৩ ধাপ" %}</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-slate-900 mt-3 tracking-tight">{% t "Go live in 3 simple steps" "মাত্র ৩টি সহজ ধাপে ওয়েবসাইট চালু করুন" %}</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200 space-y-3">
+                    <span class="inline-flex w-9 h-9 rounded-xl bg-blue-600 text-white font-black text-xs items-center justify-center">01</span>
+                    <h3 class="text-base font-extrabold text-slate-900">{% t "Search & Claim Your Domain" "পছন্দের ডোমেইন খুঁজুন" %}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{% t "Register a new .com, .net, or .com.bd domain—or connect a domain you already own." "নতুন .com, .net বা .com.bd ডোমেইন রেজিস্টার করুন অথবা আপনার পুরনো ডোমেইন কানেক্ট করুন।" %}</p>
+                </div>
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200 space-y-3">
+                    <span class="inline-flex w-9 h-9 rounded-xl bg-indigo-600 text-white font-black text-xs items-center justify-center">02</span>
+                    <h3 class="text-base font-extrabold text-slate-900">{% t "Choose Plan & Pay Securely" "প্ল্যান বেছে নিরাপদ পেমেন্ট করুন" %}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{% t "Pay easily with bKash, Nagad, SSLCommerz, Cards, or Crypto with instant invoice generation." "বিকাশ, নগদ, SSLCommerz, কার্ড অথবা ক্রিপ্টোর মাধ্যমে তাৎক্ষণিক পেমেন্ট সম্পন্ন করুন।" %}</p>
+                </div>
+                <div class="p-6 rounded-3xl bg-slate-50 border border-slate-200 space-y-3">
+                    <span class="inline-flex w-9 h-9 rounded-xl bg-emerald-600 text-white font-black text-xs items-center justify-center">03</span>
+                    <h3 class="text-base font-extrabold text-slate-900">{% t "Launch with cPanel & Live Support" "cPanel ও লাইভ সাপোর্ট সহ শুরু করুন" %}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{% t "Install WordPress in 1 click, get free AutoSSL, and reach our team anytime via Live Chat." "১-ক্লিকে WordPress ও ফ্রি SSL সেটআপ করুন এবং প্রয়োজনে লাইভ চ্যাটে আমাদের সাথে কথা বলুন।" %}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Frequently Asked Questions -->
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight">{% t "Frequently Asked Questions" "সাধারণ জিজ্ঞাসাসমূহ (FAQ)" %}</h2>
+            </div>
+            <div class="space-y-3">
+                <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200 open:bg-white open:shadow-sm transition" open>
+                    <summary class="flex items-center justify-between font-bold text-sm text-slate-900 cursor-pointer list-none">
+                        <span>{% t "Which payment methods are supported?" "কোন কোন মাধ্যমে পেমেন্ট করা যায়?" %}</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition"></i>
+                    </summary>
+                    <p class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">{% t "Bangladesh customers can pay in BDT via bKash, Nagad, and SSLCommerz. International customers can pay in USD via Visa/Mastercard, Binance Pay, or Crypto." "বাংলাদেশের গ্রাহকরা বিকাশ, নগদ ও SSLCommerz-এর মাধ্যমে টাকায় (BDT) এবং আন্তর্জাতিক গ্রাহকরা কার্ড বা ক্রিপ্টোতে ডলারে (USD) পেমেন্ট করতে পারবেন।" %}</p>
+                </details>
+                <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200 open:bg-white open:shadow-sm transition">
+                    <summary class="flex items-center justify-between font-bold text-sm text-slate-900 cursor-pointer list-none">
+                        <span>{% t "Do I get official cPanel and free SSL?" "প্রতিটি প্যাকেজে কি cPanel ও ফ্রি SSL থাকে?" %}</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition"></i>
+                    </summary>
+                    <p class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">{% t "Yes! All shared and reseller hosting plans include official cPanel, Softaculous 1-click WordPress installer, and free Let's Encrypt AutoSSL." "হ্যাঁ! আমাদের শেয়ার্ড ও রিসেলার হোস্টিং প্ল্যানে অফিশিয়াল cPanel, ১-ক্লিক WordPress ইনস্টলার এবং ফ্রি AutoSSL সার্টিফিকেট অন্তর্ভুক্ত।" %}</p>
+                </details>
+                <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200 open:bg-white open:shadow-sm transition">
+                    <summary class="flex items-center justify-between font-bold text-sm text-slate-900 cursor-pointer list-none">
+                        <span>{% t "Can I upgrade my hosting plan later?" "পরে কি আমার হোস্টিং প্যাকেজ আপগ্রেড করতে পারব?" %}</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition"></i>
+                    </summary>
+                    <p class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">{% t "Yes, you can upgrade your storage and resources anytime from your client portal without losing any website files or emails." "হ্যাঁ, কোনো ফাইল বা ডাটা নষ্ট হওয়া ছাড়াই যেকোনো সময় আপনার ড্যাশবোর্ড থেকে বড় প্যাকেজে আপগ্রেড করতে পারবেন।" %}</p>
+                </details>
+                <details class="group p-5 rounded-2xl bg-slate-50 border border-slate-200 open:bg-white open:shadow-sm transition">
+                    <summary class="flex items-center justify-between font-bold text-sm text-slate-900 cursor-pointer list-none">
+                        <span>{% t "How do I contact support if I need help?" "কোনো সমস্যা হলে সাপোর্ট কীভাবে পাব?" %}</span>
+                        <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-open:rotate-180 transition"></i>
+                    </summary>
+                    <p class="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed">{% t "You can use the Live Support Chat inside your dashboard (with full saved history), open a support ticket, or message us directly on WhatsApp." "আপনি ড্যাশবোর্ডের ভেতর থেকে লাইভ চ্যাট করতে পারেন, সাপোর্ট টিকিট খুলতে পারেন অথবা সরাসরি WhatsApp-এ যোগাযোগ করতে পারেন।" %}</p>
+                </details>
+            </div>
+        </div>
+    </div>
+</section>
+
 <!-- ─── 7. CALL TO ACTION BANNER ────────────────────────────────────────── -->
 <section class="w-full bg-gradient-to-r from-[#06142a] via-[#092248] to-[#030a16] text-white relative overflow-hidden py-16 sm:py-20 border-t border-cyan-500/20">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
@@ -769,6 +861,17 @@
 {% block extra_scripts %}
 <script>
     // ─── Dynamic Package Category Tabs ───────────────────────────────────────
+    let showAllPkgs = false;
+
+    function toggleShowAllPackages() {
+        showAllPkgs = !showAllPkgs;
+        const btnText = document.getElementById('btn-toggle-all-pkgs-text');
+        if (btnText) {
+            btnText.textContent = showAllPkgs ? "{% t 'Show Less Plans' 'কম প্যাকেজ দেখুন' %}" : "{% t 'Show All Hosting Plans' 'সব হোস্টিং প্ল্যান দেখুন' %} ({{ packages|length }})";
+        }
+        selectCategoryTab('all');
+    }
+
     function selectCategoryTab(slug) {
         document.querySelectorAll('.cat-tab-btn').forEach(btn => {
             btn.classList.remove('bg-gradient-to-r', 'from-blue-600', 'to-indigo-600', 'text-white', 'shadow-blue-500/25');
@@ -780,6 +883,11 @@
             activeBtn.classList.add('bg-gradient-to-r', 'from-blue-600', 'to-indigo-600', 'text-white', 'shadow-blue-500/25');
         }
 
+        const toggleBtn = document.getElementById('btn-toggle-all-pkgs');
+        if (toggleBtn) {
+            toggleBtn.classList.toggle('hidden', slug !== 'all');
+        }
+
         let visibleCount = 0;
         document.querySelectorAll('.pkg-card').forEach(card => {
             const rawCats = (card.getAttribute('data-categories') || card.getAttribute('data-category') || '').trim();
@@ -787,7 +895,8 @@
             const rawPages = (card.getAttribute('data-target-pages') || card.getAttribute('data-target-page') || '').trim();
             const targetPages = rawPages ? rawPages.split(/\s+/) : [];
 
-            if (slug === 'all' || cats.includes(slug) || targetPages.includes(slug)) {
+            const matches = (slug === 'all' || cats.includes(slug) || targetPages.includes(slug));
+            if (matches && (slug !== 'all' || showAllPkgs || visibleCount < 6)) {
                 card.classList.remove('hidden');
                 visibleCount++;
             } else {
@@ -804,6 +913,10 @@
             }
         }
     }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        selectCategoryTab('all');
+    });
 
     // ─── Billing Cycle Toggle ────────────────────────────────────────────────
     function setBillingCycle(cycle) {
