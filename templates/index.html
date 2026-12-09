@@ -124,168 +124,6 @@
 </section>
 
 
-
-<!-- ─── 2. SEPARATE DEDICATED DOMAIN SEARCH & AI GENERATOR SECTION ───────── -->
-<section id="domain-search" class="relative py-14 sm:py-20 bg-gradient-to-b from-slate-50 via-blue-50/40 to-white border-b border-slate-200 overflow-hidden text-slate-900">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <!-- Section Header -->
-        <div class="text-center max-w-3xl mx-auto mb-8">
-            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
-                {% t "Find the right domain name for your site" "আপনার ওয়েবসাইটের জন্য সঠিক ডোমেইন খুঁজুন" %}
-            </h2>
-            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed font-normal">
-                {% t "Check domain availability across popular extensions or generate brand name ideas in seconds." "জনপ্রিয় সব এক্সটেনশনে ডোমেইন খালি আছে কিনা দেখুন অথবা ব্র্যান্ড নামের আইডিয়া নিন।" %}
-            </p>
-
-            <!-- Mode Switcher Tabs -->
-            <div class="mt-5 sm:mt-6 p-1 rounded-xl sm:rounded-2xl bg-slate-200/80 border border-slate-300/80 shadow-inner w-full max-w-[471px] mx-auto grid grid-cols-3 justify-center gap-1">
-                <button type="button" id="tab-btn-multi" onclick="switchDomainMode('multi')" class="px-3 py-2 rounded-lg sm:rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-blue-600 text-white shadow-xs cursor-pointer">
-                    <i class="fa-solid fa-layer-group text-xs"></i> <span class="truncate">{% t "Search TLDs" "ডোমেইন সার্চ" %}</span>
-                </button>
-                <button type="button" id="tab-btn-ai" onclick="switchDomainMode('ai')" class="px-3 py-2 rounded-lg sm:rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 cursor-pointer">
-                    <i class="fa-solid fa-wand-magic-sparkles text-cyan-600 text-xs"></i> <span class="truncate">AI Generator</span>
-                </button>
-                <button type="button" id="tab-btn-transfer" onclick="switchDomainMode('transfer')" class="px-3 py-2 rounded-lg sm:rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 cursor-pointer">
-                    <i class="fa-solid fa-arrow-right-arrow-left text-purple-600 text-xs"></i> <span class="truncate">Transfer</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- MODE 1: MULTI-TLD SEARCH BOX -->
-        <div id="domain-mode-multi" class="space-y-3 sm:space-y-4 max-w-4xl mx-auto">
-            <div class="relative bg-white border-2 border-slate-200/90 hover:border-blue-500/80 rounded-2xl sm:rounded-3xl p-1.5 sm:p-2 shadow-lg hover:shadow-xl transition">
-                <form id="multi-search-form" onsubmit="handleMultiDomainSearch(event)" class="flex flex-row gap-1.5 sm:gap-2 items-center">
-                    <div class="relative flex-1 min-w-0">
-                        <div class="absolute inset-y-0 left-0 pl-3 sm:pl-4 flex items-center pointer-events-none text-slate-400">
-                            <i class="fa-solid fa-globe text-sm sm:text-base text-blue-600"></i>
-                        </div>
-                        <input type="text" id="multi-domain-input" placeholder="Type name or brand (e.g. shuvotech)..." required autocomplete="off"
-                            class="w-full pl-8 sm:pl-12 pr-2 sm:pr-3 py-2.5 sm:py-3 bg-transparent border-none text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-0 text-xs sm:text-sm font-medium">
-                    </div>
-                    
-                    <button type="submit" id="multi-search-btn" class="px-3.5 sm:px-8 py-2.5 sm:py-3 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-bold rounded-xl sm:rounded-2xl transition shadow-md shadow-blue-600/25 whitespace-nowrap text-xs sm:text-sm cursor-pointer flex items-center justify-center gap-1.5 shrink-0 active:scale-95" title="Search All TLDs">
-                        <span id="multi-btn-spinner" class="hidden"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
-                        <span id="multi-btn-text" class="flex items-center gap-1.5">
-                            <i class="fa-solid fa-magnifying-glass text-sm"></i>
-                            <span class="hidden sm:inline font-bold">Check All TLDs</span>
-                        </span>
-                    </button>
-                </form>
-            </div>
-
-            <!-- Mobile Quick TLDs (2 Domains: .com, .net + See More Button) -->
-            <div class="flex sm:hidden items-center justify-center gap-2 text-xs pt-0.5">
-                {% for t in tld_prices %}
-                    {% if t.tld == '.com' or t.tld == '.net' %}
-                    <button type="button" onclick="quickFillName('{{ t.tld }}')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 text-slate-700 shadow-2xs transition flex items-center gap-1.5 text-xs font-bold cursor-pointer active:scale-95">
-                        <span class="text-slate-900">{{ t.tld }}</span>
-                        <span class="text-blue-600 font-extrabold">{{ CURRENCY_SYMBOL }}{{ t.register_price|currency_val:CURRENT_CURRENCY }}</span>
-                    </button>
-                    {% endif %}
-                {% endfor %}
-                <a href="{% url 'domain_pricing' %}" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-2xs transition flex items-center gap-1 text-xs cursor-pointer active:scale-95 whitespace-nowrap">
-                    <span>See More</span>
-                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                </a>
-            </div>
-
-            <!-- Desktop Quick TLD Chips (Top 6 + See More All Domains) -->
-            <div class="hidden sm:flex flex-wrap items-center justify-start gap-1.5 sm:gap-2 text-xs">
-                <span class="text-slate-500 font-bold uppercase text-[9px] sm:text-[10px] tracking-wider mr-1">Popular Extensions:</span>
-                {% for t in tld_prices|slice:":6" %}
-                <button type="button" onclick="quickFillName('{{ t.tld }}')" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-white hover:bg-blue-50 border border-slate-200/90 text-slate-700 shadow-2xs transition flex items-center gap-1.5 text-[11px] cursor-pointer">
-                    <span class="font-bold text-slate-900">{{ t.tld }}</span>
-                    <span class="text-blue-600 font-bold">{{ CURRENCY_SYMBOL }}{{ t.register_price|currency_val:CURRENT_CURRENCY }}</span>
-                </button>
-                {% endfor %}
-                <a href="{% url 'domain_pricing' %}" class="px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-2xs transition flex items-center gap-1.5 text-[11px] cursor-pointer">
-                    <span>See More All Domains</span>
-                    <i class="fa-solid fa-arrow-right text-[9px]"></i>
-                </a>
-            </div>
-        </div>
-
-        <!-- MODE 2: AI DOMAIN GENERATOR BOX -->
-        <div id="domain-mode-ai" class="space-y-3 sm:space-y-4 max-w-4xl mx-auto hidden">
-            <div class="relative bg-white border-2 border-cyan-200 hover:border-cyan-500 rounded-2xl sm:rounded-3xl p-1.5 sm:p-2 shadow-lg hover:shadow-xl transition">
-                <form id="ai-search-form" onsubmit="handleAIDomainGenerate(event)" class="flex flex-row gap-1.5 sm:gap-2 items-center">
-                    <div class="relative flex-1 min-w-0">
-                        <div class="absolute inset-y-0 left-0 pl-3 sm:pl-4 flex items-center pointer-events-none text-cyan-600">
-                            <i class="fa-solid fa-wand-magic-sparkles text-sm sm:text-base"></i>
-                        </div>
-                        <input type="text" id="ai-prompt-input" placeholder="Describe brand or keywords (e.g. coffee shop, tech agency)..." required autocomplete="off"
-                            class="w-full pl-8 sm:pl-12 pr-2 sm:pr-3 py-2.5 sm:py-3 bg-transparent border-none text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-0 text-xs sm:text-sm font-medium">
-                    </div>
-                    
-                    <button type="submit" id="ai-gen-btn" class="px-3.5 sm:px-8 py-2.5 sm:py-3 bg-gradient-to-r from-blue-600 via-cyan-600 to-teal-600 hover:opacity-95 text-white font-bold rounded-xl sm:rounded-2xl transition shadow-md shadow-cyan-600/25 whitespace-nowrap text-xs sm:text-sm cursor-pointer flex items-center justify-center gap-1.5 shrink-0 active:scale-95" title="Generate with AI">
-                        <span id="ai-btn-spinner" class="hidden"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
-                        <span id="ai-btn-text" class="flex items-center gap-1.5">
-                            <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
-                            <span class="hidden sm:inline font-bold">Generate with AI</span>
-                        </span>
-                    </button>
-                </form>
-            </div>
-
-            <!-- AI Example Ideas -->
-            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 sm:gap-2 text-xs">
-                <span class="text-cyan-800 font-bold uppercase text-[9px] sm:text-[10px] tracking-wider mr-1">Try Prompts:</span>
-                <button type="button" onclick="quickFillAIPrompt('Fashion clothing brand BD')" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-cyan-50 hover:bg-cyan-100/80 border border-cyan-200 text-cyan-900 text-[11px] shadow-2xs transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-shirt text-cyan-600"></i> Fashion brand
-                </button>
-                <button type="button" onclick="quickFillAIPrompt('Organic grocery food Dhaka')" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 text-emerald-900 text-[11px] shadow-2xs transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-leaf text-emerald-600"></i> Organic grocery
-                </button>
-                <button type="button" onclick="quickFillAIPrompt('SaaS tech startup')" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-blue-50 hover:bg-blue-100/80 border border-blue-200 text-blue-900 text-[11px] shadow-2xs transition flex items-center gap-1.5">
-                    <i class="fa-solid fa-rocket text-blue-600"></i> Tech startup
-                </button>
-            </div>
-        </div>
-
-        <!-- MODE 3: DOMAIN TRANSFER BOX -->
-        <div id="domain-mode-transfer" class="space-y-3 sm:space-y-4 max-w-4xl mx-auto hidden">
-            <div class="relative bg-white border-2 border-purple-200 hover:border-purple-500 rounded-2xl sm:rounded-3xl p-1.5 sm:p-2 shadow-lg hover:shadow-xl transition">
-                <form action="{% url 'cart_domain' %}" method="GET" class="flex flex-row gap-1.5 sm:gap-2 items-center">
-                    <input type="hidden" name="domain_option" value="transfer">
-                    <div class="relative flex-1 min-w-0">
-                        <div class="absolute inset-y-0 left-0 pl-3 sm:pl-4 flex items-center pointer-events-none text-purple-600">
-                            <i class="fa-solid fa-arrow-right-arrow-left text-sm sm:text-base"></i>
-                        </div>
-                        <input type="text" name="domain" id="transfer-domain-input" placeholder="Domain name to transfer (e.g. brand.com)..." required autocomplete="off"
-                            class="w-full pl-8 sm:pl-12 pr-2 sm:pr-3 py-2.5 sm:py-3 bg-transparent border-none text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-0 text-xs sm:text-sm font-medium">
-                    </div>
-                    
-                    <button type="submit" class="px-3.5 sm:px-8 py-2.5 sm:py-3 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold rounded-xl sm:rounded-2xl transition shadow-md shadow-purple-600/25 whitespace-nowrap text-xs sm:text-sm cursor-pointer flex items-center justify-center gap-1.5 shrink-0 active:scale-95" title="Transfer Domain">
-                        <i class="fa-solid fa-arrow-right-arrow-left text-sm"></i>
-                        <span class="hidden sm:inline font-bold">Transfer Domain</span>
-                    </button>
-                </form>
-            </div>
-
-            <!-- Transfer Features Row -->
-            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 sm:gap-2 text-xs">
-                <div class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-purple-50 border border-purple-200 text-purple-900 font-semibold flex items-center gap-1.5 shadow-2xs text-[11px]">
-                    <i class="fa-solid fa-arrows-rotate text-purple-600"></i> +1 Year Extension Included
-                </div>
-                <div class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold flex items-center gap-1.5 shadow-2xs text-[11px]">
-                    <i class="fa-solid fa-circle-check text-emerald-600"></i> Domain transfer options
-                </div>
-                <div class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-blue-50 border border-blue-200 text-blue-900 font-semibold flex items-center gap-1.5 shadow-2xs text-[11px]">
-                    <i class="fa-solid fa-shield-halved text-blue-600"></i> Free DNS Management
-                </div>
-            </div>
-        </div>
-
-        <!-- DYNAMIC RESULTS CONTAINER -->
-        <div id="domain-results-area" class="mt-8 hidden">
-            <!-- Injected via JavaScript -->
-        </div>
-
-    </div>
-</section>
-
-
-
 <!-- ─── 3. FEATURED WEB HOSTING PLANS (Clean Enterprise Slate/White) ────── -->
 <section id="packages" class="py-20 sm:py-28 bg-[#f8fafc] border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -447,6 +285,165 @@
 </section>
 
 
+<!-- ─── 2. SEPARATE DEDICATED DOMAIN SEARCH & AI GENERATOR SECTION ───────── -->
+<section id="domain-search" class="relative py-14 sm:py-20 bg-gradient-to-b from-slate-50 via-blue-50/40 to-white border-b border-slate-200 overflow-hidden text-slate-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-8">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
+                {% t "Find the right domain name for your site" "আপনার ওয়েবসাইটের জন্য সঠিক ডোমেইন খুঁজুন" %}
+            </h2>
+            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 max-w-2xl mx-auto leading-relaxed font-normal">
+                {% t "Check domain availability across popular extensions or generate brand name ideas in seconds." "জনপ্রিয় সব এক্সটেনশনে ডোমেইন খালি আছে কিনা দেখুন অথবা ব্র্যান্ড নামের আইডিয়া নিন।" %}
+            </p>
+
+            <!-- Mode Switcher Tabs -->
+            <div class="mt-5 sm:mt-6 p-1 rounded-xl sm:rounded-2xl bg-slate-200/80 border border-slate-300/80 shadow-inner w-full max-w-[471px] mx-auto grid grid-cols-3 justify-center gap-1">
+                <button type="button" id="tab-btn-multi" onclick="switchDomainMode('multi')" class="px-3 py-2 rounded-lg sm:rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-blue-600 text-white shadow-xs cursor-pointer">
+                    <i class="fa-solid fa-layer-group text-xs"></i> <span class="truncate">{% t "Search TLDs" "ডোমেইন সার্চ" %}</span>
+                </button>
+                <button type="button" id="tab-btn-ai" onclick="switchDomainMode('ai')" class="px-3 py-2 rounded-lg sm:rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 cursor-pointer">
+                    <i class="fa-solid fa-wand-magic-sparkles text-cyan-600 text-xs"></i> <span class="truncate">AI Generator</span>
+                </button>
+                <button type="button" id="tab-btn-transfer" onclick="switchDomainMode('transfer')" class="px-3 py-2 rounded-lg sm:rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:text-slate-900 cursor-pointer">
+                    <i class="fa-solid fa-arrow-right-arrow-left text-purple-600 text-xs"></i> <span class="truncate">Transfer</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- MODE 1: MULTI-TLD SEARCH BOX -->
+        <div id="domain-mode-multi" class="space-y-3 sm:space-y-4 max-w-4xl mx-auto">
+            <div class="relative bg-white border-2 border-slate-200/90 hover:border-blue-500/80 rounded-2xl sm:rounded-3xl p-1.5 sm:p-2 shadow-lg hover:shadow-xl transition">
+                <form id="multi-search-form" onsubmit="handleMultiDomainSearch(event)" class="flex flex-row gap-1.5 sm:gap-2 items-center">
+                    <div class="relative flex-1 min-w-0">
+                        <div class="absolute inset-y-0 left-0 pl-3 sm:pl-4 flex items-center pointer-events-none text-slate-400">
+                            <i class="fa-solid fa-globe text-sm sm:text-base text-blue-600"></i>
+                        </div>
+                        <input type="text" id="multi-domain-input" placeholder="Type name or brand (e.g. shuvotech)..." required autocomplete="off"
+                            class="w-full pl-8 sm:pl-12 pr-2 sm:pr-3 py-2.5 sm:py-3 bg-transparent border-none text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-0 text-xs sm:text-sm font-medium">
+                    </div>
+                    
+                    <button type="submit" id="multi-search-btn" class="px-3.5 sm:px-8 py-2.5 sm:py-3 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white font-bold rounded-xl sm:rounded-2xl transition shadow-md shadow-blue-600/25 whitespace-nowrap text-xs sm:text-sm cursor-pointer flex items-center justify-center gap-1.5 shrink-0 active:scale-95" title="Search All TLDs">
+                        <span id="multi-btn-spinner" class="hidden"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
+                        <span id="multi-btn-text" class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                            <span class="hidden sm:inline font-bold">Check All TLDs</span>
+                        </span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Mobile Quick TLDs (2 Domains: .com, .net + See More Button) -->
+            <div class="flex sm:hidden items-center justify-center gap-2 text-xs pt-0.5">
+                {% for t in tld_prices %}
+                    {% if t.tld == '.com' or t.tld == '.net' %}
+                    <button type="button" onclick="quickFillName('{{ t.tld }}')" class="px-3 py-1.5 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 text-slate-700 shadow-2xs transition flex items-center gap-1.5 text-xs font-bold cursor-pointer active:scale-95">
+                        <span class="text-slate-900">{{ t.tld }}</span>
+                        <span class="text-blue-600 font-extrabold">{{ CURRENCY_SYMBOL }}{{ t.register_price|currency_val:CURRENT_CURRENCY }}</span>
+                    </button>
+                    {% endif %}
+                {% endfor %}
+                <a href="{% url 'domain_pricing' %}" class="px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-2xs transition flex items-center gap-1 text-xs cursor-pointer active:scale-95 whitespace-nowrap">
+                    <span>See More</span>
+                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                </a>
+            </div>
+
+            <!-- Desktop Quick TLD Chips (Top 6 + See More All Domains) -->
+            <div class="hidden sm:flex flex-wrap items-center justify-start gap-1.5 sm:gap-2 text-xs">
+                <span class="text-slate-500 font-bold uppercase text-[9px] sm:text-[10px] tracking-wider mr-1">Popular Extensions:</span>
+                {% for t in tld_prices|slice:":6" %}
+                <button type="button" onclick="quickFillName('{{ t.tld }}')" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-white hover:bg-blue-50 border border-slate-200/90 text-slate-700 shadow-2xs transition flex items-center gap-1.5 text-[11px] cursor-pointer">
+                    <span class="font-bold text-slate-900">{{ t.tld }}</span>
+                    <span class="text-blue-600 font-bold">{{ CURRENCY_SYMBOL }}{{ t.register_price|currency_val:CURRENT_CURRENCY }}</span>
+                </button>
+                {% endfor %}
+                <a href="{% url 'domain_pricing' %}" class="px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold shadow-2xs transition flex items-center gap-1.5 text-[11px] cursor-pointer">
+                    <span>See More All Domains</span>
+                    <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- MODE 2: AI DOMAIN GENERATOR BOX -->
+        <div id="domain-mode-ai" class="space-y-3 sm:space-y-4 max-w-4xl mx-auto hidden">
+            <div class="relative bg-white border-2 border-cyan-200 hover:border-cyan-500 rounded-2xl sm:rounded-3xl p-1.5 sm:p-2 shadow-lg hover:shadow-xl transition">
+                <form id="ai-search-form" onsubmit="handleAIDomainGenerate(event)" class="flex flex-row gap-1.5 sm:gap-2 items-center">
+                    <div class="relative flex-1 min-w-0">
+                        <div class="absolute inset-y-0 left-0 pl-3 sm:pl-4 flex items-center pointer-events-none text-cyan-600">
+                            <i class="fa-solid fa-wand-magic-sparkles text-sm sm:text-base"></i>
+                        </div>
+                        <input type="text" id="ai-prompt-input" placeholder="Describe brand or keywords (e.g. coffee shop, tech agency)..." required autocomplete="off"
+                            class="w-full pl-8 sm:pl-12 pr-2 sm:pr-3 py-2.5 sm:py-3 bg-transparent border-none text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-0 text-xs sm:text-sm font-medium">
+                    </div>
+                    
+                    <button type="submit" id="ai-gen-btn" class="px-3.5 sm:px-8 py-2.5 sm:py-3 bg-gradient-to-r from-blue-600 via-cyan-600 to-teal-600 hover:opacity-95 text-white font-bold rounded-xl sm:rounded-2xl transition shadow-md shadow-cyan-600/25 whitespace-nowrap text-xs sm:text-sm cursor-pointer flex items-center justify-center gap-1.5 shrink-0 active:scale-95" title="Generate with AI">
+                        <span id="ai-btn-spinner" class="hidden"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
+                        <span id="ai-btn-text" class="flex items-center gap-1.5">
+                            <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
+                            <span class="hidden sm:inline font-bold">Generate with AI</span>
+                        </span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- AI Example Ideas -->
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 sm:gap-2 text-xs">
+                <span class="text-cyan-800 font-bold uppercase text-[9px] sm:text-[10px] tracking-wider mr-1">Try Prompts:</span>
+                <button type="button" onclick="quickFillAIPrompt('Fashion clothing brand BD')" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-cyan-50 hover:bg-cyan-100/80 border border-cyan-200 text-cyan-900 text-[11px] shadow-2xs transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-shirt text-cyan-600"></i> Fashion brand
+                </button>
+                <button type="button" onclick="quickFillAIPrompt('Organic grocery food Dhaka')" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200 text-emerald-900 text-[11px] shadow-2xs transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-leaf text-emerald-600"></i> Organic grocery
+                </button>
+                <button type="button" onclick="quickFillAIPrompt('SaaS tech startup')" class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-blue-50 hover:bg-blue-100/80 border border-blue-200 text-blue-900 text-[11px] shadow-2xs transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-rocket text-blue-600"></i> Tech startup
+                </button>
+            </div>
+        </div>
+
+        <!-- MODE 3: DOMAIN TRANSFER BOX -->
+        <div id="domain-mode-transfer" class="space-y-3 sm:space-y-4 max-w-4xl mx-auto hidden">
+            <div class="relative bg-white border-2 border-purple-200 hover:border-purple-500 rounded-2xl sm:rounded-3xl p-1.5 sm:p-2 shadow-lg hover:shadow-xl transition">
+                <form action="{% url 'cart_domain' %}" method="GET" class="flex flex-row gap-1.5 sm:gap-2 items-center">
+                    <input type="hidden" name="domain_option" value="transfer">
+                    <div class="relative flex-1 min-w-0">
+                        <div class="absolute inset-y-0 left-0 pl-3 sm:pl-4 flex items-center pointer-events-none text-purple-600">
+                            <i class="fa-solid fa-arrow-right-arrow-left text-sm sm:text-base"></i>
+                        </div>
+                        <input type="text" name="domain" id="transfer-domain-input" placeholder="Domain name to transfer (e.g. brand.com)..." required autocomplete="off"
+                            class="w-full pl-8 sm:pl-12 pr-2 sm:pr-3 py-2.5 sm:py-3 bg-transparent border-none text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-0 text-xs sm:text-sm font-medium">
+                    </div>
+                    
+                    <button type="submit" class="px-3.5 sm:px-8 py-2.5 sm:py-3 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold rounded-xl sm:rounded-2xl transition shadow-md shadow-purple-600/25 whitespace-nowrap text-xs sm:text-sm cursor-pointer flex items-center justify-center gap-1.5 shrink-0 active:scale-95" title="Transfer Domain">
+                        <i class="fa-solid fa-arrow-right-arrow-left text-sm"></i>
+                        <span class="hidden sm:inline font-bold">Transfer Domain</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Transfer Features Row -->
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 sm:gap-2 text-xs">
+                <div class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-purple-50 border border-purple-200 text-purple-900 font-semibold flex items-center gap-1.5 shadow-2xs text-[11px]">
+                    <i class="fa-solid fa-arrows-rotate text-purple-600"></i> +1 Year Extension Included
+                </div>
+                <div class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-semibold flex items-center gap-1.5 shadow-2xs text-[11px]">
+                    <i class="fa-solid fa-circle-check text-emerald-600"></i> Domain transfer options
+                </div>
+                <div class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-blue-50 border border-blue-200 text-blue-900 font-semibold flex items-center gap-1.5 shadow-2xs text-[11px]">
+                    <i class="fa-solid fa-shield-halved text-blue-600"></i> Free DNS Management
+                </div>
+            </div>
+        </div>
+
+        <!-- DYNAMIC RESULTS CONTAINER -->
+        <div id="domain-results-area" class="mt-8 hidden">
+            <!-- Injected via JavaScript -->
+        </div>
+
+    </div>
+</section>
+
 
 <!-- ─── 4. ENTERPRISE CORE FEATURES (Why Choose VeloHoster - Rich Visual Grid) ── -->
 <section class="py-20 sm:py-28 bg-white border-b border-slate-200">
@@ -564,7 +561,6 @@
 </section>
 
 
-
 <!-- ─── 5. CPANEL & CONTROL PANEL PREVIEW (Enterprise Deep Navy Showcase) ──── -->
 <section class="py-20 sm:py-28 bg-[#040d1a] text-white relative overflow-hidden border-b border-cyan-500/20">
     <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_rgba(6,182,212,0.15),_transparent_55%)] pointer-events-none"></div>
@@ -661,7 +657,6 @@
 </section>
 
 
-
 <!-- ─── 6. SUPPORTED OPERATING SYSTEMS (VPS & Cloud System Support) ──────── -->
 <section id="operating-systems" class="py-20 sm:py-24 bg-gradient-to-b from-slate-50/70 via-white to-slate-50/70 relative overflow-hidden border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
@@ -724,43 +719,6 @@
                 </div>
                 <h3 class="text-base font-bold text-slate-900 group-hover:text-indigo-600 transition">Webuzo Ubuntu 24.04</h3>
                 <p class="text-xs text-slate-500 mt-2 leading-relaxed">Modern web panel setup with popular Ubuntu ecosystem.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-
-
-
-<section id="choose-service" class="border-y border-slate-200 bg-gradient-to-br from-blue-50/50 via-white to-indigo-50/50 py-16 sm:py-20">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="grid gap-10 lg:grid-cols-12 lg:items-start">
-            <div class="lg:col-span-4">
-                <span class="inline-block px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold uppercase tracking-wider">{% t "Choose a service" "সার্ভিস বেছে নিন" %}</span>
-                <h2 class="mt-3 text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">{% t "Start with what you need." "আপনার প্রয়োজন অনুযায়ী শুরু করুন।" %}</h2>
-            </div>
-            <div class="lg:col-span-8 space-y-3">
-                <a href="#packages" class="flex items-center justify-between gap-6 p-5 rounded-2xl bg-white border border-slate-200 hover:border-blue-400 hover:shadow-md transition group">
-                    <div class="flex items-center gap-4">
-                        <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg border border-blue-100 shrink-0"><i class="fa-solid fa-server"></i></div>
-                        <div><h3 class="font-bold text-slate-900 group-hover:text-blue-700">{% t "Web hosting" "ওয়েব হোস্টিং" %}</h3><p class="mt-0.5 text-sm text-slate-600">{% t "Compare locations, billing periods and package limits." "সার্ভার লোকেশন, বিলিং পিরিয়ড ও প্যাকেজ সীমা তুলনা করুন।" %}</p></div>
-                    </div>
-                    <span aria-hidden="true" class="text-slate-400 group-hover:text-blue-700 font-bold">→</span>
-                </a>
-                <a href="{% url 'domain_register' %}" class="flex items-center justify-between gap-6 p-5 rounded-2xl bg-white border border-slate-200 hover:border-purple-400 hover:shadow-md transition group">
-                    <div class="flex items-center gap-4">
-                        <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg border border-purple-100 shrink-0"><i class="fa-solid fa-globe"></i></div>
-                        <div><h3 class="font-bold text-slate-900 group-hover:text-purple-700">{% t "Domain registration" "ডোমেইন রেজিস্ট্রেশন" %}</h3><p class="mt-0.5 text-sm text-slate-600">{% t "Search extensions and review registration pricing." "বিভিন্ন এক্সটেনশন সার্চ করুন ও রেজিস্ট্রেশন মূল্য দেখুন।" %}</p></div>
-                    </div>
-                    <span aria-hidden="true" class="text-slate-400 group-hover:text-purple-700 font-bold">→</span>
-                </a>
-                <a href="{% url 'hosting_reseller' %}" class="flex items-center justify-between gap-6 p-5 rounded-2xl bg-white border border-slate-200 hover:border-emerald-400 hover:shadow-md transition group">
-                    <div class="flex items-center gap-4">
-                        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg border border-emerald-100 shrink-0"><i class="fa-solid fa-layer-group"></i></div>
-                        <div><h3 class="font-bold text-slate-900 group-hover:text-emerald-700">{% t "Reseller and VPS plans" "রিসেলার ও ভিপিএস প্ল্যান" %}</h3><p class="mt-0.5 text-sm text-slate-600">{% t "Review available plans and their listed resources." "উপলব্ধ রিসেলার ও ভিপিএস প্ল্যানগুলো দেখে নিন।" %}</p></div>
-                    </div>
-                    <span aria-hidden="true" class="text-slate-400 group-hover:text-emerald-700 font-bold">→</span>
-                </a>
             </div>
         </div>
     </div>
@@ -833,6 +791,7 @@
         </div>
     </div>
 </section>
+
 
 <!-- ─── 7. CALL TO ACTION BANNER ────────────────────────────────────────── -->
 <section class="w-full bg-gradient-to-r from-[#06142a] via-[#092248] to-[#030a16] text-white relative overflow-hidden py-16 sm:py-20 border-t border-cyan-500/20">
