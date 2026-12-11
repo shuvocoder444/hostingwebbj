@@ -9,13 +9,15 @@
 <!-- ─── 1. HERO SECTION (Ice-Blue #EDF4FF Neo-Brutalist Blueprint) ──────── -->
 {% if SHOW_HERO_SECTION %}
 <section class="relative bg-[#EDF4FF] border-b-2 border-[#0B192C] pt-12 sm:pt-16 pb-16 sm:pb-24 overflow-hidden">
-    <!-- Subtle Watermarked Background Typography -->
-    <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 flex flex-col justify-center items-center overflow-hidden opacity-[0.045]">
-        <div class="font-display font-black text-[5rem] sm:text-[8.5rem] leading-none tracking-tighter text-[#0B192C] whitespace-nowrap">
-            FAST NVME DOMAIN CLOUD
+    <!-- Subtle Scrolling Watermarked Background Typography -->
+    <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 flex flex-col justify-center overflow-hidden opacity-[0.045]">
+        <div class="nb-marquee-track-slow font-display font-black text-[5rem] sm:text-[8.5rem] leading-none tracking-tighter text-[#0B192C] whitespace-nowrap">
+            <span class="pr-10">FAST NVME DOMAIN CLOUD</span>
+            <span class="pr-10">FAST NVME DOMAIN CLOUD</span>
         </div>
-        <div class="font-display font-black text-[5rem] sm:text-[8.5rem] leading-none tracking-tighter text-[#0B192C] whitespace-nowrap mt-2">
-            SSL UPTIME SPEED CPANEL
+        <div class="nb-marquee-track-reverse font-display font-black text-[5rem] sm:text-[8.5rem] leading-none tracking-tighter text-[#0B192C] whitespace-nowrap mt-2">
+            <span class="pr-10">SSL UPTIME SPEED CPANEL</span>
+            <span class="pr-10">SSL UPTIME SPEED CPANEL</span>
         </div>
     </div>
 
@@ -39,10 +41,10 @@
         </p>
 
         <!-- Neo-Brutalist Bordered Hero Domain Search Bar -->
-        <form id="multi-search-form" onsubmit="handleMultiDomainSearch(event)" class="mt-8 max-w-2xl mx-auto">
+        <form id="multi-search-form" onsubmit="return handleMultiDomainSearch(event);" class="mt-8 max-w-2xl mx-auto relative z-20">
             <div class="flex flex-col sm:flex-row gap-2.5 p-2 bg-white nb-card-lg rounded-xl">
                 <div class="relative flex-1 flex items-center">
-                    <i class="fa-solid fa-globe text-[#0055FF] absolute left-3.5 text-base"></i>
+                    <i class="fa-solid fa-globe text-[#0055FF] absolute left-3.5 text-base pointer-events-none"></i>
                     <input type="text" id="multi-domain-input" required autocomplete="off" placeholder="{% t 'Find your domain name (e.g. yourbrand.com)' 'আপনার পছন্দের ডোমেইন লিখুন (যেমন: yourbrand.com)' %}"
                         class="w-full pl-10 pr-4 py-3 rounded-lg bg-[#EDF4FF]/60 border-2 border-transparent focus:border-[#0B192C] focus:bg-white text-[#0B192C] placeholder-slate-500 text-sm font-bold focus:outline-none">
                 </div>
@@ -730,7 +732,7 @@
         const input = document.getElementById('multi-domain-input');
         if (input) {
             if (!input.value.trim()) {
-                input.value = 'mybrand';
+                input.value = 'mybrand' + (tld || '.com');
             }
             handleMultiDomainSearch();
         }
@@ -771,11 +773,11 @@
         const btnText = document.getElementById('multi-btn-text');
         const resultsArea = document.getElementById('domain-results-area');
 
-        if (!inputEl) return;
+        if (!inputEl) return false;
         const query = inputEl.value.trim();
         if (!query) {
             inputEl.focus();
-            return;
+            return false;
         }
 
         // Show loading state
@@ -822,8 +824,9 @@
         } finally {
             btn.disabled = false;
             spinner.classList.add('hidden');
-            btnText.innerHTML = '<i class="fa-solid fa-magnifying-glass mr-1.5"></i> Check All TLDs';
+            btnText.innerHTML = '<i class="fa-solid fa-magnifying-glass"></i><span>{% t "Search Domain" "ডোমেইন খুঁজুন" %}</span>';
         }
+        return false;
     }
 
     function renderMultiDomainResults(baseName, results, showAll) {
