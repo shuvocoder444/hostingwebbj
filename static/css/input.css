@@ -108,19 +108,22 @@ body {
 .nb-marquee-track {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: nb-marquee-scroll 30s linear infinite;
 }
 
 .nb-marquee-track-slow {
   display: flex;
   width: max-content;
-  animation: nb-marquee-scroll 45s linear infinite;
+  will-change: transform;
+  animation: nb-marquee-scroll 40s linear infinite;
 }
 
 .nb-marquee-track-reverse {
   display: flex;
   width: max-content;
-  animation: nb-marquee-scroll-reverse 50s linear infinite;
+  will-change: transform;
+  animation: nb-marquee-scroll-reverse 45s linear infinite;
 }
 
 .nb-marquee-track:hover {
@@ -198,7 +201,7 @@ body:not([data-route="landing"]):not([data-route="dashboard"]):not([data-route="
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
+  *:not(.nb-marquee-track):not(.nb-marquee-track-slow):not(.nb-marquee-track-reverse),
   *::before,
   *::after {
     scroll-behavior: auto !important;
