@@ -8,7 +8,7 @@
 {% block content %}
 <!-- ─── 1. HERO SECTION (Ice-Blue #EDF4FF Neo-Brutalist Blueprint) ──────── -->
 {% if SHOW_HERO_SECTION %}
-<section class="relative bg-[#EDF4FF] border-b-2 border-[#0B192C] pt-12 sm:pt-16 pb-16 sm:pb-24 overflow-hidden">
+<section class="relative bg-[#EDF4FF] border-b-2 border-[#0B192C] pt-8 sm:pt-16 pb-12 sm:pb-24 overflow-hidden">
     <!-- Subtle Scrolling Watermarked Background Typography -->
     <div aria-hidden="true" class="pointer-events-none select-none absolute inset-0 flex flex-col justify-center overflow-hidden opacity-[0.05]">
         <div class="nb-marquee-track-slow font-display font-black text-[5rem] sm:text-[8.5rem] leading-none tracking-tighter text-[#0B192C] whitespace-nowrap">
@@ -25,34 +25,34 @@
         </div>
     </div>
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8 relative z-10 text-center">
         <!-- Bracketed Monospace Eyebrow -->
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-white nb-border rounded-md mb-6 shadow-[2px_2px_0px_#0B192C]">
-            <span class="w-2 h-2 rounded-full bg-[#0055FF]"></span>
-            <span class="nb-eyebrow text-[#0B192C]">[ {% t "NVME HOSTING · GLOBAL INFRASTRUCTURE" "NVME হোস্টিং · গ্লোবাল ইনফ্রাস্ট্রাকচার" %} ]</span>
+        <div class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3.5 py-1 sm:py-1.5 bg-white nb-border rounded-md mb-4 sm:mb-6 shadow-[2px_2px_0px_#0B192C] max-w-full">
+            <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#0055FF] shrink-0"></span>
+            <span class="nb-eyebrow text-[#0B192C] text-[10px] sm:text-xs truncate">[ {% t "NVME HOSTING · GLOBAL INFRASTRUCTURE" "NVME হোস্টিং · গ্লোবাল ইনফ্রাস্ট্রাকচার" %} ]</span>
         </div>
 
         <!-- Bold Centered Headline with Blue Arrow & Thick Yellow Underline -->
-        <h1 class="font-display text-3xl sm:text-5xl lg:text-[3.75rem] font-extrabold text-[#0B192C] tracking-tight leading-[1.1] max-w-4xl mx-auto">
+        <h1 class="font-display text-[1.7rem] sm:text-5xl lg:text-[3.75rem] font-extrabold text-[#0B192C] tracking-tight leading-[1.2] sm:leading-[1.1] max-w-4xl mx-auto">
             {% t "Launch Websites" "দ্রুত ওয়েবসাইট" %}
-            <span class="text-[#0055FF] inline-block mx-1">→</span>
+            <span class="text-[#0055FF] inline-block mx-0.5 sm:mx-1">→</span>
             <span class="nb-underline">{% t "Built for Speed" "সুপার ফাস্ট স্পিডে" %}</span>
             {% t "& Reliability." "ও সম্পূর্ণ নিরাপত্তায়।" %}
         </h1>
 
-        <p class="mt-5 text-sm sm:text-lg text-[#475569] max-w-2xl mx-auto font-medium leading-relaxed">
+        <p class="mt-3.5 sm:mt-5 text-xs sm:text-lg text-[#475569] max-w-2xl mx-auto font-medium leading-relaxed px-1 sm:px-0">
             {% t "Register your domain in seconds, deploy on LiteSpeed NVMe servers across 5 global locations, and manage everything from official cPanel with direct human support." "কয়েক সেকেন্ডেই ডোমেইন রেজিস্টার করুন, ৫টি গ্লোবাল লোকেশনের LiteSpeed NVMe সার্ভারে সাইট হোস্ট করুন এবং অফিশিয়াল cPanel ও সরাসরি সাপোর্ট পান।" %}
         </p>
 
         <!-- Neo-Brutalist Bordered Hero Domain Search Bar -->
-        <form id="multi-search-form" onsubmit="return handleMultiDomainSearch(event);" class="mt-8 max-w-2xl mx-auto relative z-20">
-            <div class="flex flex-col sm:flex-row gap-2.5 p-2 bg-white nb-card-lg rounded-xl">
+        <form id="multi-search-form" onsubmit="return handleMultiDomainSearch(event);" class="mt-6 sm:mt-8 max-w-2xl mx-auto relative z-20">
+            <div class="flex flex-col sm:flex-row gap-2 sm:gap-2.5 p-1.5 sm:p-2 bg-white nb-card-lg rounded-xl">
                 <div class="relative flex-1 flex items-center">
-                    <i class="fa-solid fa-globe text-[#0055FF] absolute left-3.5 text-base pointer-events-none"></i>
-                    <input type="text" id="multi-domain-input" required autocomplete="off" placeholder="{% t 'Find your domain name (e.g. yourbrand.com)' 'আপনার পছন্দের ডোমেইন লিখুন (যেমন: yourbrand.com)' %}"
-                        class="w-full pl-10 pr-4 py-3 rounded-lg bg-[#EDF4FF]/60 border-2 border-transparent focus:border-[#0B192C] focus:bg-white text-[#0B192C] placeholder-slate-500 text-sm font-bold focus:outline-none">
+                    <i class="fa-solid fa-globe text-[#0055FF] absolute left-3 sm:left-3.5 text-sm sm:text-base pointer-events-none"></i>
+                    <input type="text" id="multi-domain-input" required autocomplete="off" placeholder="{% t 'Enter domain (e.g. brand.com)' 'ডোমেইন লিখুন (যেমন: brand.com)' %}"
+                        class="w-full pl-9 sm:pl-10 pr-3 sm:pr-4 py-2.5 sm:py-3 rounded-lg bg-[#EDF4FF]/60 border-2 border-transparent focus:border-[#0B192C] focus:bg-white text-[#0B192C] placeholder-slate-500 text-xs sm:text-sm font-bold focus:outline-none">
                 </div>
-                <button type="submit" id="multi-search-btn" class="px-6 py-3 rounded-lg bg-[#0055FF] hover:bg-[#0044CC] text-white font-extrabold text-sm nb-btn flex items-center justify-center gap-2 cursor-pointer shrink-0">
+                <button type="submit" id="multi-search-btn" class="px-5 sm:px-6 py-2.5 sm:py-3 rounded-lg bg-[#0055FF] hover:bg-[#0044CC] text-white font-extrabold text-xs sm:text-sm nb-btn flex items-center justify-center gap-2 cursor-pointer shrink-0">
                     <span id="multi-btn-spinner" class="hidden"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
                     <span id="multi-btn-text" class="flex items-center gap-2">
                         <i class="fa-solid fa-magnifying-glass"></i>
@@ -63,10 +63,10 @@
         </form>
 
         <!-- TLD Price Pills -->
-        <div class="mt-5 flex flex-wrap items-center justify-center gap-2 text-xs">
+        <div class="mt-4 sm:mt-5 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs">
             {% for t in tld_prices|slice:":5" %}
             <button type="button" onclick="quickFillName('{{ t.tld }}')"
-                class="px-3 py-1.5 rounded-md bg-white border-2 border-[#0B192C] hover:bg-[#FACC15] text-[#0B192C] font-bold shadow-[2px_2px_0px_#0B192C] transition flex items-center gap-1.5 cursor-pointer">
+                class="px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-md bg-white border-2 border-[#0B192C] hover:bg-[#FACC15] text-[#0B192C] font-bold shadow-[2px_2px_0px_#0B192C] transition flex items-center gap-1 sm:gap-1.5 cursor-pointer">
                 <span class="font-mono-tech">{{ t.tld }}</span>
                 <span class="text-[#0055FF] font-extrabold">{{ CURRENCY_SYMBOL }}{{ t.register_price|currency_val:CURRENT_CURRENCY }}</span>
             </button>
@@ -77,12 +77,12 @@
         <div id="domain-results-area" class="mt-6 max-w-4xl mx-auto text-left hidden"></div>
 
         <!-- Dual CTA Buttons -->
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <a href="#packages" class="px-7 py-3.5 rounded-lg bg-[#0055FF] hover:bg-[#0044CC] text-white font-extrabold text-sm nb-btn flex items-center gap-2">
+        <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-4">
+            <a href="#packages" class="w-full sm:w-auto px-6 sm:px-7 py-3 sm:py-3.5 rounded-lg bg-[#0055FF] hover:bg-[#0044CC] text-white font-extrabold text-xs sm:text-sm nb-btn flex items-center justify-center gap-2">
                 <i class="fa-solid fa-server"></i>
                 <span>{% t "View Hosting Plans" "হোস্টিং প্ল্যান দেখুন" %}</span>
             </a>
-            <a href="{% url 'our_datacenter' %}" class="px-7 py-3.5 rounded-lg bg-white hover:bg-[#FACC15] text-[#0B192C] font-extrabold text-sm nb-btn flex items-center gap-2">
+            <a href="{% url 'our_datacenter' %}" class="w-full sm:w-auto px-6 sm:px-7 py-3 sm:py-3.5 rounded-lg bg-white hover:bg-[#FACC15] text-[#0B192C] font-extrabold text-xs sm:text-sm nb-btn flex items-center justify-center gap-2">
                 <i class="fa-solid fa-network-wired text-[#0055FF]"></i>
                 <span>{% t "Explore 5 Locations" "৫টি সার্ভার লোকেশন" %}</span>
             </a>

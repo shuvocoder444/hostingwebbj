@@ -63,7 +63,7 @@
     <link rel="shortcut icon" href="/static/images/17373262.png">
     <link rel="apple-touch-icon" href="/static/images/17373262.png">
     {% endif %}
-    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=20261211f">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=20261211g">
 <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -148,7 +148,7 @@
     <!-- Top Navigation Bar (Shown on public pages / landing) -->
     {% block navbar %}
     <header class="sticky top-0 z-40 bg-white border-b-2 border-[#0B192C]">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
+        <div class="max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-1.5 sm:gap-2">
             <!-- Brand Logo -->
             <a href="{% url 'landing' %}" class="flex items-center group min-w-0 shrink-0">
                 {% include 'partials/brand_logo.html' %}
@@ -287,13 +287,13 @@
             </nav>
 
             <!-- Cart, Language/Translate, Currency Switcher, Login & Mobile Menu Toggle -->
-            <div class="flex items-center gap-1.5 sm:gap-2">
+            <div class="flex items-center gap-1 sm:gap-2 shrink-0">
                 <!-- Language / Translate Selector Dropdown -->
-                <div class="relative group py-2">
-                    <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border-2 border-[#0B192C] bg-[#EDF4FF] hover:bg-[#FACC15] text-xs font-extrabold text-[#0B192C] shadow-[2px_2px_0px_#0B192C] transition cursor-pointer" title="{% t 'Switch Language' 'ভাষা পরিবর্তন করুন' %}">
+                <div class="relative group py-1.5">
+                    <button type="button" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-md border-2 border-[#0B192C] bg-[#EDF4FF] hover:bg-[#FACC15] text-[11px] sm:text-xs font-extrabold text-[#0B192C] shadow-[2px_2px_0px_#0B192C] transition cursor-pointer whitespace-nowrap" title="{% t 'Switch Language' 'ভাষা পরিবর্তন করুন' %}">
                         <i class="fa-solid fa-language text-[#0055FF] text-xs"></i>
                         <span>{% if IS_BN %}বাংলা{% else %}EN{% endif %}</span>
-                        <i class="fa-solid fa-chevron-down text-[8px] text-[#0B192C] group-hover:rotate-180 transition duration-200"></i>
+                        <i class="fa-solid fa-chevron-down text-[8px] text-[#0B192C] group-hover:rotate-180 transition duration-200 hidden sm:inline"></i>
                     </button>
                     <div class="absolute right-0 top-full pt-1 w-36 hidden group-hover:block transition duration-150 z-50">
                         <div class="bg-white rounded-xl border-2 border-[#0B192C] shadow-[4px_4px_0px_#0B192C] p-1">
@@ -310,10 +310,10 @@
                 </div>
 
                 <!-- Currency Selector Dropdown -->
-                <div class="relative group py-2">
-                    <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border-2 border-[#0B192C] bg-[#EDF4FF] hover:bg-[#FACC15] text-xs font-extrabold text-[#0B192C] shadow-[2px_2px_0px_#0B192C] transition cursor-pointer" title="Switch Currency">
-                        <span class="font-mono-tech">{% if IS_USD %}USD ($){% else %}BDT (৳){% endif %}</span>
-                        <i class="fa-solid fa-chevron-down text-[8px] text-[#0B192C] group-hover:rotate-180 transition duration-200"></i>
+                <div class="relative group py-1.5">
+                    <button type="button" class="inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-md border-2 border-[#0B192C] bg-[#EDF4FF] hover:bg-[#FACC15] text-[11px] sm:text-xs font-extrabold text-[#0B192C] shadow-[2px_2px_0px_#0B192C] transition cursor-pointer whitespace-nowrap" title="Switch Currency">
+                        <span class="font-mono-tech">{% if IS_USD %}$<span class="hidden sm:inline"> USD</span>{% else %}৳<span class="hidden sm:inline"> BDT</span>{% endif %}</span>
+                        <i class="fa-solid fa-chevron-down text-[8px] text-[#0B192C] group-hover:rotate-180 transition duration-200 hidden sm:inline"></i>
                     </button>
                     <!-- Dropdown Menu with Seamless Hitbox (pt-1 prevents hover loss) -->
                     <div class="absolute right-0 top-full pt-1 w-32 hidden group-hover:block transition duration-150 z-50">
@@ -359,8 +359,8 @@
                 {% endif %}
 
                 <!-- Mobile & Tablet Hamburger Menu Button -->
-                <button type="button" onclick="togglePublicMobileMenu()" class="lg:hidden p-2 rounded-xl text-slate-800 hover:bg-slate-100 transition duration-200 flex items-center justify-center cursor-pointer active:scale-95" aria-label="Toggle Navigation">
-                    <i id="public-mobile-menu-icon" class="fa-solid fa-bars text-lg transition-transform duration-300"></i>
+                <button type="button" onclick="togglePublicMobileMenu()" class="lg:hidden w-8 h-8 rounded-md border-2 border-[#0B192C] bg-white hover:bg-[#FACC15] text-[#0B192C] shadow-[2px_2px_0px_#0B192C] transition duration-200 flex items-center justify-center cursor-pointer active:scale-95" aria-label="Toggle Navigation">
+                    <i id="public-mobile-menu-icon" class="fa-solid fa-bars text-sm transition-transform duration-300"></i>
                 </button>
             </div>
         </div>
