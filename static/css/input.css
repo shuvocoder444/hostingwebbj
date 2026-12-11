@@ -140,12 +140,39 @@ body {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--vh-blue) 16%, transparent);
 }
 
-body[data-route^="hosting_"] .site-content > div.bg-surface-50 {
-  background-color: #fff;
+body[data-route^="hosting_"] .site-content > div.bg-surface-50,
+body[data-route^="domain_"] .site-content > div.bg-surface-50,
+body[data-route^="cart_"] .site-content > div {
+  background-color: #EDF4FF !important;
 }
 
 body[data-route^="hosting_"] .site-content > div.bg-surface-50 > div.max-w-7xl {
-  max-width: 76rem;
+  max-width: 80rem;
+}
+
+/* Apply Crisp Blueprint Borders & Hard Shadows across all public, cart & auth pages */
+body:not([data-route="landing"]):not([data-route="dashboard"]):not([data-route="admin_dashboard"]):not([data-route="service_detail"]) .site-content .bg-white.rounded-2xl,
+body:not([data-route="landing"]):not([data-route="dashboard"]):not([data-route="admin_dashboard"]):not([data-route="service_detail"]) .site-content .bg-white.rounded-3xl {
+  border: 2px solid #0B192C !important;
+  box-shadow: 4px 4px 0px #0B192C !important;
+}
+
+body:not([data-route="landing"]):not([data-route="dashboard"]):not([data-route="admin_dashboard"]):not([data-route="service_detail"]) .site-content :is(a, button).bg-brand-600,
+body:not([data-route="landing"]):not([data-route="dashboard"]):not([data-route="admin_dashboard"]):not([data-route="service_detail"]) .site-content :is(a, button).bg-blue-600 {
+  background-color: #0055FF !important;
+  border: 2px solid #0B192C !important;
+  box-shadow: 3px 3px 0px #0B192C !important;
+}
+
+body:not([data-route="landing"]):not([data-route="dashboard"]):not([data-route="admin_dashboard"]):not([data-route="service_detail"]) .site-content :is(a, button).bg-brand-600:hover,
+body:not([data-route="landing"]):not([data-route="dashboard"]):not([data-route="admin_dashboard"]):not([data-route="service_detail"]) .site-content :is(a, button).bg-blue-600:hover {
+  background-color: #0044CC !important;
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #0B192C !important;
+}
+
+body:not([data-route="landing"]):not([data-route="dashboard"]):not([data-route="admin_dashboard"]):not([data-route="service_detail"]) .site-content :is(input, select, textarea) {
+  border: 2px solid #0B192C !important;
 }
 
 :focus-visible {

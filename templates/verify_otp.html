@@ -3,7 +3,7 @@
 {% block title %}Verify Email — {{ COMPANY_NAME|default:'VeloHoster' }}{% endblock %}
 
 {% block content %}
-<div class="min-h-[85vh] flex items-center justify-center px-4 py-12 relative">
+<div class="min-h-[85vh] bg-[#EDF4FF] flex items-center justify-center px-4 py-12 relative">
     <div class="max-w-md w-full">
         <!-- Brand Logo -->
         <div class="text-center mb-6">
@@ -22,7 +22,7 @@
             </p>
         </div>
 
-        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-card">
+        <div class="bg-white rounded-2xl p-6 sm:p-8 nb-card-lg">
             
             <!-- OTP Submission Form -->
             <form method="POST" action="{% url 'verify_otp' %}" id="otp-form" class="space-y-6">

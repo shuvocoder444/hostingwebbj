@@ -3,7 +3,7 @@
 {% block title %}Client Login — {{ COMPANY_NAME|default:'VeloHoster' }} Client Portal{% endblock %}
 
 {% block content %}
-<div class="min-h-[80vh] flex items-center justify-center px-4 py-12 relative">
+<div class="min-h-[80vh] bg-[#EDF4FF] flex items-center justify-center px-4 py-12 relative">
     <div class="max-w-md w-full">
         <!-- Brand Header -->
         <div class="text-center mb-8">
@@ -17,7 +17,7 @@
         </div>
 
         <!-- Login Form Card -->
-        <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-card">
+        <div class="bg-white rounded-2xl p-8 nb-card-lg">
             <form method="POST" action="{% url 'login' %}" class="space-y-5">
                 {% csrf_token %}
                 <input type="hidden" name="next" value="{{ next }}">

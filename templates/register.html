@@ -3,7 +3,7 @@
 {% block title %}Create Account — {{ COMPANY_NAME|default:'VeloHoster' }} Client Portal{% endblock %}
 
 {% block content %}
-<div class="min-h-[85vh] flex items-center justify-center px-4 py-12 relative">
+<div class="min-h-[85vh] bg-[#EDF4FF] flex items-center justify-center px-4 py-12 relative">
     <div class="max-w-lg w-full">
         <div class="text-center mb-8">
             <div class="flex justify-center mb-3">
@@ -15,7 +15,7 @@
             <p class="text-xs text-slate-500 mt-2">Get instant access to high-performance cloud hosting, domain registrations, and control panel.</p>
         </div>
 
-        <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-card">
+        <div class="bg-white rounded-2xl p-8 nb-card-lg">
             <form method="POST" action="{% url 'register' %}" class="space-y-4">
                 {% csrf_token %}
 
