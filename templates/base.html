@@ -63,12 +63,12 @@
     <link rel="shortcut icon" href="/static/images/17373262.png">
     <link rel="apple-touch-icon" href="/static/images/17373262.png">
     {% endif %}
-    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=20261209c">
-<!-- Google Font: Inter (Asynchronous Non-Blocking Load) -->
+    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=20261211a">
+<!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"></noscript>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"></noscript>
     
     <!-- FontAwesome 6 Icons (Asynchronous Non-Blocking Load) -->
     <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" onload="this.onload=null;this.rel='stylesheet'">
@@ -147,8 +147,7 @@
 
     <!-- Top Navigation Bar (Shown on public pages / landing) -->
     {% block navbar %}
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs">
-        <div class="h-1 w-full bg-gradient-to-r from-blue-600 via-cyan-500 to-indigo-600"></div>
+    <header class="sticky top-0 z-40 bg-white border-b-2 border-[#0B192C]">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
             <!-- Brand Logo -->
             <a href="{% url 'landing' %}" class="flex items-center group min-w-0 shrink-0">
@@ -343,18 +342,18 @@
 
                 {% if user.is_authenticated %}
                 <!-- Desktop Dashboard Button -->
-                <a href="{% url 'dashboard' %}" class="hidden sm:inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-brand-500/20 transition transform hover:-translate-y-0.5">
-                    <i class="fa-solid fa-gauge-high"></i> <span>{% t "Dashboard" "ড্যাশবোর্ড" %}</span>
+                <a href="{% url 'dashboard' %}" class="hidden sm:inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#0B192C] hover:bg-[#0055FF] text-white nb-btn">
+                    <i class="fa-solid fa-gauge-high"></i> <span>{% t "Client Area" "ড্যাশবোর্ড" %}</span>
                 </a>
-                <a href="{% url 'logout' %}" class="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-xl text-xs font-medium text-slate-600 hover:text-rose-600 hover:bg-slate-100 transition" title="{% t 'Logout' 'লগআউট' %}">
+                <a href="{% url 'logout' %}" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-lg text-xs font-bold text-[#0B192C] border-2 border-[#0B192C] hover:bg-rose-50 hover:text-rose-600 transition" title="{% t 'Logout' 'লগআউট' %}">
                     <i class="fa-solid fa-right-from-bracket"></i>
                 </a>
                 {% else %}
                 <!-- Desktop Login Button -->
-                <a href="{% url 'login' %}" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-brand-700 bg-brand-50 hover:bg-brand-100 border border-brand-200 transition shadow-2xs">
+                <a href="{% url 'login' %}" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-[#0B192C] bg-white hover:bg-[#EDF4FF] border-2 border-[#0B192C] transition">
                     <i class="fa-solid fa-user-lock text-[11px]"></i> <span>{% t "Login" "লগইন" %}</span>
                 </a>
-                <a href="{% url 'register' %}" class="hidden md:inline-flex items-center gap-1.5 px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-md shadow-brand-500/25 transition">
+                <a href="{% url 'register' %}" class="hidden md:inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#0B192C] hover:bg-[#0055FF] text-white nb-btn">
                     <span>{% t "Get Started" "শুরু করুন" %}</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
                 </a>
                 {% endif %}
@@ -679,7 +678,7 @@
 
     <!-- Global Footer (Shown on public pages) -->
     {% block footer %}
-    <footer class="bg-white border-t border-slate-200 pt-14 pb-0">
+    <footer class="bg-white border-t-2 border-[#0B192C] pt-14 pb-0">
         <!-- Main Footer Links Grid (Constrained max-w-7xl) -->
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
