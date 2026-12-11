@@ -201,7 +201,7 @@ body:not([data-route="landing"]):not([data-route="dashboard"]):not([data-route="
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *:not(.nb-marquee-track):not(.nb-marquee-track-slow):not(.nb-marquee-track-reverse),
+  *:not(.nb-marquee-track):not(.nb-marquee-track-slow):not(.nb-marquee-track-reverse):not(.notice-ticker-track),
   *::before,
   *::after {
     scroll-behavior: auto !important;

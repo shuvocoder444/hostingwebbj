@@ -1,3 +1,4 @@
+{% load i18n_tags %}
 {% if site_settings.enable_notice_bar and site_settings.notice_bar_text %}
 <!-- Sitewide Important Notice Bar (Sliding Marquee Ticker) -->
 <div id="site-important-notice-bar" class="notice-ticker-wrapper relative z-30 py-2 sm:py-2.5 px-3 sm:px-5 overflow-hidden flex items-center select-none" style="background-color: #0f172a !important; color: #ffffff !important; border-bottom: 1px solid #334155 !important; box-shadow: none !important;">
@@ -6,32 +7,33 @@
     <div class="flex items-center gap-2 shrink-0 pr-3 sm:pr-4 z-10" style="background-color: #0f172a !important; border-right: 1px solid #334155 !important; box-shadow: none !important;">
         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-black uppercase tracking-wider" style="background-color: #dc2626 !important; color: #ffffff !important; box-shadow: none !important;">
             <i class="fa-solid fa-triangle-exclamation text-amber-300 text-xs"></i>
-            <span>IMPORTANT NOTICE:</span>
+            <span>{% t "IMPORTANT NOTICE:" "গুরুত্বপূর্ণ বিজ্ঞপ্তি:" %}</span>
         </span>
     </div>
 
     <!-- Scrolling Ticker Container (Clickable to Page Link) -->
     <div class="relative flex-1 overflow-hidden mx-2 sm:mx-3">
         <div class="notice-ticker-track">
+            {% translate_notice site_settings.notice_bar_text as localized_notice_text %}
             {% if site_settings.notice_bar_link %}
             <a href="{{ site_settings.notice_bar_link }}" class="notice-ticker-item inline-flex items-center gap-3 px-8 text-xs sm:text-[13px] font-semibold transition duration-150 cursor-pointer group" style="color: #ffffff !important; text-decoration: none;">
                 <i class="fa-solid fa-bullhorn text-amber-400 text-xs"></i>
-                <span class="group-hover:text-amber-300 group-hover:underline underline-offset-4" style="color: #ffffff !important;">{{ site_settings.notice_bar_text }}</span>
+                <span class="group-hover:text-amber-300 group-hover:underline underline-offset-4" style="color: #ffffff !important;">{{ localized_notice_text }}</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-amber-300 ml-1"></i>
             </a>
             <a href="{{ site_settings.notice_bar_link }}" class="notice-ticker-item inline-flex items-center gap-3 px-8 text-xs sm:text-[13px] font-semibold transition duration-150 cursor-pointer group" style="color: #ffffff !important; text-decoration: none;">
                 <i class="fa-solid fa-bullhorn text-amber-400 text-xs"></i>
-                <span class="group-hover:text-amber-300 group-hover:underline underline-offset-4" style="color: #ffffff !important;">{{ site_settings.notice_bar_text }}</span>
+                <span class="group-hover:text-amber-300 group-hover:underline underline-offset-4" style="color: #ffffff !important;">{{ localized_notice_text }}</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-amber-300 ml-1"></i>
             </a>
             {% else %}
             <div class="notice-ticker-item inline-flex items-center gap-3 px-8 text-xs sm:text-[13px] font-semibold" style="color: #ffffff !important;">
                 <i class="fa-solid fa-bullhorn text-amber-400 text-xs"></i>
-                <span style="color: #ffffff !important;">{{ site_settings.notice_bar_text }}</span>
+                <span style="color: #ffffff !important;">{{ localized_notice_text }}</span>
             </div>
             <div class="notice-ticker-item inline-flex items-center gap-3 px-8 text-xs sm:text-[13px] font-semibold" style="color: #ffffff !important;">
                 <i class="fa-solid fa-bullhorn text-amber-400 text-xs"></i>
-                <span style="color: #ffffff !important;">{{ site_settings.notice_bar_text }}</span>
+                <span style="color: #ffffff !important;">{{ localized_notice_text }}</span>
             </div>
             {% endif %}
         </div>
@@ -60,7 +62,7 @@
     display: inline-flex;
     white-space: nowrap;
     will-change: transform;
-    animation: siteNoticeTickerSlide 36s linear infinite;
+    animation: siteNoticeTickerSlide 36s linear infinite !important;
 }
 
 .notice-ticker-wrapper:hover .notice-ticker-track {

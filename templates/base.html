@@ -63,7 +63,7 @@
     <link rel="shortcut icon" href="/static/images/17373262.png">
     <link rel="apple-touch-icon" href="/static/images/17373262.png">
     {% endif %}
-    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=20261211d">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=20261211e">
 <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -342,18 +342,18 @@
 
                 {% if user.is_authenticated %}
                 <!-- Desktop Dashboard Button -->
-                <a href="{% url 'dashboard' %}" class="hidden sm:inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#0B192C] hover:bg-[#0055FF] text-white nb-btn">
-                    <i class="fa-solid fa-gauge-high"></i> <span>{% t "Client Area" "ড্যাশবোর্ড" %}</span>
+                <a href="{% url 'dashboard' %}" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold bg-[#0B192C] hover:bg-[#0055FF] text-white nb-btn">
+                    <i class="fa-solid fa-gauge-high text-[11px]"></i> <span>{% t "Client Area" "ড্যাশবোর্ড" %}</span>
                 </a>
-                <a href="{% url 'logout' %}" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-lg text-xs font-bold text-[#0B192C] border-2 border-[#0B192C] hover:bg-rose-50 hover:text-rose-600 transition" title="{% t 'Logout' 'লগআউট' %}">
+                <a href="{% url 'logout' %}" class="hidden sm:inline-flex items-center justify-center w-8 h-8 rounded-md text-xs font-bold text-[#0B192C] border-2 border-[#0B192C] hover:bg-rose-50 hover:text-rose-600 transition" title="{% t 'Logout' 'লগআউট' %}">
                     <i class="fa-solid fa-right-from-bracket"></i>
                 </a>
                 {% else %}
                 <!-- Desktop Login Button -->
-                <a href="{% url 'login' %}" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-[#0B192C] bg-white hover:bg-[#EDF4FF] border-2 border-[#0B192C] transition">
+                <a href="{% url 'login' %}" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-bold text-[#0B192C] bg-white hover:bg-[#EDF4FF] border-2 border-[#0B192C] transition">
                     <i class="fa-solid fa-user-lock text-[11px]"></i> <span>{% t "Login" "লগইন" %}</span>
                 </a>
-                <a href="{% url 'register' %}" class="hidden md:inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#0B192C] hover:bg-[#0055FF] text-white nb-btn">
+                <a href="{% url 'register' %}" class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md text-xs font-bold bg-[#0B192C] hover:bg-[#0055FF] text-white nb-btn">
                     <span>{% t "Get Started" "শুরু করুন" %}</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
                 </a>
                 {% endif %}
