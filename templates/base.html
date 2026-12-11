@@ -63,7 +63,7 @@
     <link rel="shortcut icon" href="/static/images/17373262.png">
     <link rel="apple-touch-icon" href="/static/images/17373262.png">
     {% endif %}
-    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=20261211e">
+    <link rel="stylesheet" href="{% static 'css/site.css' %}?v=20261211f">
 <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -148,27 +148,27 @@
     <!-- Top Navigation Bar (Shown on public pages / landing) -->
     {% block navbar %}
     <header class="sticky top-0 z-40 bg-white border-b-2 border-[#0B192C]">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-2">
             <!-- Brand Logo -->
             <a href="{% url 'landing' %}" class="flex items-center group min-w-0 shrink-0">
                 {% include 'partials/brand_logo.html' %}
             </a>
 
             <!-- Desktop Nav Links with Dropdowns -->
-            <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
+            <nav class="hidden lg:flex items-center gap-5 text-xs font-extrabold text-[#0B192C]">
                 
                 <!-- 0. Home Link -->
-                <a href="{% url 'landing' %}" class="flex items-center gap-1.5 hover:text-brand-600 transition font-semibold {% if request.path == '/' %}text-brand-600{% endif %}">
+                <a href="{% url 'landing' %}" class="px-2.5 py-1.5 rounded-md transition flex items-center gap-1.5 {% if request.path == '/' %}bg-[#FACC15] border-2 border-[#0B192C] shadow-[2px_2px_0px_#0B192C]{% else %}hover:text-[#0055FF]{% endif %}">
                     <span>{% t "Home" "হোম" %}</span>
                 </a>
 
                 <!-- 1. Hosting Dropdown -->
                 <div class="relative group py-2">
-                    <button type="button" class="flex items-center gap-1.5 hover:text-brand-600 transition font-semibold">
+                    <button type="button" class="flex items-center gap-1.5 hover:text-[#0055FF] transition font-extrabold cursor-pointer">
                         <span>{% t "Web Hosting" "ওয়েব হোস্টিং" %}</span>
-                        <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 group-hover:rotate-180 transition duration-200"></i>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-[#0055FF] group-hover:rotate-180 transition duration-200"></i>
                     </button>
-                    <div class="absolute top-full left-0 w-72 bg-white rounded-2xl shadow-xl border border-slate-200 p-2 hidden group-hover:block group-focus-within:block transition duration-200 z-50">
+                    <div class="absolute top-full left-0 w-72 bg-white rounded-xl border-2 border-[#0B192C] shadow-[4px_4px_0px_#0B192C] p-2 hidden group-hover:block group-focus-within:block transition duration-200 z-50">
                         <a href="{% url 'hosting_singapore' %}" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-brand-50 transition group/item">
                             <div class="w-7 h-7 rounded-lg bg-red-50 text-red-600 font-extrabold text-[10px] flex items-center justify-center border border-red-200">SG</div>
                             <div>
@@ -231,11 +231,11 @@
 
                 <!-- 2. Domains Dropdown -->
                 <div class="relative group py-2">
-                    <button type="button" class="flex items-center gap-1.5 hover:text-brand-600 transition font-semibold">
+                    <button type="button" class="flex items-center gap-1.5 hover:text-[#0055FF] transition font-extrabold cursor-pointer">
                         <span>{% t "Domains" "ডোমেইন" %}</span>
-                        <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 group-hover:rotate-180 transition duration-200"></i>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-[#0055FF] group-hover:rotate-180 transition duration-200"></i>
                     </button>
-                    <div class="absolute top-full left-0 w-64 bg-white rounded-2xl shadow-xl border border-slate-200 p-2 hidden group-hover:block group-focus-within:block transition duration-200 z-50">
+                    <div class="absolute top-full left-0 w-64 bg-white rounded-xl border-2 border-[#0B192C] shadow-[4px_4px_0px_#0B192C] p-2 hidden group-hover:block group-focus-within:block transition duration-200 z-50">
                         <a href="{% url 'domain_register' %}" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-brand-50 transition group/item">
                             <div class="w-8 h-8 rounded-lg bg-brand-100 text-brand-600 flex items-center justify-center font-bold"><i class="fa-solid fa-globe"></i></div>
                             <div>
@@ -261,17 +261,17 @@
                 </div>
 
                 <!-- 3. Infrastructure & Datacenter -->
-                <a href="{% url 'our_datacenter' %}" class="hover:text-brand-600 transition flex items-center gap-1.5">
+                <a href="{% url 'our_datacenter' %}" class="hover:text-[#0055FF] transition flex items-center gap-1.5 font-extrabold">
                     <span class="flex h-2 w-2 rounded-full bg-emerald-500"></span> {% t "Datacenters" "ডেটাসেন্টার" %}
                 </a>
 
                 <!-- 4. Company Dropdown -->
                 <div class="relative group py-2">
-                    <button type="button" class="flex items-center gap-1.5 hover:text-brand-600 transition font-semibold">
+                    <button type="button" class="flex items-center gap-1.5 hover:text-[#0055FF] transition font-extrabold cursor-pointer">
                         <span>{% t "Company" "কোম্পানি" %}</span>
-                        <i class="fa-solid fa-chevron-down text-[10px] text-slate-400 group-hover:rotate-180 transition duration-200"></i>
+                        <i class="fa-solid fa-chevron-down text-[10px] text-[#0055FF] group-hover:rotate-180 transition duration-200"></i>
                     </button>
-                    <div class="absolute top-full left-0 w-56 bg-white rounded-2xl shadow-xl border border-slate-200 p-2 hidden group-hover:block group-focus-within:block transition duration-200 z-50">
+                    <div class="absolute top-full left-0 w-56 bg-white rounded-xl border-2 border-[#0B192C] shadow-[4px_4px_0px_#0B192C] p-2 hidden group-hover:block group-focus-within:block transition duration-200 z-50">
                         <a href="{% url 'about_us' %}" class="flex items-center gap-2.5 p-2 rounded-xl hover:bg-slate-50 transition text-xs font-semibold text-slate-800">
                             <i class="fa-solid fa-building text-slate-400 w-4"></i> {% t "About Us" "আমাদের সম্পর্কে" %}
                         </a>
@@ -287,54 +287,54 @@
             </nav>
 
             <!-- Cart, Language/Translate, Currency Switcher, Login & Mobile Menu Toggle -->
-            <div class="flex items-center gap-1 sm:gap-2">
+            <div class="flex items-center gap-1.5 sm:gap-2">
                 <!-- Language / Translate Selector Dropdown -->
                 <div class="relative group py-2">
-                    <button type="button" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-xl text-xs font-bold text-slate-700 hover:text-blue-600 hover:bg-slate-100/70 transition cursor-pointer" title="{% t 'Switch Language' 'ভাষা পরিবর্তন করুন' %}">
-                        <i class="fa-solid fa-language text-blue-600 text-sm"></i>
+                    <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border-2 border-[#0B192C] bg-[#EDF4FF] hover:bg-[#FACC15] text-xs font-extrabold text-[#0B192C] shadow-[2px_2px_0px_#0B192C] transition cursor-pointer" title="{% t 'Switch Language' 'ভাষা পরিবর্তন করুন' %}">
+                        <i class="fa-solid fa-language text-[#0055FF] text-xs"></i>
                         <span>{% if IS_BN %}বাংলা{% else %}EN{% endif %}</span>
-                        <i class="fa-solid fa-chevron-down text-[8px] text-slate-400 group-hover:rotate-180 transition duration-200"></i>
+                        <i class="fa-solid fa-chevron-down text-[8px] text-[#0B192C] group-hover:rotate-180 transition duration-200"></i>
                     </button>
                     <div class="absolute right-0 top-full pt-1 w-36 hidden group-hover:block transition duration-150 z-50">
-                        <div class="bg-white rounded-xl shadow-xl border border-slate-200 p-1">
-                            <a href="{% url 'set_language' %}?lang=en&next={{ request.path }}" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-semibold {% if IS_EN %}bg-blue-50 text-blue-700 font-bold{% else %}text-slate-700 hover:bg-slate-100{% endif %}">
+                        <div class="bg-white rounded-xl border-2 border-[#0B192C] shadow-[4px_4px_0px_#0B192C] p-1">
+                            <a href="{% url 'set_language' %}?lang=en&next={{ request.path }}" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-bold {% if IS_EN %}bg-[#EDF4FF] text-[#0055FF]{% else %}text-[#0B192C] hover:bg-[#EDF4FF]{% endif %}">
                                 <span>English (EN)</span>
-                                {% if IS_EN %}<i class="fa-solid fa-check text-blue-600 text-[10px]"></i>{% endif %}
+                                {% if IS_EN %}<i class="fa-solid fa-check text-[#0055FF] text-[10px]"></i>{% endif %}
                             </a>
-                            <a href="{% url 'set_language' %}?lang=bn&next={{ request.path }}" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-semibold {% if IS_BN %}bg-blue-50 text-blue-700 font-bold{% else %}text-slate-700 hover:bg-slate-100{% endif %}">
+                            <a href="{% url 'set_language' %}?lang=bn&next={{ request.path }}" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-bold {% if IS_BN %}bg-[#EDF4FF] text-[#0055FF]{% else %}text-[#0B192C] hover:bg-[#EDF4FF]{% endif %}">
                                 <span>বাংলা (BN)</span>
-                                {% if IS_BN %}<i class="fa-solid fa-check text-blue-600 text-[10px]"></i>{% endif %}
+                                {% if IS_BN %}<i class="fa-solid fa-check text-[#0055FF] text-[10px]"></i>{% endif %}
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Currency Selector Dropdown (Seamless Hover & No Background) -->
+                <!-- Currency Selector Dropdown -->
                 <div class="relative group py-2">
-                    <button type="button" class="inline-flex items-center gap-1 px-2 py-1.5 rounded-xl text-xs font-bold text-slate-700 hover:text-blue-600 hover:bg-slate-100/70 transition cursor-pointer" title="Switch Currency">
-                        <span>{% if IS_USD %}USD ($){% else %}BDT (৳){% endif %}</span>
-                        <i class="fa-solid fa-chevron-down text-[8px] text-slate-400 group-hover:rotate-180 transition duration-200"></i>
+                    <button type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md border-2 border-[#0B192C] bg-[#EDF4FF] hover:bg-[#FACC15] text-xs font-extrabold text-[#0B192C] shadow-[2px_2px_0px_#0B192C] transition cursor-pointer" title="Switch Currency">
+                        <span class="font-mono-tech">{% if IS_USD %}USD ($){% else %}BDT (৳){% endif %}</span>
+                        <i class="fa-solid fa-chevron-down text-[8px] text-[#0B192C] group-hover:rotate-180 transition duration-200"></i>
                     </button>
                     <!-- Dropdown Menu with Seamless Hitbox (pt-1 prevents hover loss) -->
                     <div class="absolute right-0 top-full pt-1 w-32 hidden group-hover:block transition duration-150 z-50">
-                        <div class="bg-white rounded-xl shadow-xl border border-slate-200 p-1">
-                            <a href="{% url 'set_currency' %}?currency=BDT&next={{ request.path }}" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-semibold {% if IS_BDT %}bg-blue-50 text-blue-700 font-bold{% else %}text-slate-700 hover:bg-slate-100{% endif %}">
+                        <div class="bg-white rounded-xl border-2 border-[#0B192C] shadow-[4px_4px_0px_#0B192C] p-1">
+                            <a href="{% url 'set_currency' %}?currency=BDT&next={{ request.path }}" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-bold {% if IS_BDT %}bg-[#EDF4FF] text-[#0055FF]{% else %}text-[#0B192C] hover:bg-[#EDF4FF]{% endif %}">
                                 <span>BDT (৳)</span>
-                                {% if IS_BDT %}<i class="fa-solid fa-check text-blue-600 text-[10px]"></i>{% endif %}
+                                {% if IS_BDT %}<i class="fa-solid fa-check text-[#0055FF] text-[10px]"></i>{% endif %}
                             </a>
-                            <a href="{% url 'set_currency' %}?currency=USD&next={{ request.path }}" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-semibold {% if IS_USD %}bg-blue-50 text-blue-700 font-bold{% else %}text-slate-700 hover:bg-slate-100{% endif %}">
+                            <a href="{% url 'set_currency' %}?currency=USD&next={{ request.path }}" class="flex items-center justify-between px-3 py-1.5 rounded-lg text-xs font-bold {% if IS_USD %}bg-[#EDF4FF] text-[#0055FF]{% else %}text-[#0B192C] hover:bg-[#EDF4FF]{% endif %}">
                                 <span>USD ($)</span>
-                                {% if IS_USD %}<i class="fa-solid fa-check text-blue-600 text-[10px]"></i>{% endif %}
+                                {% if IS_USD %}<i class="fa-solid fa-check text-[#0055FF] text-[10px]"></i>{% endif %}
                             </a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Shopping Cart Icon Button (Header - No Background, Icon Only) -->
-                <a href="{% if CART_COUNT > 0 %}{% url 'cart_checkout' %}{% else %}{% url 'cart_domain' %}{% endif %}" class="relative inline-flex items-center justify-center p-2 rounded-xl text-slate-600 hover:text-blue-600 hover:bg-slate-100/70 transition cursor-pointer group" title="Shopping Cart">
-                    <i class="fa-solid fa-cart-shopping text-base group-hover:scale-110 transition-transform"></i>
+                <!-- Shopping Cart Icon Button -->
+                <a href="{% if CART_COUNT > 0 %}{% url 'cart_checkout' %}{% else %}{% url 'cart_domain' %}{% endif %}" class="relative inline-flex items-center justify-center w-8 h-8 rounded-md border-2 border-[#0B192C] bg-white hover:bg-[#FACC15] text-[#0B192C] shadow-[2px_2px_0px_#0B192C] transition cursor-pointer group" title="Shopping Cart">
+                    <i class="fa-solid fa-cart-shopping text-xs group-hover:scale-110 transition-transform"></i>
                     {% if CART_COUNT > 0 %}
-                    <span class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[17px] h-[17px] px-1 text-[9px] font-black leading-none text-white bg-blue-600 rounded-full shadow-xs animate-pulse">
+                    <span class="absolute -top-1.5 -right-1.5 inline-flex items-center justify-center min-w-[17px] h-[17px] px-1 text-[9px] font-black leading-none text-white bg-[#0055FF] border border-[#0B192C] rounded-full">
                         {{ CART_COUNT }}
                     </span>
                     {% endif %}
@@ -680,95 +680,95 @@
     {% block footer %}
     <footer class="bg-white border-t-2 border-[#0B192C] pt-14 pb-0">
         <!-- Main Footer Links Grid (Constrained max-w-7xl) -->
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-10">
                 <!-- Col 1: About -->
                 <div class="space-y-4">
                     <div class="flex items-center gap-3">
                         {% include 'partials/brand_logo.html' %}
                     </div>
-                    <p class="text-xs text-slate-500 leading-relaxed">
+                    <p class="text-xs text-[#475569] font-medium leading-relaxed">
                         {{ META_DESCRIPTION|default:'Web hosting, domain registration and account management from VeloHoster.' }}
                     </p>
-                    <div class="flex items-center gap-2 text-slate-500 flex-wrap">
+                    <div class="flex items-center gap-2 text-[#0B192C] flex-wrap">
                         {% if FACEBOOK_URL %}
-                        <a href="{{ FACEBOOK_URL }}" target="_blank" rel="noopener noreferrer" title="Facebook" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-blue-600 hover:text-white flex items-center justify-center text-xs transition"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="{{ FACEBOOK_URL }}" target="_blank" rel="noopener noreferrer" title="Facebook" class="w-8 h-8 rounded-md bg-[#EDF4FF] border-2 border-[#0B192C] shadow-[2px_2px_0px_#0B192C] hover:bg-[#FACC15] flex items-center justify-center text-xs transition"><i class="fa-brands fa-facebook-f"></i></a>
                         {% endif %}
                         {% if YOUTUBE_URL %}
-                        <a href="{{ YOUTUBE_URL }}" target="_blank" rel="noopener noreferrer" title="YouTube" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-red-600 hover:text-white flex items-center justify-center text-xs transition"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="{{ YOUTUBE_URL }}" target="_blank" rel="noopener noreferrer" title="YouTube" class="w-8 h-8 rounded-md bg-[#EDF4FF] border-2 border-[#0B192C] shadow-[2px_2px_0px_#0B192C] hover:bg-[#FACC15] flex items-center justify-center text-xs transition"><i class="fa-brands fa-youtube"></i></a>
                         {% endif %}
                         {% if TWITTER_URL %}
-                        <a href="{{ TWITTER_URL }}" target="_blank" rel="noopener noreferrer" title="X (Twitter)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-900 hover:text-white flex items-center justify-center text-xs transition"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="{{ TWITTER_URL }}" target="_blank" rel="noopener noreferrer" title="X (Twitter)" class="w-8 h-8 rounded-md bg-[#EDF4FF] border-2 border-[#0B192C] shadow-[2px_2px_0px_#0B192C] hover:bg-[#FACC15] flex items-center justify-center text-xs transition"><i class="fa-brands fa-x-twitter"></i></a>
                         {% endif %}
                         {% if INSTAGRAM_URL %}
-                        <a href="{{ INSTAGRAM_URL }}" target="_blank" rel="noopener noreferrer" title="Instagram" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-pink-600 hover:text-white flex items-center justify-center text-xs transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="{{ INSTAGRAM_URL }}" target="_blank" rel="noopener noreferrer" title="Instagram" class="w-8 h-8 rounded-md bg-[#EDF4FF] border-2 border-[#0B192C] shadow-[2px_2px_0px_#0B192C] hover:bg-[#FACC15] flex items-center justify-center text-xs transition"><i class="fa-brands fa-instagram"></i></a>
                         {% endif %}
                         {% if LINKEDIN_URL %}
-                        <a href="{{ LINKEDIN_URL }}" target="_blank" rel="noopener noreferrer" title="LinkedIn" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-blue-700 hover:text-white flex items-center justify-center text-xs transition"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="{{ LINKEDIN_URL }}" target="_blank" rel="noopener noreferrer" title="LinkedIn" class="w-8 h-8 rounded-md bg-[#EDF4FF] border-2 border-[#0B192C] shadow-[2px_2px_0px_#0B192C] hover:bg-[#FACC15] flex items-center justify-center text-xs transition"><i class="fa-brands fa-linkedin-in"></i></a>
                         {% endif %}
                         {% if TELEGRAM_URL %}
-                        <a href="{{ TELEGRAM_URL }}" target="_blank" rel="noopener noreferrer" title="Telegram" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-sky-500 hover:text-white flex items-center justify-center text-xs transition"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="{{ TELEGRAM_URL }}" target="_blank" rel="noopener noreferrer" title="Telegram" class="w-8 h-8 rounded-md bg-[#EDF4FF] border-2 border-[#0B192C] shadow-[2px_2px_0px_#0B192C] hover:bg-[#FACC15] flex items-center justify-center text-xs transition"><i class="fa-brands fa-telegram"></i></a>
                         {% endif %}
-                        <a href="https://wa.me/{{ WHATSAPP_NUMBER }}" target="_blank" rel="noopener noreferrer" title="WhatsApp" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-emerald-600 hover:text-white flex items-center justify-center text-xs transition"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="https://wa.me/{{ WHATSAPP_NUMBER }}" target="_blank" rel="noopener noreferrer" title="WhatsApp" class="w-8 h-8 rounded-md bg-[#EDF4FF] border-2 border-[#0B192C] shadow-[2px_2px_0px_#0B192C] hover:bg-[#FACC15] flex items-center justify-center text-xs transition"><i class="fa-brands fa-whatsapp"></i></a>
                     </div>
                 </div>
 
                 <!-- Col 2: Hosting Solutions -->
                 <div>
-                    <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-4">{% t "Hosting Solutions" "হোস্টিং সল্যুশন" %}</h4>
-                    <ul class="space-y-2 text-xs text-slate-600 font-medium">
-                        <li><a href="{% url 'hosting_singapore' %}" class="hover:text-brand-600 transition flex items-center gap-1.5"><span class="w-5 text-center text-red-600 font-mono text-[10px] font-bold">SG</span> Singapore Hosting</a></li>
-                        <li><a href="{% url 'hosting_usa' %}" class="hover:text-brand-600 transition flex items-center gap-1.5"><span class="w-5 text-center text-blue-600 font-mono text-[10px] font-bold">US</span> USA Hosting</a></li>
-                        <li><a href="{% url 'hosting_germany' %}" class="hover:text-brand-600 transition flex items-center gap-1.5"><span class="w-5 text-center text-amber-600 font-mono text-[10px] font-bold">DE</span> Germany Hosting</a></li>
-                        <li><a href="{% url 'hosting_finland' %}" class="hover:text-brand-600 transition flex items-center gap-1.5"><span class="w-5 text-center text-teal-600 font-mono text-[10px] font-bold">FI</span> Finland Hosting</a></li>
-                        <li><a href="{% url 'hosting_bdix' %}" class="hover:text-brand-600 transition flex items-center gap-1.5"><span class="w-5 text-center text-emerald-600 font-mono text-[10px] font-bold">BD</span> BDIX Hosting</a></li>
-                        <li><a href="{% url 'hosting_turbo_cloud' %}" class="hover:text-brand-600 transition flex items-center gap-1.5"><i class="fa-solid fa-bolt text-amber-500 w-5 text-center"></i> Turbo Cloud E-Commerce</a></li>
-                        <li><a href="{% url 'hosting_premium' %}" class="hover:text-brand-600 transition flex items-center gap-1.5"><i class="fa-solid fa-briefcase text-indigo-500 w-5 text-center"></i> Premium Business Plan</a></li>
-                        <li><a href="{% url 'hosting_reseller' %}" class="hover:text-brand-600 transition flex items-center gap-1.5"><i class="fa-solid fa-users text-teal-500 w-5 text-center"></i> Reseller Hosting</a></li>
-                        <li><a href="{% url 'hosting_vps' %}" class="hover:text-brand-600 transition flex items-center gap-1.5"><i class="fa-solid fa-terminal text-purple-500 w-5 text-center"></i> Managed Cloud VPS</a></li>
+                    <h4 class="font-mono-tech text-[11px] font-extrabold text-[#0055FF] uppercase tracking-wider mb-4">[ {% t "Hosting Solutions" "হোস্টিং সল্যুশন" %} ]</h4>
+                    <ul class="space-y-2 text-xs text-[#0B192C] font-bold">
+                        <li><a href="{% url 'hosting_singapore' %}" class="hover:text-[#0055FF] transition flex items-center gap-1.5"><span class="w-5 text-center text-red-600 font-mono-tech text-[10px] font-extrabold">SG</span> Singapore Hosting</a></li>
+                        <li><a href="{% url 'hosting_usa' %}" class="hover:text-[#0055FF] transition flex items-center gap-1.5"><span class="w-5 text-center text-[#0055FF] font-mono-tech text-[10px] font-extrabold">US</span> USA Hosting</a></li>
+                        <li><a href="{% url 'hosting_germany' %}" class="hover:text-[#0055FF] transition flex items-center gap-1.5"><span class="w-5 text-center text-amber-600 font-mono-tech text-[10px] font-extrabold">DE</span> Germany Hosting</a></li>
+                        <li><a href="{% url 'hosting_finland' %}" class="hover:text-[#0055FF] transition flex items-center gap-1.5"><span class="w-5 text-center text-teal-600 font-mono-tech text-[10px] font-extrabold">FI</span> Finland Hosting</a></li>
+                        <li><a href="{% url 'hosting_bdix' %}" class="hover:text-[#0055FF] transition flex items-center gap-1.5"><span class="w-5 text-center text-emerald-600 font-mono-tech text-[10px] font-extrabold">BD</span> BDIX Hosting</a></li>
+                        <li><a href="{% url 'hosting_turbo_cloud' %}" class="hover:text-[#0055FF] transition flex items-center gap-1.5"><i class="fa-solid fa-bolt text-amber-500 w-5 text-center"></i> Turbo Cloud E-Commerce</a></li>
+                        <li><a href="{% url 'hosting_premium' %}" class="hover:text-[#0055FF] transition flex items-center gap-1.5"><i class="fa-solid fa-briefcase text-[#0055FF] w-5 text-center"></i> Premium Business Plan</a></li>
+                        <li><a href="{% url 'hosting_reseller' %}" class="hover:text-[#0055FF] transition flex items-center gap-1.5"><i class="fa-solid fa-users text-teal-600 w-5 text-center"></i> Reseller Hosting</a></li>
+                        <li><a href="{% url 'hosting_vps' %}" class="hover:text-[#0055FF] transition flex items-center gap-1.5"><i class="fa-solid fa-terminal text-purple-600 w-5 text-center"></i> Managed Cloud VPS</a></li>
                     </ul>
                 </div>
 
                 <!-- Col 3: Domains & Company -->
                 <div>
-                    <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-4">{% t "Domains & Company" "ডোমেইন ও কোম্পানি" %}</h4>
-                    <ul class="space-y-2 text-xs text-slate-600 font-medium">
-                        <li><a href="{% url 'domain_register' %}" class="hover:text-brand-600 transition">{% t "Register Domain" "ডোমেইন রেজিস্টার" %}</a></li>
-                        <li><a href="{% url 'domain_transfer' %}" class="hover:text-brand-600 transition">{% t "Transfer Your Domain" "ডোমেইন ট্রান্সফার" %}</a></li>
-                        <li><a href="{% url 'our_datacenter' %}" class="hover:text-brand-600 transition">{% t "Hosting Locations" "হোস্টিং লোকেশন" %}</a></li>
-                        <li><a href="{% url 'about_us' %}" class="hover:text-brand-600 transition">{% t "About Us" "আমাদের সম্পর্কে" %}</a></li>
-                        <li><a href="{% url 'blog' %}" class="hover:text-brand-600 transition">{% t "Tech & Hosting Blog" "টেক ও হোস্টিং ব্লগ" %}</a></li>
-                        <li><a href="{% url 'contact_us' %}" class="hover:text-brand-600 transition">{% t "Contact Support" "সাপোর্টে যোগাযোগ" %}</a></li>
+                    <h4 class="font-mono-tech text-[11px] font-extrabold text-[#0055FF] uppercase tracking-wider mb-4">[ {% t "Domains & Company" "ডোমেইন ও কোম্পানি" %} ]</h4>
+                    <ul class="space-y-2 text-xs text-[#0B192C] font-bold">
+                        <li><a href="{% url 'domain_register' %}" class="hover:text-[#0055FF] transition">{% t "Register Domain" "ডোমেইন রেজিস্টার" %}</a></li>
+                        <li><a href="{% url 'domain_transfer' %}" class="hover:text-[#0055FF] transition">{% t "Transfer Your Domain" "ডোমেইন ট্রান্সফার" %}</a></li>
+                        <li><a href="{% url 'our_datacenter' %}" class="hover:text-[#0055FF] transition">{% t "Hosting Locations" "হোস্টিং লোকেশন" %}</a></li>
+                        <li><a href="{% url 'about_us' %}" class="hover:text-[#0055FF] transition">{% t "About Us" "আমাদের সম্পর্কে" %}</a></li>
+                        <li><a href="{% url 'blog' %}" class="hover:text-[#0055FF] transition">{% t "Tech & Hosting Blog" "টেক ও হোস্টিং ব্লগ" %}</a></li>
+                        <li><a href="{% url 'contact_us' %}" class="hover:text-[#0055FF] transition">{% t "Contact Support" "সাপোর্টে যোগাযোগ" %}</a></li>
                     </ul>
                 </div>
 
                 <!-- Col 4: Payment Badges & Contact -->
                 <div class="space-y-4">
-                    <h4 class="text-xs font-bold text-slate-900 uppercase tracking-wider mb-4">{% t "Instant Automated Gateways" "তাৎক্ষণিক পেমেন্ট গেটওয়ে" %}</h4>
-                    <p class="text-xs text-slate-500">{% t "Available payment methods:" "উপলব্ধ পেমেন্ট মাধ্যম:" %}</p>
+                    <h4 class="font-mono-tech text-[11px] font-extrabold text-[#0055FF] uppercase tracking-wider mb-4">[ {% t "Instant Automated Gateways" "তাৎক্ষণিক পেমেন্ট গেটওয়ে" %} ]</h4>
+                    <p class="text-xs text-[#475569] font-medium">{% t "Available payment methods:" "উপলব্ধ পেমেন্ট মাধ্যম:" %}</p>
                     <div class="flex flex-wrap gap-2">
-                        <span class="px-2.5 py-1 rounded-md bg-pink-50 text-[11px] font-bold text-pink-700 border border-pink-200">bKash</span>
-                        <span class="px-2.5 py-1 rounded-md bg-orange-50 text-[11px] font-bold text-orange-700 border border-orange-200">Nagad</span>
-                        <span class="px-2.5 py-1 rounded-md bg-blue-50 text-[11px] font-bold text-blue-700 border border-blue-200">SSLCommerz</span>
-                        <span class="px-2.5 py-1 rounded-md bg-emerald-50 text-[11px] font-bold text-emerald-700 border border-emerald-200">Visa / Mastercard</span>
+                        <span class="px-2.5 py-1 rounded-md bg-[#EDF4FF] border-2 border-[#0B192C] text-[11px] font-extrabold text-[#0B192C] shadow-[2px_2px_0px_#0B192C]">bKash</span>
+                        <span class="px-2.5 py-1 rounded-md bg-[#EDF4FF] border-2 border-[#0B192C] text-[11px] font-extrabold text-[#0B192C] shadow-[2px_2px_0px_#0B192C]">Nagad</span>
+                        <span class="px-2.5 py-1 rounded-md bg-[#EDF4FF] border-2 border-[#0B192C] text-[11px] font-extrabold text-[#0B192C] shadow-[2px_2px_0px_#0B192C]">SSLCommerz</span>
+                        <span class="px-2.5 py-1 rounded-md bg-[#EDF4FF] border-2 border-[#0B192C] text-[11px] font-extrabold text-[#0B192C] shadow-[2px_2px_0px_#0B192C]">Visa / Mastercard</span>
                     </div>
-                    <div class="pt-2 text-xs text-slate-600 space-y-1 font-medium">
-                        <div class="flex items-center gap-2"><i class="fa-solid fa-headset text-brand-600"></i> Support by email, WhatsApp and tickets</div>
-                        <div class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-emerald-600"></i> Service terms and plan details</div>
+                    <div class="p-3.5 rounded-xl bg-[#EDF4FF] border-2 border-[#0B192C] text-xs text-[#0B192C] space-y-1.5 font-bold">
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-headset text-[#0055FF]"></i> {% t "Support by email, WhatsApp & tickets" "ইমেইল, WhatsApp ও টিকিট সাপোর্ট" %}</div>
+                        <div class="flex items-center gap-2"><i class="fa-solid fa-shield-halved text-emerald-600"></i> {% t "Service terms and plan details" "সার্ভিস টার্মস ও প্ল্যানের বিবরণ" %}</div>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Full-Width Slim Copyright Bottom Bar -->
-        <div class="w-full border-t border-slate-200 bg-slate-50/80 py-3.5 sm:py-4">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-500 gap-2.5">
-                <p>&copy; 2026 {{ COMPANY_NAME|default:'VeloHoster' }} Technologies Inc. All rights reserved. Powered by <span class="font-bold text-slate-700">Webkoders</span>.</p>
-                <div class="flex items-center gap-5 text-slate-500 font-medium">
-                    <a href="{% url 'about_us' %}" class="hover:text-slate-800 transition">About Us</a>
-                    <a href="{% url 'contact_us' %}" class="hover:text-slate-800 transition">Contact</a>
-                    <a href="{% url 'terms_of_service' %}" class="hover:text-slate-800 transition">Privacy Policy</a>
-                    <a href="{% url 'terms_of_service' %}" class="hover:text-slate-800 transition">Terms of Service</a>
+        <!-- Full-Width Deep Navy Copyright Bottom Bar -->
+        <div class="w-full border-t-2 border-[#0B192C] bg-[#071A3E] text-white py-4">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-300 gap-2.5">
+                <p>&copy; 2026 {{ COMPANY_NAME|default:'VeloHoster' }} Technologies Inc. All rights reserved. Powered by <span class="font-extrabold text-[#FACC15]">Webkoders</span>.</p>
+                <div class="flex items-center gap-5 text-slate-300 font-bold">
+                    <a href="{% url 'about_us' %}" class="hover:text-[#FACC15] transition">{% t "About Us" "আমাদের সম্পর্কে" %}</a>
+                    <a href="{% url 'contact_us' %}" class="hover:text-[#FACC15] transition">{% t "Contact" "যোগাযোগ" %}</a>
+                    <a href="{% url 'terms_of_service' %}" class="hover:text-[#FACC15] transition">{% t "Privacy Policy" "প্রাইভেসি পলিসি" %}</a>
+                    <a href="{% url 'terms_of_service' %}" class="hover:text-[#FACC15] transition">{% t "Terms of Service" "টার্মস অব সার্ভিস" %}</a>
                 </div>
             </div>
         </div>
