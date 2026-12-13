@@ -170,11 +170,11 @@ Configure Product — {{ package.name }} — {{ COMPANY_NAME|default:'VeloHoster
                                 </div>
                                 
                                 <div class="mb-3">
-                                    {% if sp.monthly_price and sp.monthly_price > 0 %}
-                                    <span class="text-2xl font-black text-slate-900 font-mono">{{ CURRENCY_SYMBOL }}{{ sp.monthly_price|currency_val:CURRENT_CURRENCY }}</span>
+                                    {% if sp.sell_monthly_price and sp.sell_monthly_price > 0 %}
+                                    <span class="text-2xl font-black text-slate-900 font-mono">{{ CURRENCY_SYMBOL }}{{ sp.sell_monthly_price|currency_val:CURRENT_CURRENCY }}</span>
                                     <span class="text-[11px] text-slate-500 font-medium">/ mo</span>
                                     {% else %}
-                                    <span class="text-2xl font-black text-slate-900 font-mono">{{ CURRENCY_SYMBOL }}{{ sp.annual_price|currency_val:CURRENT_CURRENCY }}</span>
+                                    <span class="text-2xl font-black text-slate-900 font-mono">{{ CURRENCY_SYMBOL }}{{ sp.sell_annual_price|currency_val:CURRENT_CURRENCY }}</span>
                                     <span class="text-[11px] text-slate-500 font-medium">/ yr</span>
                                     {% endif %}
                                 </div>
@@ -205,7 +205,7 @@ Configure Product — {{ package.name }} — {{ COMPANY_NAME|default:'VeloHoster
                             <a href="{% url 'cart_configure' %}?package={{ sp.id }}&domain={{ domain }}&domain_option=register&tld={{ tld }}"
                                 class="w-full py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs text-center transition flex items-center justify-center gap-1.5 shadow-sm cursor-pointer">
                                 <i class="fa-solid fa-cart-plus text-[10px]"></i>
-                                <span>Add to Order (+{{ CURRENCY_SYMBOL }}{% if sp.monthly_price and sp.monthly_price > 0 %}{{ sp.monthly_price|currency_val:CURRENT_CURRENCY }}{% else %}{{ sp.annual_price|currency_val:CURRENT_CURRENCY }}{% endif %})</span>
+                                <span>Add to Order (+{{ CURRENCY_SYMBOL }}{% if sp.sell_monthly_price and sp.sell_monthly_price > 0 %}{{ sp.sell_monthly_price|currency_val:CURRENT_CURRENCY }}{% else %}{{ sp.sell_annual_price|currency_val:CURRENT_CURRENCY }}{% endif %})</span>
                             </a>
                         </div>
                         {% endfor %}

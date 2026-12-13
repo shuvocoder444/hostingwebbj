@@ -426,6 +426,7 @@ ACTION_TAB_MAP = {
     'seed_bdwebs_tlds': 'tlds',
     'seed_tlds': 'tlds',
     'sync_whm_packages': 'packages',
+    'update_package_markup': 'packages',
     'add_package': 'packages',
     'edit_package': 'packages',
     'delete_package': 'packages',
@@ -955,6 +956,21 @@ def admin_action_handler_view(request, action_type):
             else:
                 messages.info(request, "No packages found on the WHM server to import.")
 
+    elif action_type == 'update_package_markup':
+        raw_pct = request.POST.get('package_markup_percent', '0').strip()
+        try:
+            pct = Decimal(raw_pct or '0.00')
+            if pct < Decimal('-100') or pct > Decimal('1000'):
+                raise ValueError("Markup percentage must be between -100 and 1000.")
+            setting = SiteSetting.get_settings()
+            if hasattr(setting, 'save'):
+                setting.package_markup_percent = pct
+                setting.save()
+            cache.clear()
+            messages.success(request, f"Global package markup updated to {pct:+.2f}% across the website!")
+        except Exception as exc:
+            messages.error(request, f"Could not update markup percentage: {exc}")
+
     # ── 4a1. ADD PACKAGE CATEGORY ─────────────────────────────────────────────
     elif action_type == 'add_package_category':
         name = request.POST.get('name', '').strip()
@@ -1183,6 +1199,16 @@ def admin_action_handler_view(request, action_type):
         else:
             pkg.regular_price = None
 
+        if 'markup_percent' in request.POST:
+            markup_val = request.POST.get('markup_percent', '').strip()
+            if markup_val:
+                try:
+                    pkg.markup_percent = Decimal(markup_val)
+                except Exception:
+                    pkg.markup_percent = None
+            else:
+                pkg.markup_percent = None
+
         disk_val = request.POST.get('disk_quota_mb', '').strip()
         if disk_val:
             try:
@@ -1284,16 +1310,9 @@ def admin_action_handler_view(request, action_type):
             try:
                 price_amount = Decimal(custom_amount_str)
             except Exception:
-                price_amount = package.monthly_price
+                price_amount = package.get_cycle_sell_price(billing_cycle)
         else:
-            if billing_cycle == 'annual' and package.annual_price:
-                price_amount = package.annual_price
-            elif billing_cycle == 'biennial' and getattr(package, 'annual_price', None):
-                price_amount = package.annual_price * 2
-            elif billing_cycle == 'triennial' and getattr(package, 'annual_price', None):
-                price_amount = package.annual_price * 3
-            else:
-                price_amount = package.monthly_price
+            price_amount = package.get_cycle_sell_price(billing_cycle)
 
         clean_user = custom_username or ProvisioningService.generate_cpanel_username(domain_name)
         plain_pass = custom_password or ProvisioningService.generate_secure_password()

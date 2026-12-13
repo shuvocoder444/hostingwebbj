@@ -802,7 +802,7 @@
  <p class="text-xs text-slate-500 mb-4 min-h-[35px]">{{ pkg.description }}</p>
 
  <div class="p-3 rounded-xl bg-surface-50 border border-slate-200 mb-5">
- <span class="text-2xl font-extrabold text-slate-900">{{ CURRENCY_SYMBOL }}{{ pkg.monthly_price|currency_val:CURRENT_CURRENCY }}</span>
+ <span class="text-2xl font-extrabold text-slate-900">{{ CURRENCY_SYMBOL }}{{ pkg.sell_monthly_price|currency_val:CURRENT_CURRENCY }}</span>
  <span class="text-xs text-slate-500">/ month</span>
  </div>
 
@@ -956,7 +956,7 @@
  <select id="modal-package-select" name="package_id" required
  class="w-full p-3 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 text-sm focus:outline-none focus:border-brand-500">
  {% for pkg in packages %}
- <option value="{{ pkg.id }}">{{ pkg.name }} — {{ CURRENCY_SYMBOL }}{{ pkg.monthly_price|currency_val:CURRENT_CURRENCY }}/mo</option>
+ <option value="{{ pkg.id }}">{{ pkg.name }} — {{ CURRENCY_SYMBOL }}{{ pkg.sell_monthly_price|currency_val:CURRENT_CURRENCY }}/mo</option>
  {% endfor %}
  </select>
  </div>

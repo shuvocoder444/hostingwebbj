@@ -20,9 +20,16 @@ from django.views.decorators.http import require_http_methods
 
 from accounts.models import ClientProfile, EmailOTP
 from accounts.otp_service import OTPService
-from billing.models import Gateway, Invoice, InvoiceItem, Transaction, Coupon, CouponUsage
+from billing.models import (
+    Coupon,
+    CouponUsage,
+    Gateway,
+    Invoice,
+    InvoiceItem,
+    Transaction,
+)
 from billing.services import InvoiceNumberGenerator
-from core.currency import get_exchange_rate, get_current_currency
+from core.currency import get_exchange_rate
 from core.models import SiteSetting
 from core.security import rate_limit
 from core.views import (
@@ -561,10 +568,10 @@ def cart_configure_view(request):
     triennial_price = Decimal('0.00')
 
     if package:
-        monthly_price = package.monthly_price or Decimal('0.00')
-        annual_price = package.annual_price or (monthly_price * 10 if monthly_price > 0 else Decimal('0.00'))
-        biennial_price = getattr(package, 'biennial_price', None) or (annual_price * Decimal('1.80'))
-        triennial_price = getattr(package, 'triennial_price', None) or (annual_price * Decimal('2.50'))
+        monthly_price = package.sell_monthly_price or Decimal('0.00')
+        annual_price = package.sell_annual_price or (monthly_price * 10 if monthly_price > 0 else Decimal('0.00'))
+        biennial_price = package.apply_markup(getattr(package, 'biennial_price', None)) or (annual_price * Decimal('1.80'))
+        triennial_price = package.apply_markup(getattr(package, 'triennial_price', None)) or (annual_price * Decimal('2.50'))
 
     # Determine domain registration fee if option is register or transfer
     domain_price = Decimal('0.00')
@@ -716,8 +723,8 @@ def cart_checkout_view(request):
     hosting_price = Decimal('0.00')
     cycle_label = 'No Hosting Plan'
     if package:
-        m_price = package.monthly_price or Decimal('0.00')
-        a_price = package.annual_price or (m_price * 10 if m_price > 0 else Decimal('0.00'))
+        m_price = package.sell_monthly_price or Decimal('0.00')
+        a_price = package.sell_annual_price or (m_price * 10 if m_price > 0 else Decimal('0.00'))
 
         # If package has no monthly price, force at least annual cycle
         if m_price <= 0 and billing_cycle in ('monthly', 'quarterly', 'semi_annual'):
@@ -726,17 +733,17 @@ def cart_checkout_view(request):
         if billing_cycle == 'monthly' and m_price > 0:
             hosting_price = m_price
             cycle_label = 'Monthly (1 Month)'
-        elif billing_cycle == 'quarterly' and package.quarterly_price:
-            hosting_price = package.quarterly_price
+        elif billing_cycle == 'quarterly' and package.sell_quarterly_price:
+            hosting_price = package.sell_quarterly_price
             cycle_label = 'Quarterly (3 Months)'
-        elif billing_cycle == 'semi_annual' and package.semi_annual_price:
-            hosting_price = package.semi_annual_price
+        elif billing_cycle == 'semi_annual' and package.sell_semi_annual_price:
+            hosting_price = package.sell_semi_annual_price
             cycle_label = 'Semi-Annual (6 Months)'
         elif billing_cycle == 'biennial':
-            hosting_price = getattr(package, 'biennial_price', None) or (a_price * Decimal('1.80'))
+            hosting_price = package.apply_markup(getattr(package, 'biennial_price', None)) or (a_price * Decimal('1.80'))
             cycle_label = 'Biennially (2 Years)'
         elif billing_cycle == 'triennial':
-            hosting_price = getattr(package, 'triennial_price', None) or (a_price * Decimal('2.50'))
+            hosting_price = package.apply_markup(getattr(package, 'triennial_price', None)) or (a_price * Decimal('2.50'))
             cycle_label = 'Triennially (3 Years)'
         else:
             billing_cycle = 'annual'
@@ -1048,22 +1055,22 @@ def cart_complete_order_view(request):
         # 2. Compute Prices
         hosting_amount = Decimal('0.00')
         if package:
-            m_price = package.monthly_price or Decimal('0.00')
-            a_price = package.annual_price or (m_price * 10 if m_price > 0 else Decimal('0.00'))
+            m_price = package.sell_monthly_price or Decimal('0.00')
+            a_price = package.sell_annual_price or (m_price * 10 if m_price > 0 else Decimal('0.00'))
 
             if m_price <= 0 and billing_cycle in ('monthly', 'quarterly', 'semi_annual'):
                 billing_cycle = 'annual'
 
             if billing_cycle == 'monthly' and m_price > 0:
                 hosting_amount = m_price
-            elif billing_cycle == 'quarterly' and package.quarterly_price:
-                hosting_amount = package.quarterly_price
-            elif billing_cycle == 'semi_annual' and package.semi_annual_price:
-                hosting_amount = package.semi_annual_price
+            elif billing_cycle == 'quarterly' and package.sell_quarterly_price:
+                hosting_amount = package.sell_quarterly_price
+            elif billing_cycle == 'semi_annual' and package.sell_semi_annual_price:
+                hosting_amount = package.sell_semi_annual_price
             elif billing_cycle == 'biennial':
-                hosting_amount = getattr(package, 'biennial_price', None) or (a_price * Decimal('1.80'))
+                hosting_amount = package.apply_markup(getattr(package, 'biennial_price', None)) or (a_price * Decimal('1.80'))
             elif billing_cycle == 'triennial':
-                hosting_amount = getattr(package, 'triennial_price', None) or (a_price * Decimal('2.50'))
+                hosting_amount = package.apply_markup(getattr(package, 'triennial_price', None)) or (a_price * Decimal('2.50'))
             else:
                 billing_cycle = 'annual'
                 hosting_amount = a_price
@@ -1262,8 +1269,8 @@ def cart_complete_order_view(request):
 
         if gateway_choice in ('webkoders', 'online'):
             try:
-                from core.models import SiteSetting
                 from billing.gateway_factory import get_payment_gateway
+                from core.models import SiteSetting
                 site_set = SiteSetting.get_settings()
                 gateway_obj = get_payment_gateway('webkoders')
                 callback_url = getattr(site_set, 'webkoders_webhook_url', None) or request.build_absolute_uri('/payments/webhook/')

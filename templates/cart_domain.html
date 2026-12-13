@@ -61,11 +61,11 @@ Search &amp; Register Domain — {{ COMPANY_NAME|default:'VeloHoster' }}
 
             <div class="flex items-center justify-between w-full md:w-auto md:flex-col md:items-end gap-3 z-10 shrink-0 border-t md:border-t-0 border-white/10 pt-3 md:pt-0">
                 <div class="text-left md:text-right">
-                    {% if package.monthly_price and package.monthly_price > 0 %}
-                    <div class="text-2xl sm:text-3xl font-black text-white">{{ CURRENCY_SYMBOL }}{{ package.monthly_price|currency_val:CURRENT_CURRENCY }}</div>
+                    {% if package.sell_monthly_price and package.sell_monthly_price > 0 %}
+                    <div class="text-2xl sm:text-3xl font-black text-white">{{ CURRENCY_SYMBOL }}{{ package.sell_monthly_price|currency_val:CURRENT_CURRENCY }}</div>
                     <span class="text-xs text-blue-200 font-medium">/ month</span>
                     {% else %}
-                    <div class="text-2xl sm:text-3xl font-black text-white">{{ CURRENCY_SYMBOL }}{{ package.annual_price|currency_val:CURRENT_CURRENCY }}</div>
+                    <div class="text-2xl sm:text-3xl font-black text-white">{{ CURRENCY_SYMBOL }}{{ package.sell_annual_price|currency_val:CURRENT_CURRENCY }}</div>
                     <span class="text-xs text-blue-200 font-medium">/ year</span>
                     {% endif %}
                 </div>
@@ -575,24 +575,24 @@ Search &amp; Register Domain — {{ COMPANY_NAME|default:'VeloHoster' }}
                                 {% endif %}
                             </div>
                             <div class="text-right">
-                                {% if pkg.regular_price %}
+                                {% if pkg.sell_regular_price %}
                                 <div class="text-[11px] font-bold text-slate-400 line-through">
-                                    {{ CURRENCY_SYMBOL }}{{ pkg.regular_price|currency_val:CURRENT_CURRENCY }}
+                                    {{ CURRENCY_SYMBOL }}{{ pkg.sell_regular_price|currency_val:CURRENT_CURRENCY }}
                                 </div>
                                 {% endif %}
-                                {% if pkg.monthly_price and pkg.monthly_price > 0 %}
+                                {% if pkg.sell_monthly_price and pkg.sell_monthly_price > 0 %}
                                 <div class="text-xl font-black text-slate-900 font-mono">
-                                    {{ CURRENCY_SYMBOL }}{{ pkg.monthly_price|currency_val:CURRENT_CURRENCY }}
+                                    {{ CURRENCY_SYMBOL }}{{ pkg.sell_monthly_price|currency_val:CURRENT_CURRENCY }}
                                 </div>
                                 <span class="text-[10px] text-slate-400 font-medium">/ month</span>
-                                {% if pkg.annual_price and pkg.annual_price > 0 %}
+                                {% if pkg.sell_annual_price and pkg.sell_annual_price > 0 %}
                                 <span class="text-[9px] text-emerald-600 font-bold block">
-                                    ({{ CURRENCY_SYMBOL }}{{ pkg.annual_price|currency_val:CURRENT_CURRENCY }}/yr)
+                                    ({{ CURRENCY_SYMBOL }}{{ pkg.sell_annual_price|currency_val:CURRENT_CURRENCY }}/yr)
                                 </span>
                                 {% endif %}
                                 {% else %}
                                 <div class="text-xl font-black text-slate-900 font-mono">
-                                    {{ CURRENCY_SYMBOL }}{{ pkg.annual_price|currency_val:CURRENT_CURRENCY }}
+                                    {{ CURRENCY_SYMBOL }}{{ pkg.sell_annual_price|currency_val:CURRENT_CURRENCY }}
                                 </div>
                                 <span class="text-[10px] text-slate-400 font-medium">/ year</span>
                                 {% endif %}

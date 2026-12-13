@@ -82,21 +82,21 @@
                         </div>
 
                         <div class="space-y-1">
-                            {% if pkg.regular_price %}
-                            <div class="text-xs font-bold text-slate-400 line-through">Regular: {{ CURRENCY_SYMBOL }}{{ pkg.regular_price|currency_val:CURRENT_CURRENCY }}</div>
+                            {% if pkg.sell_regular_price %}
+                            <div class="text-xs font-bold text-slate-400 line-through">Regular: {{ CURRENCY_SYMBOL }}{{ pkg.sell_regular_price|currency_val:CURRENT_CURRENCY }}</div>
                             {% endif %}
-                            {% if pkg.monthly_price and pkg.monthly_price > 0 %}
+                            {% if pkg.sell_monthly_price and pkg.sell_monthly_price > 0 %}
                             <div class="price-monthly-display flex items-baseline gap-1">
-                                <span class="text-3xl sm:text-4xl font-black text-slate-900 font-mono">{{ CURRENCY_SYMBOL }}{{ pkg.monthly_price|currency_val:CURRENT_CURRENCY }}</span>
+                                <span class="text-3xl sm:text-4xl font-black text-slate-900 font-mono">{{ CURRENCY_SYMBOL }}{{ pkg.sell_monthly_price|currency_val:CURRENT_CURRENCY }}</span>
                                 <span class="text-xs font-medium text-slate-500">/ month</span>
                             </div>
                             <div class="price-annual-display hidden items-baseline gap-1">
-                                <span class="text-3xl sm:text-4xl font-black text-emerald-600 font-mono">{{ CURRENCY_SYMBOL }}{% if pkg.annual_price and pkg.annual_price > 0 %}{{ pkg.annual_price|currency_val:CURRENT_CURRENCY }}{% else %}{{ pkg.monthly_price|currency_val:CURRENT_CURRENCY }}{% endif %}</span>
+                                <span class="text-3xl sm:text-4xl font-black text-emerald-600 font-mono">{{ CURRENCY_SYMBOL }}{% if pkg.sell_annual_price and pkg.sell_annual_price > 0 %}{{ pkg.sell_annual_price|currency_val:CURRENT_CURRENCY }}{% else %}{{ pkg.sell_monthly_price|currency_val:CURRENT_CURRENCY }}{% endif %}</span>
                                 <span class="text-xs font-medium text-slate-500">/ year</span>
                             </div>
                             {% else %}
                             <div class="flex items-baseline gap-1">
-                                <span class="text-3xl sm:text-4xl font-black text-slate-900 font-mono">{{ CURRENCY_SYMBOL }}{{ pkg.annual_price|currency_val:CURRENT_CURRENCY }}</span>
+                                <span class="text-3xl sm:text-4xl font-black text-slate-900 font-mono">{{ CURRENCY_SYMBOL }}{{ pkg.sell_annual_price|currency_val:CURRENT_CURRENCY }}</span>
                                 <span class="text-xs font-medium text-slate-500">/ year (Yearly Only)</span>
                             </div>
                             {% endif %}
@@ -113,9 +113,9 @@
                     </div>
 
                     <div class="pt-8">
-                        <a href="{% url 'cart_domain' %}?package={{ pkg.id }}&billing_cycle={% if pkg.monthly_price and pkg.monthly_price > 0 %}monthly{% else %}annual{% endif %}"
+                        <a href="{% url 'cart_domain' %}?package={{ pkg.id }}&billing_cycle={% if pkg.sell_monthly_price and pkg.sell_monthly_price > 0 %}monthly{% else %}annual{% endif %}"
                            data-base-href="{% url 'cart_domain' %}?package={{ pkg.id }}"
-                           data-has-monthly="{% if pkg.monthly_price and pkg.monthly_price > 0 %}1{% else %}0{% endif %}"
+                           data-has-monthly="{% if pkg.sell_monthly_price and pkg.sell_monthly_price > 0 %}1{% else %}0{% endif %}"
                            class="pkg-order-btn w-full py-3 px-4 rounded-xl {% if pkg.is_featured %}bg-purple-600 hover:bg-purple-700 text-white shadow-lg shadow-purple-600/25{% else %}bg-slate-900 hover:bg-purple-600 text-white{% endif %} font-bold text-xs transition flex items-center justify-center gap-2">
                             <span>Get Premium Business Hosting</span>
                             <i class="fa-solid fa-arrow-right text-[10px]"></i>

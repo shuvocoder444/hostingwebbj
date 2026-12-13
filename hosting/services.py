@@ -163,16 +163,16 @@ class ProvisioningService:
         username = _get_username_unique(clean_domain)
         password = password or ProvisioningService.generate_secure_password()
 
-        # Determine price from cycle
-        m_price = package.monthly_price or Decimal('0.00')
-        a_price = package.annual_price or (m_price * 10)
+        # Determine price from cycle (with markup applied)
+        m_price = package.sell_monthly_price or Decimal('0.00')
+        a_price = package.sell_annual_price or (m_price * 10)
         price_map = {
             BillingCycle.MONTHLY: m_price if m_price > 0 else a_price,
-            BillingCycle.QUARTERLY: package.quarterly_price or (m_price * 3),
-            BillingCycle.SEMI_ANNUAL: package.semi_annual_price or (m_price * 6),
+            BillingCycle.QUARTERLY: package.sell_quarterly_price or (m_price * 3),
+            BillingCycle.SEMI_ANNUAL: package.sell_semi_annual_price or (m_price * 6),
             BillingCycle.ANNUAL: a_price,
-            BillingCycle.BIENNIAL: getattr(package, 'biennial_price', None) or (a_price * Decimal('1.80')),
-            BillingCycle.TRIENNIAL: getattr(package, 'triennial_price', None) or (a_price * Decimal('2.50')),
+            BillingCycle.BIENNIAL: package.apply_markup(getattr(package, 'biennial_price', None)) or (a_price * Decimal('1.80')),
+            BillingCycle.TRIENNIAL: package.apply_markup(getattr(package, 'triennial_price', None)) or (a_price * Decimal('2.50')),
         }
         amount = price_map.get(billing_cycle, a_price if m_price == 0 else m_price)
 

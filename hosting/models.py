@@ -232,6 +232,10 @@ class HostingPackage(models.Model):
     semi_annual_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     annual_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     regular_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True, help_text='Strikethrough old regular price, e.g. 3099.00')
+    markup_percent = models.DecimalField(
+        max_digits=6, decimal_places=2, null=True, blank=True,
+        help_text='Optional per-package markup % override (leave blank to use Global Markup %).'
+    )
     setup_fee = models.DecimalField(max_digits=10, decimal_places=2, default=0)
 
     # ── Metadata ──────────────────────────────────────────────────────────
@@ -257,6 +261,61 @@ class HostingPackage(models.Model):
         elif self.annual_price:
             return f'{self.name} (BDT {self.annual_price}/yr)'
         return self.name
+
+    def effective_markup_percent(self) -> Decimal:
+        """Return per-package markup % if set, otherwise global SiteSetting.package_markup_percent."""
+        if self.markup_percent is not None:
+            return Decimal(str(self.markup_percent))
+        from core.models import SiteSetting
+        settings_obj = SiteSetting.get_settings()
+        return Decimal(str(getattr(settings_obj, 'package_markup_percent', Decimal('0.00')) or '0.00'))
+
+    def apply_markup(self, base_amount) -> Decimal | None:
+        """Apply effective markup % to a base price, returning quantized 2dp Decimal."""
+        if base_amount is None:
+            return None
+        amount = Decimal(str(base_amount))
+        if amount <= 0:
+            return Decimal('0.00')
+        pct = self.effective_markup_percent()
+        if pct == 0:
+            return amount.quantize(Decimal('0.01'))
+        return (amount * (Decimal('1.00') + pct / Decimal('100.00'))).quantize(Decimal('0.01'))
+
+    @property
+    def sell_monthly_price(self) -> Decimal:
+        return self.apply_markup(self.monthly_price or Decimal('0.00'))
+
+    @property
+    def sell_quarterly_price(self) -> Decimal | None:
+        return self.apply_markup(self.quarterly_price)
+
+    @property
+    def sell_semi_annual_price(self) -> Decimal | None:
+        return self.apply_markup(self.semi_annual_price)
+
+    @property
+    def sell_annual_price(self) -> Decimal | None:
+        return self.apply_markup(self.annual_price)
+
+    @property
+    def sell_regular_price(self) -> Decimal | None:
+        return self.apply_markup(self.regular_price)
+
+    def get_cycle_sell_price(self, billing_cycle: str) -> Decimal:
+        """Return final website/checkout price for a billing cycle with markup applied."""
+        m_base = self.monthly_price or Decimal('0.00')
+        a_base = self.annual_price or (m_base * 10 if m_base > 0 else Decimal('0.00'))
+        cycle = (billing_cycle or 'monthly').lower()
+        base_map = {
+            'monthly': m_base if m_base > 0 else a_base,
+            'quarterly': self.quarterly_price or (m_base * 3),
+            'semi_annual': self.semi_annual_price or (m_base * 6),
+            'annual': a_base,
+            'biennial': a_base * 2,
+            'triennial': a_base * 3,
+        }
+        return self.apply_markup(base_map.get(cycle, m_base if m_base > 0 else a_base))
 
     def get_features(self):
         """Returns list of feature strings parsed from newline-separated features_list."""

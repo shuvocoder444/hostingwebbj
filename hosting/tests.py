@@ -4,10 +4,12 @@ import hmac
 from datetime import datetime, timezone
 from unittest.mock import MagicMock, patch
 
+from decimal import Decimal
 from django.core.management import call_command
 from django.test import TestCase
 
 from core.exceptions import ProvisioningError
+from core.models import SiteSetting
 from hosting.drivers.factory import get_driver
 from hosting.drivers.products_reseller import ProductsResellerDriver, encode_php_form
 from hosting.models import HostingPackage, Server, ServerDriver
@@ -144,3 +146,38 @@ class ProductsResellerDriverTests(TestCase):
         self.assertEqual(pkg.name, 'Oxygen Starter VPS')
         self.assertEqual(str(pkg.monthly_price), '600.00')
         self.assertEqual(str(pkg.annual_price), '6000.00')
+
+    def test_package_global_and_override_markup_percent(self):
+        setting = SiteSetting.get_settings()
+        setting.package_markup_percent = Decimal('20.00')
+        setting.save()
+
+        server = Server.objects.create(
+            name='Markup-Test-Server',
+            hostname='panel.hostingoxygen.com',
+            ip_address='141.95.34.163',
+            port=443,
+            driver=ServerDriver.PRODUCTS_RESELLER,
+            api_username='kobir6562@gmail.com',
+        )
+        server.set_api_token('test-secret-key')
+        server.save()
+
+        pkg = HostingPackage.objects.create(
+            name='Markup Test Plan',
+            server=server,
+            panel_package_name='1',
+            disk_quota_mb=1024,
+            bandwidth_mb=10240,
+            monthly_price=Decimal('500.00'),
+            annual_price=Decimal('5000.00'),
+        )
+        self.assertEqual(pkg.sell_monthly_price, Decimal('600.00'))
+        self.assertEqual(pkg.sell_annual_price, Decimal('6000.00'))
+        self.assertEqual(pkg.get_cycle_sell_price('monthly'), Decimal('600.00'))
+
+        # Per-package override takes precedence over global 20%
+        pkg.markup_percent = Decimal('50.00')
+        pkg.save()
+        self.assertEqual(pkg.sell_monthly_price, Decimal('750.00'))
+        self.assertEqual(pkg.get_cycle_sell_price('annual'), Decimal('7500.00'))

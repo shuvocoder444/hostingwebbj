@@ -213,6 +213,12 @@ class SiteSetting(models.Model):
         default=127.00,
         help_text='Conversion Rate: How many BDT per 1 USD (e.g. 127.00)'
     )
+    package_markup_percent = models.DecimalField(
+        max_digits=6,
+        decimal_places=2,
+        default=0.00,
+        help_text='Global percentage markup (%) added to hosting package prices shown on the website.'
+    )
 
     # ── Email & SMTP Settings ──
     require_email_otp = models.BooleanField(
@@ -344,6 +350,7 @@ class SiteSetting(models.Model):
                 webkoders_api_secret = ''
                 webkoders_webhook_url = 'https://velohoster.com/payments/webhook/'
                 bdt_per_usd = 127.00
+                package_markup_percent = 0.00
                 enable_google_login = True
                 google_client_id = ''
                 google_client_secret = ''

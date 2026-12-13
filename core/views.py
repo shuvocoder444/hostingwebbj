@@ -28,7 +28,6 @@ from billing.models import Invoice, Transaction
 from billing.services import InvoiceService
 from core.models import SiteSetting
 from core.security import rate_limit
-
 from hosting.models import BillingCycle, HostingAccount, HostingPackage, PackageCategory
 from hosting.services import ProvisioningService
 
@@ -611,16 +610,16 @@ def order_hosting_view(request):
             billing_cycle=billing_cycle,
         )
 
-        # 2. Determine price based on cycle
-        m_price = package.monthly_price or Decimal('0.00')
-        a_price = package.annual_price or (m_price * 10)
+        # 2. Determine price based on cycle (with markup applied)
+        m_price = package.sell_monthly_price or Decimal('0.00')
+        a_price = package.sell_annual_price or (m_price * 10)
         price_map = {
             BillingCycle.MONTHLY: m_price if m_price > 0 else a_price,
-            BillingCycle.QUARTERLY: package.quarterly_price or (m_price * 3),
-            BillingCycle.SEMI_ANNUAL: package.semi_annual_price or (m_price * 6),
+            BillingCycle.QUARTERLY: package.sell_quarterly_price or (m_price * 3),
+            BillingCycle.SEMI_ANNUAL: package.sell_semi_annual_price or (m_price * 6),
             BillingCycle.ANNUAL: a_price,
-            BillingCycle.BIENNIAL: getattr(package, 'biennial_price', None) or (a_price * Decimal('1.80')),
-            BillingCycle.TRIENNIAL: getattr(package, 'triennial_price', None) or (a_price * Decimal('2.50')),
+            BillingCycle.BIENNIAL: package.apply_markup(getattr(package, 'biennial_price', None)) or (a_price * Decimal('1.80')),
+            BillingCycle.TRIENNIAL: package.apply_markup(getattr(package, 'triennial_price', None)) or (a_price * Decimal('2.50')),
         }
         amount = price_map.get(billing_cycle, a_price if m_price == 0 else m_price)
 
@@ -1066,6 +1065,7 @@ def service_request_cancellation_view(request, account_id):
 
     from django.db import transaction
     from django.utils import timezone
+
     from tickets.models import Ticket, TicketMessage
 
     ticket_number = Ticket.generate_ticket_number()
@@ -1252,4 +1252,3 @@ def service_hpanel_action_view(request, account_id, action_type):
         return redirect(f"/services/{account.id}/?tab=servers")
 
     return redirect('service_detail', account_id=account.id)
-

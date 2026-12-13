@@ -272,15 +272,15 @@
 
                     <!-- Price Box -->
                     <div class="mb-6 p-4 rounded-xl bg-[#EDF4FF] border-2 border-[#0B192C]">
-                        {% if pkg.regular_price %}
+                        {% if pkg.sell_regular_price %}
                         <div class="flex items-center gap-2 mb-1">
-                            <span class="text-xs font-bold text-slate-500 line-through">{{ CURRENCY_SYMBOL }}{{ pkg.regular_price|currency_val:CURRENT_CURRENCY }}</span>
+                            <span class="text-xs font-bold text-slate-500 line-through">{{ CURRENCY_SYMBOL }}{{ pkg.sell_regular_price|currency_val:CURRENT_CURRENCY }}</span>
                         </div>
                         {% endif %}
                         <div class="flex items-baseline gap-1">
                             <span class="text-base font-extrabold text-[#0055FF]">{{ CURRENCY_SYMBOL }}</span>
                             <span class="font-display text-2xl sm:text-3xl font-black text-[#0B192C]">
-                                {% if pkg.annual_price and pkg.annual_price > 0 %}{{ pkg.annual_price|currency_val:CURRENT_CURRENCY }}{% else %}{{ pkg.monthly_price|currency_val:CURRENT_CURRENCY }}{% endif %}
+                                {% if pkg.sell_annual_price and pkg.sell_annual_price > 0 %}{{ pkg.sell_annual_price|currency_val:CURRENT_CURRENCY }}{% else %}{{ pkg.sell_monthly_price|currency_val:CURRENT_CURRENCY }}{% endif %}
                             </span>
                             <span class="font-mono-tech text-xs text-[#475569] font-bold">/ {% t "yr" "বছর" %}</span>
                         </div>
@@ -1186,7 +1186,7 @@
         "@type": "Offer",
         "url": "https://velohoster.com/cart/?package={{ pkg.id }}",
         "priceCurrency": "BDT",
-        "price": "{{ pkg.monthly_price }}",
+        "price": "{{ pkg.sell_monthly_price }}",
         "availability": "https://schema.org/InStock",
         "priceValidUntil": "2027-12-31"
       }

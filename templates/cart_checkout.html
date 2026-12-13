@@ -162,7 +162,7 @@
                         </div>
                         <a href="{% url 'cart_configure' %}?package={{ suggested_packages.0.id }}&domain={{ domain }}&domain_option=register&tld={{ tld }}"
                             class="px-3 py-1.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-[11px] shadow-xs whitespace-nowrap">
-                            + Add {{ suggested_packages.0.name }} ({% if suggested_packages.0.monthly_price and suggested_packages.0.monthly_price > 0 %}{{ CURRENCY_SYMBOL }}{{ suggested_packages.0.monthly_price|currency_val:CURRENT_CURRENCY }}/mo{% else %}{{ CURRENCY_SYMBOL }}{{ suggested_packages.0.annual_price|currency_val:CURRENT_CURRENCY }}/yr{% endif %})
+                            + Add {{ suggested_packages.0.name }} ({% if suggested_packages.0.sell_monthly_price and suggested_packages.0.sell_monthly_price > 0 %}{{ CURRENCY_SYMBOL }}{{ suggested_packages.0.sell_monthly_price|currency_val:CURRENT_CURRENCY }}/mo{% else %}{{ CURRENCY_SYMBOL }}{{ suggested_packages.0.sell_annual_price|currency_val:CURRENT_CURRENCY }}/yr{% endif %})
                         </a>
                     </div>
                     {% endif %}
