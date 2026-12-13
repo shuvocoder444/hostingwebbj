@@ -14,17 +14,17 @@ Service layer responsibilities:
 import logging
 import random
 import string
-from datetime import date, timedelta
+from datetime import date
 from decimal import Decimal
 
 from django.db import transaction as db_transaction
 from django.utils import timezone
 
-from core.cache import make_cache_key, invalidate_cache, TTL_CLIENT_DASHBOARD
-from core.exceptions import ProvisioningError, SuspensionError
+from core.cache import invalidate_cache, make_cache_key
+from core.exceptions import ProvisioningError
 
-from .models import HostingAccount, HostingPackage, Server, BillingCycle
 from .drivers.factory import get_driver
+from .models import BillingCycle, HostingAccount, HostingPackage, Server, ServerDriver
 
 logger = logging.getLogger('hosting')
 
@@ -254,13 +254,21 @@ class ProvisioningService:
         password = secrets.token_urlsafe(16)
 
         try:
-            driver.create_account(
-                domain=account.domain,
-                username=account.username,
-                password=password,
-                package_name=account.package.panel_package_name,
-                email=account.user.email,
-            )
+            create_kwargs = {
+                'domain': account.domain,
+                'username': account.username,
+                'password': password,
+                'package_name': account.package.panel_package_name,
+                'email': account.user.email,
+            }
+            if account.server.driver == ServerDriver.PRODUCTS_RESELLER:
+                create_kwargs['cycle'] = account.billing_cycle
+                if account.server.nameserver_1 and account.server.nameserver_2:
+                    create_kwargs['nsprefix'] = [
+                        account.server.nameserver_1.split('.')[0],
+                        account.server.nameserver_2.split('.')[0],
+                    ]
+            driver.create_account(**create_kwargs)
         except Exception as exc:
             # Record failure in DB for admin visibility
             account.status = HostingAccount.Status.FAILED

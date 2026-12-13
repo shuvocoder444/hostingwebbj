@@ -29,6 +29,7 @@ class ServerDriver(models.TextChoices):
     """Supported control panel types for provisioning."""
     CPANEL = 'cpanel', 'cPanel/WHM'
     CYBERPANEL = 'cyberpanel', 'CyberPanel'
+    PRODUCTS_RESELLER = 'products_reseller', 'Hosting Oxygen (ProductsReseller)'
 
 
 class Server(models.Model):

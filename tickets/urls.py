@@ -1,4 +1,5 @@
 from django.urls import path
+
 from . import views
 
 urlpatterns = [
@@ -14,4 +15,3 @@ urlpatterns = [
     path('admin-chat/<uuid:user_id>/messages/', views.admin_chat_messages_api, name='admin_chat_messages'),
     path('admin-chat/<uuid:user_id>/send/', views.admin_chat_send_api, name='admin_chat_send'),
 ]
-

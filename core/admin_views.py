@@ -44,6 +44,7 @@ from hosting.models import (
     HostingPackage,
     PackageCategory,
     Server,
+    ServerDriver,
 )
 from hosting.services import ProvisioningService
 from hosting.tasks import provision_hosting_account
@@ -827,20 +828,31 @@ def admin_action_handler_view(request, action_type):
                 driver = get_driver(srv)
                 whm_packages = driver.list_packages()
                 for p in whm_packages:
-                    pkg_name = p.get('name', '').strip()
+                    pkg_name = str(p.get('name', '')).strip()
                     if not pkg_name:
                         continue
 
+                    is_products_reseller = (srv.driver == ServerDriver.PRODUCTS_RESELLER)
+                    panel_pkg_key = (
+                        str(p.get('id') or p.get('pid') or p.get('product_id') or pkg_name).strip()
+                        if is_products_reseller
+                        else pkg_name
+                    )
+
                     # Clean WHM reseller username prefix (e.g. resellerperfect_ or velohoster_)
                     clean_title = re.sub(r'^' + re.escape(srv.api_username) + r'_', '', pkg_name, flags=re.IGNORECASE).strip()
-                    base_title = re.sub(r'\s+', ' ', clean_title.replace('_', ' ').replace('-', ' ')).strip().title()
+                    base_title = (
+                        pkg_name[:100]
+                        if is_products_reseller
+                        else re.sub(r'\s+', ' ', clean_title.replace('_', ' ').replace('-', ' ')).strip().title()
+                    )
 
                     # Try to find existing HostingPackage without creating duplicates:
                     # 1) Exact panel_package_name match (case-insensitive)
-                    existing = HostingPackage.objects.filter(server=srv, panel_package_name__iexact=pkg_name).first()
+                    existing = HostingPackage.objects.filter(server=srv, panel_package_name__iexact=panel_pkg_key).first()
 
                     # 2) Match by stripped plan name (handles reseller username prefix changes like resellerperfect_ -> velohoster_)
-                    if not existing:
+                    if not existing and not is_products_reseller:
                         for candidate in HostingPackage.objects.filter(server=srv):
                             cand_panel = candidate.panel_package_name or ''
                             cand_stripped = cand_panel.split('_', 1)[1] if '_' in cand_panel else cand_panel
@@ -853,17 +865,22 @@ def admin_action_handler_view(request, action_type):
                         existing = HostingPackage.objects.filter(name__iexact=base_title).first()
 
                     if existing:
-                        existing.panel_package_name = pkg_name
+                        existing.panel_package_name = panel_pkg_key
                         existing.disk_quota_mb = p.get('disk_quota_mb', existing.disk_quota_mb)
                         existing.bandwidth_mb = p.get('bandwidth_mb', existing.bandwidth_mb)
-                        existing.is_active = True
+                        if not is_products_reseller:
+                            existing.is_active = True
                         existing.save(update_fields=['panel_package_name', 'disk_quota_mb', 'bandwidth_mb', 'is_active', 'updated_at'])
                         total_updated += 1
                     else:
                         candidate_name = base_title
                         if HostingPackage.objects.filter(name__iexact=candidate_name).exists():
-                            # Already exists; skip creating duplicate
-                            continue
+                            if is_products_reseller:
+                                suffix = f" (#{panel_pkg_key})"
+                                candidate_name = f"{base_title[:100 - len(suffix)]}{suffix}"
+                            else:
+                                # Already exists; skip creating duplicate
+                                continue
 
                         # Smart category & target page matching
                         matched_cats = []
@@ -905,13 +922,13 @@ def admin_action_handler_view(request, action_type):
                         new_pkg = HostingPackage.objects.create(
                             name=candidate_name,
                             server=srv,
-                            panel_package_name=pkg_name,
-                            monthly_price=Decimal('500.00'),
-                            annual_price=Decimal('5000.00'),
-                            disk_quota_mb=p.get('disk_quota_mb', 5120),
-                            bandwidth_mb=p.get('bandwidth_mb', 51200),
+                            panel_package_name=panel_pkg_key,
+                            monthly_price=Decimal('0.00') if is_products_reseller else Decimal('500.00'),
+                            annual_price=Decimal('0.00') if is_products_reseller else Decimal('5000.00'),
+                            disk_quota_mb=p.get('disk_quota_mb', 0 if is_products_reseller else 5120),
+                            bandwidth_mb=p.get('bandwidth_mb', 0 if is_products_reseller else 51200),
                             is_featured=False,
-                            is_active=True,
+                            is_active=not is_products_reseller,
                             target_pages=target_pages,
                         )
                         if matched_cats:

@@ -18,6 +18,7 @@ from core.exceptions import ServerDriverError
 from .base import BaseServerDriver
 from .cpanel import CPanelDriver
 from .cyberpanel import CyberPanelDriver
+from .products_reseller import ProductsResellerDriver
 
 if TYPE_CHECKING:
     from hosting.models import Server
@@ -28,6 +29,7 @@ logger = logging.getLogger(__name__)
 _DRIVER_REGISTRY: dict[str, type[BaseServerDriver]] = {
     'cpanel': CPanelDriver,
     'cyberpanel': CyberPanelDriver,
+    'products_reseller': ProductsResellerDriver,
 }
 
 
