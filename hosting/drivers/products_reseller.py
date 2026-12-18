@@ -14,8 +14,8 @@ import base64
 import hashlib
 import hmac
 import logging
-from datetime import datetime, timezone
-from typing import Any, Optional
+from datetime import UTC, datetime
+from typing import Any
 
 import requests
 from requests.adapters import HTTPAdapter
@@ -27,6 +27,7 @@ from core.exceptions import (
     SuspensionError,
     TerminationError,
 )
+
 from .base import AccountInfo, BaseServerDriver
 
 logger = logging.getLogger(__name__)
@@ -115,12 +116,12 @@ class ProductsResellerDriver(BaseServerDriver):
         session.mount('http://', adapter)
         return session
 
-    def _generate_token(self, now: Optional[datetime] = None) -> str:
+    def _generate_token(self, now: datetime | None = None) -> str:
         """
         Generate the time-scoped HMAC-SHA256 token expected by ProductsReseller:
             base64_encode(hash_hmac("sha256", api_key, email . ":" . gmdate("y-m-d H")))
         """
-        utc_now = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+        utc_now = (now or datetime.now(UTC)).astimezone(UTC)
         key_str = f"{self.username}:{utc_now.strftime('%y-%m-%d %H')}"
         hex_digest = hmac.new(
             key_str.encode('utf-8'),
@@ -139,7 +140,7 @@ class ProductsResellerDriver(BaseServerDriver):
         self,
         method: str,
         action: str,
-        params: Optional[dict[str, Any]] = None,
+        params: dict[str, Any] | None = None,
         timeout: int = 30,
     ) -> dict[str, Any]:
         """Execute an authenticated HTTP request against the ProductsReseller API."""
@@ -218,9 +219,9 @@ class ProductsResellerDriver(BaseServerDriver):
         package_name: str,
         email: str,
         cycle: str = 'monthly',
-        nsprefix: Optional[list[str]] = None,
-        fields: Optional[dict[str, Any]] = None,
-        configurations: Optional[dict[str, Any]] = None,
+        nsprefix: list[str] | None = None,
+        fields: dict[str, Any] | None = None,
+        configurations: dict[str, Any] | None = None,
     ) -> dict:
         """
         Place a reseller product order via POST /order/products/{product_id}.
@@ -317,8 +318,8 @@ class ProductsResellerDriver(BaseServerDriver):
         )
 
     def list_packages(self) -> list[dict]:
-        """Fetch available reseller products from GET /products."""
-        data = self._request('GET', '/products')
+        """Fetch available reseller products with pricing from GET /products?withpricing=1."""
+        data = self._request('GET', '/products', params={'withpricing': 1})
         if isinstance(data.get('products'), list):
             return data['products']
         if isinstance(data.get('data'), list):

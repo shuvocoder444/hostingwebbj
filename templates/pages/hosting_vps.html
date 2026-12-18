@@ -5,8 +5,9 @@
 {% block title %}{{ page_title }} | {{ COMPANY_NAME }}{% endblock %}
 
 {% block content %}
-<div class="bg-surface-50 py-12 sm:py-20">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+<!-- Section 1: Hero (Soft Brand Blue Tint) -->
+<section style="background: linear-gradient(180deg, #EDF4FF 0%, #F8FAFC 100%); padding: 56px 0 64px; border-bottom: 1px solid #e2e8f0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Hero Section with VPS Illustration -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
@@ -15,28 +16,40 @@
                     <i class="fa-solid fa-terminal mr-1"></i> VPS plans
                 </span>
                 <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-                    {% t "Cloud" "ক্লাউড" %} <span class="text-brand-700">{% t "VPS Hosting" "ভিপিএস হোস্টিং" %}</span>
+                    {% if active_filter %}
+                        <span class="text-brand-700">{{ page_title }}</span>
+                    {% else %}
+                        {% t "Cloud" "ক্লাউড" %} <span class="text-brand-700">{% t "VPS Hosting" "ভিপিএস হোস্টিং" %}</span>
+                    {% endif %}
                 </h1>
                 <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
                     Compare available VPS plans and review their listed resources, operating system options, access and management terms.
                 </p>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <a href="#vps-plans" style="background: #0055FF; color: #ffffff; padding: 11px 20px; border-radius: 10px; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; box-shadow: 0 6px 16px rgba(0,85,255,0.25);">
+                        <span>Explore Plans</span> <i class="fa-solid fa-arrow-down text-xs"></i>
+                    </a>
+                    <a href="https://wa.me/{{ WHATSAPP_NUMBER|default:'8801700000000' }}" target="_blank" rel="noopener" style="background: #ffffff; color: #0B192C; border: 1px solid #cbd5e1; padding: 11px 18px; border-radius: 10px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+                        <i class="fa-brands fa-whatsapp text-emerald-600"></i> <span>Ask an Engineer</span>
+                    </a>
+                </div>
                 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
                     <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-center shadow-xs">
-                        <span class="text-lg sm:text-xl font-black text-indigo-600 block">VPS plans</span>
-                        <span class="text-[11px] font-semibold text-slate-600">Plan resources</span>
+                        <span class="text-lg sm:text-xl font-black text-indigo-600 block">99.9%</span>
+                        <span class="text-[11px] font-semibold text-slate-600">Uptime SLA</span>
                     </div>
                     <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-center shadow-xs">
-                        <span class="text-lg sm:text-xl font-black text-purple-600 block">Access details</span>
-                        <span class="text-[11px] font-semibold text-slate-600">See plan details</span>
+                        <span class="text-lg sm:text-xl font-black text-purple-600 block">NVMe Gen4</span>
+                        <span class="text-[11px] font-semibold text-slate-600">Enterprise SSD</span>
                     </div>
                     <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-center shadow-xs">
-                        <span class="text-lg sm:text-xl font-black text-emerald-600 block">Storage</span>
-                        <span class="text-[11px] font-semibold text-slate-600">See plan details</span>
+                        <span class="text-lg sm:text-xl font-black text-emerald-600 block">Full Root</span>
+                        <span class="text-[11px] font-semibold text-slate-600">KVM Isolation</span>
                     </div>
                     <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-center shadow-xs">
-                        <span class="text-lg sm:text-xl font-black text-blue-600 block">VPS</span>
-                        <span class="text-[11px] font-semibold text-slate-600">Network details by plan</span>
+                        <span class="text-lg sm:text-xl font-black text-blue-600 block">1–10 Gbps</span>
+                        <span class="text-[11px] font-semibold text-slate-600">Dedicated IPv4</span>
                     </div>
                 </div>
             </div>
@@ -48,165 +61,316 @@
                 </div>
             </div>
         </div>
+    </div>
+</section>
 
-        <!-- Pricing / Specs Grid -->
-        <div class="space-y-6 pt-6">
-            <div class="text-center max-w-xl mx-auto space-y-4">
-                <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Configured Cloud VPS Instances</h2>
-                <p class="text-xs text-slate-500">Operating system and management options vary by plan. Review package details before ordering.</p>
+<!-- Section 2: Pricing / Plans (Crisp Pure White) -->
+<section id="vps-plans" style="background: #FFFFFF; padding: 68px 0; border-bottom: 1px solid #e2e8f0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <style>
+            .vps-plan-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 20px; }
+            @media (min-width: 640px) { .vps-plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+            @media (min-width: 1024px) { .vps-plan-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+            .vps-cycle-pill { border-radius: 9999px; padding: 8px 16px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #e2e8f0; background: #ffffff; color: #0f172a; transition: all .15s ease; cursor: pointer; }
+            .vps-cycle-pill:hover { border-color: #0055FF; }
+            .vps-cycle-pill.active { background: #0055FF; color: #ffffff; border-color: #0055FF; box-shadow: 0 4px 12px rgba(0,85,255,.25); }
+            .vps-cycle-badge { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 9999px; background: #e6f4ea; color: #137333; }
+            .vps-cycle-pill.active .vps-cycle-badge { background: rgba(255,255,255,0.22); color: #ffffff; }
+            .vps-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 10px rgba(15,23,42,0.04); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; position: relative; }
+            .vps-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15,23,42,0.08); border-color: #93c5fd; }
+            .vps-card-featured { border: 2px solid #0055FF; box-shadow: 0 12px 30px rgba(0,85,255,0.14); }
+            .vps-card-featured:hover { border-color: #0044CC; }
+            .vps-badge-popular { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #0055FF; color: #ffffff; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 14px; border-radius: 9999px; white-space: nowrap; box-shadow: 0 4px 10px rgba(0,85,255,0.3); }
+            .vps-btn { display: block; width: 100%; padding: 11px 14px; text-align: center; font-size: 12px; font-weight: 800; border-radius: 10px; transition: all .15s ease; text-decoration: none; cursor: pointer; }
+            .vps-btn-default { background: #0B192C; color: #ffffff; border: 1px solid #0B192C; }
+            .vps-btn-default:hover { background: #0055FF; border-color: #0055FF; color: #ffffff; box-shadow: 0 6px 16px rgba(0,85,255,0.28); }
+            .vps-btn-featured { background: #0055FF; color: #ffffff; border: 1px solid #0055FF; box-shadow: 0 4px 12px rgba(0,85,255,0.28); }
+            .vps-btn-featured:hover { background: #0B192C; border-color: #0B192C; color: #ffffff; }
+            .vps-curr-select { appearance: none; -webkit-appearance: none; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 9999px; padding: 8px 32px 8px 14px; font-size: 12px; font-weight: 800; color: #0B192C; cursor: pointer; box-shadow: 0 1px 3px rgba(15,23,42,0.06); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%230B192C' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+            .vps-curr-select:focus { outline: none; border-color: #0055FF; }
+            .vps-feat-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 20px; }
+            @media (min-width: 768px) { .vps-feat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+            .vps-tab-link { padding: 7px 14px; border-radius: 9999px; font-size: 11px; font-weight: 700; border: 1px solid #e2e8f0; background: #f8fafc; color: #475569; text-decoration: none; transition: all .15s ease; white-space: nowrap; }
+            .vps-tab-link:hover { border-color: #0055FF; color: #0055FF; background: #eff6ff; }
+            .vps-tab-link.active { background: #0B192C; color: #ffffff; border-color: #0B192C; }
+            .vps-feat-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+            .vps-feat-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,23,42,0.06); border-color: #bfdbfe; }
+            .vps-faq-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px; }
+        </style>
 
-                <!-- Monthly / Annual Billing Switcher -->
-                <div class="inline-flex items-center p-1.5 rounded-2xl bg-slate-200/80 border border-slate-300 text-xs font-bold shadow-inner">
-                    <button type="button" onclick="setPageBillingCycle('monthly')" id="btn-cycle-monthly" class="px-5 py-2 rounded-xl bg-white text-slate-900 shadow-sm transition cursor-pointer">
-                        Monthly Billing
-                    </button>
-                    <button type="button" onclick="setPageBillingCycle('annual')" id="btn-cycle-annual" class="px-5 py-2 rounded-xl text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 cursor-pointer">
-                        <span>Annual Billing</span>
-                        <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold uppercase">Annual billing</span>
-                    </button>
-                </div>
+        <div class="space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900">
+                    {% if active_filter %}Choose your {{ page_title }} plan{% else %}Choose your NVMe KVM VPS plan{% endif %}
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-500">Transparent pricing in BDT &amp; USD. Pick a billing term — upgrade resources anytime.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Quick Category Switcher -->
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <a href="{% url 'hosting_vps' %}?filter=bdix-nvme#vps-plans" class="vps-tab-link {% if active_filter == 'bdix-nvme' %}active{% endif %}">BDIX NVMe KVM</a>
+                <a href="{% url 'hosting_vps' %}?filter=platinum#vps-plans" class="vps-tab-link {% if active_filter == 'platinum' %}active{% endif %}">BDIX Platinum</a>
+                <a href="{% url 'hosting_vps' %}?filter=bdix-vps#vps-plans" class="vps-tab-link {% if active_filter == 'bdix-vps' %}active{% endif %}">BDIX Managed</a>
+                <a href="{% url 'hosting_vps' %}?filter=bdix-rdp#vps-plans" class="vps-tab-link {% if active_filter == 'bdix-rdp' %}active{% endif %}">BDIX Windows RDP</a>
+                <a href="{% url 'hosting_vps' %}?filter=backup#vps-plans" class="vps-tab-link {% if active_filter == 'backup' %}active{% endif %}">BDIX Backup</a>
+                <a href="{% url 'hosting_vps' %}?filter=usa-kvm#vps-plans" class="vps-tab-link {% if active_filter == 'usa-kvm' %}active{% endif %}">USA AMD EPYC</a>
+                <a href="{% url 'hosting_vps' %}?filter=usa-rdp#vps-plans" class="vps-tab-link {% if active_filter == 'usa-rdp' %}active{% endif %}">USA Windows RDP</a>
+            </div>
+
+            <!-- 4-Cycle Pill Switcher + No-Reload Currency Dropdown -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-slate-100/80 p-1.5 rounded-full border border-slate-200">
+                    <button type="button" onclick="setVpsCycle('monthly')" id="vps-pill-monthly" class="vps-cycle-pill">
+                        <span>Monthly</span>
+                    </button>
+                    <button type="button" onclick="setVpsCycle('annual')" id="vps-pill-annual" class="vps-cycle-pill active">
+                        <span>12 months</span>
+                        <span class="vps-cycle-badge">Save</span>
+                    </button>
+                    <button type="button" onclick="setVpsCycle('biennial')" id="vps-pill-biennial" class="vps-cycle-pill">
+                        <span>24 months</span>
+                        <span class="vps-cycle-badge">Best</span>
+                    </button>
+                    <button type="button" onclick="setVpsCycle('triennial')" id="vps-pill-triennial" class="vps-cycle-pill">
+                        <span>36 months</span>
+                        <span class="vps-cycle-badge">Max Save</span>
+                    </button>
+                </div>
+                <select id="vps-currency-select" onchange="setVpsCurrency(this.value)" class="vps-curr-select" aria-label="Select Currency">
+                    <option value="BDT" {% if CURRENT_CURRENCY == 'BDT' %}selected{% endif %}>৳ BDT</option>
+                    <option value="USD" {% if CURRENT_CURRENCY == 'USD' %}selected{% endif %}>$ USD</option>
+                </select>
+            </div>
+
+            <div class="vps-plan-grid">
                 {% if packages %}
                     {% for pkg in packages %}
-                    <div class="bg-white rounded-3xl border {% if pkg.is_featured %}border-2 border-indigo-600 shadow-xl relative scale-[1.02]{% else %}border-slate-200 shadow-sm{% endif %} p-8 flex flex-col justify-between">
+                    <div class="vps-card {% if pkg.is_featured %}vps-card-featured{% endif %}">
                         {% if pkg.badge_text %}
-                        <span class="absolute -top-3.5 right-6 px-3.5 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-indigo-600 text-white shadow-sm flex items-center gap-1">
-                            <i class="fa-solid fa-tag text-[9px]"></i> {{ pkg.badge_text }}
-                        </span>
+                        <span class="vps-badge-popular">{{ pkg.badge_text }}</span>
                         {% elif pkg.is_featured %}
-                        <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-indigo-600 text-white shadow-sm">
-                            Recommended
-                        </span>
+                        <span class="vps-badge-popular">MOST POPULAR</span>
                         {% endif %}
-                        <div class="space-y-6">
+
+                        <div class="space-y-4">
                             <div>
-                                <span class="px-2.5 py-1 rounded bg-indigo-50 font-bold text-xs text-indigo-700">Cloud VPS</span>
-                                <h3 class="font-extrabold text-slate-900 text-xl mt-2">{{ pkg.name }}</h3>
-                                {% if pkg.subtitle %}
-                                <p class="text-xs font-bold text-indigo-700 mt-1">{{ pkg.subtitle }}</p>
-                                {% else %}
-                                <p class="text-xs text-slate-500">VPS plan</p>
-                                {% endif %}
+                                <h3 class="font-bold text-slate-900 text-sm">{{ pkg.name }}</h3>
                             </div>
-                            <div class="space-y-1">
-                                {% if pkg.sell_regular_price %}
-                                <div class="text-xs font-bold text-slate-400 line-through">Regular: {{ CURRENCY_SYMBOL }}{{ pkg.sell_regular_price|currency_val:CURRENT_CURRENCY }}</div>
-                                {% endif %}
-                                {% if pkg.sell_monthly_price and pkg.sell_monthly_price > 0 %}
-                                <div class="price-monthly-display flex items-baseline gap-1">
-                                    <span class="text-4xl font-black text-slate-900 font-mono">{{ CURRENCY_SYMBOL }}{{ pkg.sell_monthly_price|currency_val:CURRENT_CURRENCY }}</span>
-                                    <span class="text-xs font-medium text-slate-500">/ month</span>
+
+                            <!-- Dynamic Cycle & Currency Price Block -->
+                            <div class="vps-price-box space-y-0.5"
+                                 data-bdt-mo="{{ pkg.sell_monthly_price|currency_val:'BDT' }}"
+                                 data-bdt-yr="{{ pkg.sell_annual_price|default:pkg.sell_monthly_price|currency_val:'BDT' }}"
+                                 data-bdt-bi="{{ pkg.sell_biennial_price|default:pkg.sell_annual_price|currency_val:'BDT' }}"
+                                 data-bdt-tri="{{ pkg.sell_triennial_price|default:pkg.sell_annual_price|currency_val:'BDT' }}"
+                                 data-usd-mo="{{ pkg.sell_monthly_price|currency_val:'USD' }}"
+                                 data-usd-yr="{{ pkg.sell_annual_price|default:pkg.sell_monthly_price|currency_val:'USD' }}"
+                                 data-usd-bi="{{ pkg.sell_biennial_price|default:pkg.sell_annual_price|currency_val:'USD' }}"
+                                 data-usd-tri="{{ pkg.sell_triennial_price|default:pkg.sell_annual_price|currency_val:'USD' }}">
+                                <div class="flex items-baseline gap-1.5 flex-wrap">
+                                    {% if pkg.sell_regular_price %}
+                                    <span class="vps-reg-price text-xs font-bold text-slate-400 line-through"
+                                          data-bdt-reg="{{ pkg.sell_regular_price|currency_val:'BDT' }}"
+                                          data-usd-reg="{{ pkg.sell_regular_price|currency_val:'USD' }}">{{ CURRENCY_SYMBOL }}{{ pkg.sell_regular_price|currency_val:CURRENT_CURRENCY }}</span>
+                                    {% endif %}
+                                    <span class="vps-main-price text-2xl font-black text-slate-900 tracking-tight">{{ CURRENCY_SYMBOL }}{{ pkg.sell_monthly_price|currency_val:CURRENT_CURRENCY }}</span>
+                                    <span class="text-xs font-semibold text-slate-500">/mo</span>
                                 </div>
-                                <div class="price-annual-display hidden items-baseline gap-1">
-                                    <span class="text-4xl font-black text-emerald-600 font-mono">{{ CURRENCY_SYMBOL }}{% if pkg.sell_annual_price and pkg.sell_annual_price > 0 %}{{ pkg.sell_annual_price|currency_val:CURRENT_CURRENCY }}{% else %}{{ pkg.sell_monthly_price|currency_val:CURRENT_CURRENCY }}{% endif %}</span>
-                                    <span class="text-xs font-medium text-slate-500">/ year</span>
+                                <div class="vps-sub-text text-[11px] font-semibold text-slate-400">
+                                    12 months for {{ CURRENCY_SYMBOL }}{{ pkg.sell_annual_price|default:pkg.sell_monthly_price|currency_val:CURRENT_CURRENCY }}
                                 </div>
-                                {% else %}
-                                <div class="flex items-baseline gap-1">
-                                    <span class="text-4xl font-black text-slate-900 font-mono">{{ CURRENCY_SYMBOL }}{{ pkg.sell_annual_price|currency_val:CURRENT_CURRENCY }}</span>
-                                    <span class="text-xs font-medium text-slate-500">/ year (Yearly Only)</span>
-                                </div>
-                                {% endif %}
                             </div>
-                            <ul class="text-xs text-slate-600 space-y-3 pt-4 border-t border-slate-100 font-medium">
+
+                            <ul class="text-xs text-slate-600 space-y-2 pt-3 border-t border-slate-100 font-medium">
                                 {% for feat in pkg.get_features %}
-                                <li class="flex items-center gap-2">
-                                    <i class="fa-solid fa-circle-check text-indigo-600"></i>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-emerald-600 mt-0.5 text-[11px] shrink-0"></i>
                                     <span>{{ feat }}</span>
                                 </li>
                                 {% endfor %}
                             </ul>
                         </div>
-                        <div class="pt-6">
-                            <a href="{% url 'cart_domain' %}?package={{ pkg.id }}&billing_cycle={% if pkg.sell_monthly_price and pkg.sell_monthly_price > 0 %}monthly{% else %}annual{% endif %}"
+
+                        <div class="pt-5">
+                            <a href="{% url 'cart_domain' %}?package={{ pkg.id }}&billing_cycle=annual"
                                data-base-href="{% url 'cart_domain' %}?package={{ pkg.id }}"
-                               data-has-monthly="{% if pkg.sell_monthly_price and pkg.sell_monthly_price > 0 %}1{% else %}0{% endif %}"
-                               class="pkg-order-btn w-full block py-3.5 text-center text-xs font-bold rounded-2xl {% if pkg.is_featured %}bg-indigo-600 hover:bg-indigo-700 text-white shadow-lg shadow-indigo-600/30{% else %}bg-slate-900 hover:bg-slate-800 text-white{% endif %} transition">Deploy Instance</a>
+                               class="vps-order-btn vps-btn {% if pkg.is_featured %}vps-btn-featured{% else %}vps-btn-default{% endif %}">
+                                Order now <span class="ml-1">&rarr;</span>
+                            </a>
                         </div>
                     </div>
                     {% endfor %}
                 {% else %}
-                <!-- VPS Tier 1 -->
-                <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm flex flex-col justify-between">
-                    <div class="space-y-6">
-                        <div>
-                            <span class="px-2.5 py-1 rounded bg-indigo-50 font-bold text-xs text-indigo-700">Starter VPS</span>
-                            <h3 class="font-extrabold text-slate-900 text-xl mt-2">Cloud VPS 2G</h3>
-                            <p class="text-xs text-slate-500">Perfect for web applications & staging</p>
-                        </div>
-                        <div class="space-y-1">
-                            <span class="text-4xl font-black text-slate-900 font-mono">{{ CURRENCY_SYMBOL }}{{ 1450|currency_val:CURRENT_CURRENCY }}</span>
-                            <span class="text-xs font-medium text-slate-500">/ month</span>
-                        </div>
-                        <ul class="text-xs text-slate-600 space-y-3 pt-4 border-t border-slate-100 font-medium">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-microchip text-indigo-500"></i> <strong>2 vCPU Cores</strong> (AMD EPYC)</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-memory text-indigo-500"></i> <strong>4 GB</strong> DDR5 ECC RAM</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-hard-drive text-indigo-500"></i> <strong>50 GB</strong> Storage Storage</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-network-wired text-indigo-500"></i> <strong>2 TB</strong> Monthly Bandwidth</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-terminal text-indigo-500"></i> Access details Access + Dedicated IPv4</li>
-                        </ul>
+                    <div class="col-span-full text-center py-12 bg-white rounded-2xl border border-slate-200">
+                        <p class="text-sm font-bold text-slate-700">No plans published in this category yet.</p>
+                        <a href="{% url 'hosting_vps' %}" class="inline-block mt-3 text-xs font-bold text-brand-600 hover:underline">View all VPS plans &rarr;</a>
                     </div>
-                    <div class="pt-6">
-                        <a href="{% url 'cart_domain' %}" class="w-full block py-3.5 text-center text-xs font-bold rounded-2xl bg-slate-900 hover:bg-slate-800 text-white transition">Deploy Instance</a>
-                    </div>
-                </div>
-
-                <!-- VPS Tier 2 -->
-                <div class="bg-white rounded-3xl border-2 border-indigo-600 p-8 shadow-xl flex flex-col justify-between relative scale-[1.02]">
-                    <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-indigo-600 text-white shadow-sm">Recommended</span>
-                    <div class="space-y-6">
-                        <div>
-                            <span class="px-2.5 py-1 rounded bg-indigo-100 font-bold text-xs text-indigo-700">Pro VPS</span>
-                            <h3 class="font-extrabold text-slate-900 text-xl mt-2">Cloud VPS 4G</h3>
-                            <p class="text-xs text-slate-500">High-traffic stores & enterprise workloads</p>
-                        </div>
-                        <div class="space-y-1">
-                            <span class="text-4xl font-black text-slate-900 font-mono">{{ CURRENCY_SYMBOL }}{{ 2850|currency_val:CURRENT_CURRENCY }}</span>
-                            <span class="text-xs font-medium text-slate-500">/ month</span>
-                        </div>
-                        <ul class="text-xs text-slate-600 space-y-3 pt-4 border-t border-slate-100 font-medium">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-microchip text-indigo-500"></i> <strong>4 vCPU Cores</strong> (AMD EPYC)</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-memory text-indigo-500"></i> <strong>8 GB</strong> DDR5 ECC RAM</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-hard-drive text-indigo-500"></i> <strong>100 GB</strong> Storage Storage</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-network-wired text-indigo-500"></i> <strong>5 TB</strong> Monthly Bandwidth</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-terminal text-indigo-500"></i> Access details Access + Dedicated IPv4</li>
-                        </ul>
-                    </div>
-                    <div class="pt-6">
-                        <a href="{% url 'cart_domain' %}" class="w-full block py-3.5 text-center text-xs font-bold rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white transition shadow-lg shadow-indigo-600/30">Deploy Instance</a>
-                    </div>
-                </div>
-
-                <!-- VPS Tier 3 -->
-                <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm flex flex-col justify-between">
-                    <div class="space-y-6">
-                        <div>
-                            <span class="px-2.5 py-1 rounded bg-indigo-50 font-bold text-xs text-indigo-700">Elite VPS</span>
-                            <h3 class="font-extrabold text-slate-900 text-xl mt-2">Cloud VPS 8G</h3>
-                            <p class="text-xs text-slate-500">SaaS platforms, microservices & databases</p>
-                        </div>
-                        <div class="space-y-1">
-                            <span class="text-4xl font-black text-slate-900 font-mono">{{ CURRENCY_SYMBOL }}{{ 5400|currency_val:CURRENT_CURRENCY }}</span>
-                            <span class="text-xs font-medium text-slate-500">/ month</span>
-                        </div>
-                        <ul class="text-xs text-slate-600 space-y-3 pt-4 border-t border-slate-100 font-medium">
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-microchip text-indigo-500"></i> <strong>8 vCPU Cores</strong> (AMD EPYC)</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-memory text-indigo-500"></i> <strong>16 GB</strong> DDR5 ECC RAM</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-hard-drive text-indigo-500"></i> <strong>200 GB</strong> Storage Storage</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-network-wired text-indigo-500"></i> <strong>10 TB</strong> Monthly Bandwidth</li>
-                            <li class="flex items-center gap-2"><i class="fa-solid fa-terminal text-indigo-500"></i> Access details Access + Dedicated IPv4</li>
-                        </ul>
-                    </div>
-                    <div class="pt-6">
-                        <a href="{% url 'cart_domain' %}" class="w-full block py-3.5 text-center text-xs font-bold rounded-2xl bg-slate-900 hover:bg-slate-800 text-white transition">Deploy Instance</a>
-                    </div>
-                </div>
                 {% endif %}
             </div>
         </div>
-
     </div>
-</div>
+</section>
+
+<!-- Section 3: VPS Features (Soft Cool Slate Background) -->
+<section style="background: #F1F5F9; padding: 64px 0; border-bottom: 1px solid #e2e8f0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="inline-block px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">Enterprise Infrastructure</span>
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Everything Included With Your VPS</h2>
+                <p class="text-xs sm:text-sm text-slate-500">High-speed hardware, dedicated isolation, and full control right out of the box.</p>
+            </div>
+            <div class="vps-feat-grid">
+                <div class="vps-feat-card space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-hard-drive"></i></div>
+                    <h3 class="text-sm font-extrabold text-slate-900">Pure NVMe Gen4 Storage</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Ultra-low latency enterprise NVMe arrays built for databases, e-commerce, and high-I/O workloads.</p>
+                </div>
+                <div class="vps-feat-card space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3 class="text-sm font-extrabold text-slate-900">Dedicated KVM Virtualization</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Guaranteed CPU cores, dedicated RAM, and full kernel-level isolation with zero noisy neighbors.</p>
+                </div>
+                <div class="vps-feat-card space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-network-wired"></i></div>
+                    <h3 class="text-sm font-extrabold text-slate-900">1–10 Gbps BDIX &amp; Global Peering</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Blazing-fast local Bangladesh routing plus optimized international transit and 1 Free Dedicated IPv4.</p>
+                </div>
+                <div class="vps-feat-card space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-terminal"></i></div>
+                    <h3 class="text-sm font-extrabold text-slate-900">Full Root / Administrator Access</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Deploy Ubuntu, AlmaLinux, Debian, Rocky, or Windows Server RDP with instant reboot &amp; OS reinstall.</p>
+                </div>
+                <div class="vps-feat-card space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center"><i class="fa-solid fa-bolt"></i></div>
+                    <h3 class="text-sm font-extrabold text-slate-900">99.9% Uptime &amp; DDoS Protection</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Always-on network mitigation and redundant power &amp; uplinks keep your applications online.</p>
+                </div>
+                <div class="vps-feat-card space-y-2">
+                    <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center"><i class="fa-solid fa-headset"></i></div>
+                    <h3 class="text-sm font-extrabold text-slate-900">24/7 Direct Human Support</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Need help choosing a plan or migrating? Reach our engineers anytime via Ticket or WhatsApp.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 3b: Clean FAQ Section (Pure White) -->
+<section style="background: #FFFFFF; padding: 60px 0; border-bottom: 1px solid #e2e8f0;">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="text-center space-y-2">
+            <h2 class="text-2xl font-black text-slate-900">Frequently Asked Questions</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Quick answers about provisioning, OS choices, and upgrades.</p>
+        </div>
+        <div class="space-y-3">
+            <details class="vps-faq-item" open>
+                <summary class="text-sm font-extrabold text-slate-900 cursor-pointer">How fast is VPS activation after payment?</summary>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Your KVM VPS or Windows RDP instance is automatically provisioned right after payment confirmation, with root/Administrator credentials available in your Client Area.</p>
+            </details>
+            <details class="vps-faq-item">
+                <summary class="text-sm font-extrabold text-slate-900 cursor-pointer">Can I upgrade my RAM, CPU, or storage later?</summary>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Yes, you can upgrade to any higher tier anytime without losing your IP address or data.</p>
+            </details>
+            <details class="vps-faq-item">
+                <summary class="text-sm font-extrabold text-slate-900 cursor-pointer">Which operating systems are supported?</summary>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Linux KVM plans support Ubuntu, AlmaLinux, Debian, Rocky Linux, and CentOS. Windows RDP plans include Windows Server 2019 / 2022 ready for Remote Desktop.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<!-- Section 4: Dark Navy Ready-to-Launch CTA Banner -->
+<section style="background: #0B192C; padding: 68px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="max-w-2xl mx-auto space-y-4">
+                <span style="display: inline-block; background: #FACC15; color: #0B192C; font-size: 10px; font-weight: 900; letter-spacing: 0.08em; padding: 4px 12px; border-radius: 6px; text-transform: uppercase;">
+                    [ READY TO LAUNCH ]
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
+                    Launch Your Website on <span style="border-bottom: 3px solid #FACC15; padding-bottom: 2px;">VeloHoster Today</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto">
+                    Create your account in seconds or talk directly to our support team on WhatsApp if you need advice.
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <a href="{% url 'register' %}" style="background: #0055FF; color: #ffffff; padding: 12px 22px; border-radius: 10px; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+                        <i class="fa-solid fa-user-plus"></i> Create Free Account
+                    </a>
+                    <a href="https://wa.me/{{ WHATSAPP_NUMBER|default:'8801700000000' }}" target="_blank" rel="noopener" style="background: #ffffff; color: #0B192C; padding: 12px 22px; border-radius: 10px; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+                        <i class="fa-brands fa-whatsapp text-emerald-600"></i> Talk to Us on WhatsApp
+                    </a>
+                </div>
+            </div>
+    </div>
+</section>
+
+        <script>
+        let currentVpsCycle = 'annual';
+        let currentVpsCurrency = '{{ CURRENT_CURRENCY|default:"BDT" }}';
+
+        function renderVpsPrices() {
+            const monthsMap = { monthly: 1, annual: 12, biennial: 24, triennial: 36 };
+            const labelMap = {
+                monthly: 'Billed monthly',
+                annual: '12 months for ',
+                biennial: '24 months for ',
+                triennial: '36 months for '
+            };
+            const isUsd = (currentVpsCurrency === 'USD');
+            const sym = isUsd ? '$' : '৳';
+            const prefix = isUsd ? 'usd' : 'bdt';
+            const fmt = (n) => isUsd ? n.toFixed(2) : Math.round(n).toLocaleString();
+
+            document.querySelectorAll('.vps-price-box').forEach(box => {
+                const rawMap = {
+                    monthly: parseFloat(box.dataset[prefix + 'Mo'] || '0') || 0,
+                    annual: parseFloat(box.dataset[prefix + 'Yr'] || '0') || 0,
+                    biennial: parseFloat(box.dataset[prefix + 'Bi'] || '0') || 0,
+                    triennial: parseFloat(box.dataset[prefix + 'Tri'] || '0') || 0,
+                };
+                const total = rawMap[currentVpsCycle] || rawMap.monthly;
+                const months = monthsMap[currentVpsCycle] || 1;
+                const perMonth = months > 1 ? (total / months) : total;
+
+                const mainEl = box.querySelector('.vps-main-price');
+                const subEl = box.querySelector('.vps-sub-text');
+                const regEl = box.querySelector('.vps-reg-price');
+                if (mainEl) mainEl.textContent = sym + fmt(perMonth);
+                if (subEl) {
+                    subEl.textContent = currentVpsCycle === 'monthly'
+                        ? 'Billed monthly'
+                        : labelMap[currentVpsCycle] + sym + fmt(total);
+                }
+                if (regEl) {
+                    const regVal = parseFloat(regEl.dataset[prefix + 'Reg'] || '0') || 0;
+                    if (regVal > 0) regEl.textContent = sym + fmt(regVal);
+                }
+            });
+
+            document.querySelectorAll('.vps-order-btn').forEach(btn => {
+                const base = btn.dataset.baseHref;
+                if (base) btn.href = base + '&billing_cycle=' + currentVpsCycle;
+            });
+        }
+
+        function setVpsCycle(cycle) {
+            currentVpsCycle = cycle;
+            ['monthly', 'annual', 'biennial', 'triennial'].forEach(c => {
+                const btn = document.getElementById('vps-pill-' + c);
+                if (btn) btn.classList.toggle('active', c === cycle);
+            });
+            renderVpsPrices();
+        }
+
+        function setVpsCurrency(curr) {
+            currentVpsCurrency = (curr === 'USD') ? 'USD' : 'BDT';
+            renderVpsPrices();
+            // Sync session currency in background without page reload
+            fetch('{% url "set_currency" %}?currency=' + encodeURIComponent(currentVpsCurrency), {
+                credentials: 'same-origin'
+            }).catch(() => {});
+        }
+
+        document.addEventListener('DOMContentLoaded', () => setVpsCycle('annual'));
+        </script>
 {% endblock %}

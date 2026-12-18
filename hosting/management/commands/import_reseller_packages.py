@@ -6,6 +6,7 @@ Usage:
     python manage.py import_reseller_packages --rate 120 --server HostingOxygen-Reseller
 """
 from decimal import Decimal, InvalidOperation
+
 from django.core.management.base import BaseCommand, CommandError
 
 from hosting.drivers.factory import get_driver
@@ -35,8 +36,8 @@ class Command(BaseCommand):
         )
         parser.add_argument(
             '--rate',
-            default='1',
-            help='Currency multiplier from USD to BDT (e.g. 120). Default: 1.',
+            default=None,
+            help='Currency multiplier from USD to BDT (defaults to SiteSetting.bdt_per_usd).',
         )
         parser.add_argument(
             '--inactive',
@@ -46,10 +47,14 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         server_ref = options['server']
-        try:
-            rate = Decimal(str(options['rate']))
-        except InvalidOperation as exc:
-            raise CommandError(f"Invalid --rate value: {exc}") from exc
+        if options['rate'] is None:
+            from core.models import SiteSetting
+            rate = Decimal(str(getattr(SiteSetting.get_settings(), 'bdt_per_usd', '127.00') or '127.00'))
+        else:
+            try:
+                rate = Decimal(str(options['rate']))
+            except InvalidOperation as exc:
+                raise CommandError(f"Invalid --rate value: {exc}") from exc
 
         server = (
             Server.objects.filter(driver=ServerDriver.PRODUCTS_RESELLER, name=server_ref).first()
@@ -81,12 +86,20 @@ class Command(BaseCommand):
                 suffix = f" (#{prod_id})"
                 name = f"{base_name[:100 - len(suffix)]}{suffix}"
 
-            pricing = prod.get('pricing') if isinstance(prod.get('pricing'), dict) else prod
+            raw_pricing = prod.get('pricing')
+            if isinstance(raw_pricing, dict) and isinstance(raw_pricing.get('productregister'), dict):
+                pricing = raw_pricing['productregister']
+            elif isinstance(raw_pricing, dict):
+                pricing = raw_pricing
+            else:
+                pricing = prod
 
             monthly = _to_decimal(pricing.get('monthly'), rate) or Decimal('0.00')
             quarterly = _to_decimal(pricing.get('quarterly'), rate)
             semi_annual = _to_decimal(pricing.get('semiannually') or pricing.get('semi_annual'), rate)
             annual = _to_decimal(pricing.get('annually') or pricing.get('annual'), rate)
+            biennial = _to_decimal(pricing.get('biennially') or pricing.get('biennial'), rate)
+            triennial = _to_decimal(pricing.get('triennially') or pricing.get('triennial'), rate)
 
             _, created = HostingPackage.objects.update_or_create(
                 panel_package_name=prod_id,
@@ -100,6 +113,8 @@ class Command(BaseCommand):
                     'quarterly_price': quarterly,
                     'semi_annual_price': semi_annual,
                     'annual_price': annual,
+                    'biennial_price': biennial,
+                    'triennial_price': triennial,
                     'is_active': not options['inactive'],
                 },
             )

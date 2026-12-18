@@ -6,11 +6,12 @@ Handles dedicated landing pages for:
 - Domains: Register Domain, Transfer Domain
 - Hosting: Singapore NVMe, USA Super-Fast, BDIX Server, Premium Business, Turbo Cloud, Reseller, VPS
 """
-from django.shortcuts import render, redirect
-from django.contrib import messages
 from django.conf import settings
+from django.contrib import messages
 from django.core.mail import EmailMessage
-from core.views import get_cached_packages, get_cached_tld_prices, get_packages_for_page
+from django.shortcuts import render
+
+from core.views import get_cached_tld_prices, get_packages_for_page
 
 
 def about_us_view(request):
@@ -150,11 +151,84 @@ def hosting_reseller_view(request):
     })
 
 
+_VPS_FILTER_RULES = {
+    'bdix-nvme': {
+        'title': 'BDIX NVMe KVM VPS (Intel Xeon)',
+        'include': ('bdix nvme vps',),
+        'exclude': ('platinum', 'rdp'),
+    },
+    'platinum': {
+        'title': 'BDIX NVMe KVM VPS (Intel Platinum)',
+        'include': ('bdix nvme platinum vps',),
+        'exclude': ('rdp',),
+    },
+    'bdix-vps': {
+        'title': 'BDIX Managed VPS',
+        'include': ('bdix vps', 'bdix linux'),
+        'exclude': ('nvme', 'rdp', 'platinum'),
+    },
+    'bdix-rdp': {
+        'title': 'BDIX NVMe Windows RDP VPS',
+        'include': ('bdix rdp', 'bdix nvme rdp'),
+        'exclude': ('platinum',),
+    },
+    'platinum-rdp': {
+        'title': 'BDIX Platinum Windows RDP VPS',
+        'include': ('bdix nvme platinum rdp',),
+        'exclude': (),
+    },
+    'backup': {
+        'title': 'BDIX Backup / Storage Server',
+        'include': ('backup server',),
+        'exclude': (),
+    },
+    'usa-kvm': {
+        'title': 'AMD EPYC KVM VPS (USA)',
+        'include': ('usa amd epyc kvm',),
+        'exclude': ('rdp',),
+    },
+    'usa-rdp': {
+        'title': 'USA AMD EPYC Windows RDP VPS',
+        'include': ('usa amd epyc kvm rdp', 'usa amd epyc rdp'),
+        'exclude': (),
+    },
+    'uk': {
+        'title': 'UK AMD EPYC KVM VPS',
+        'include': ('uk amd epyc',),
+        'exclude': (),
+    },
+    'nl': {
+        'title': 'Netherlands AMD EPYC KVM VPS',
+        'include': ('netherlands amd epyc',),
+        'exclude': (),
+    },
+}
+
+
 def hosting_vps_view(request):
     """Managed Cloud KVM VPS Hosting."""
+    packages = get_packages_for_page('vps')
+    filter_key = (request.GET.get('filter') or '').strip().lower()
+    rule = _VPS_FILTER_RULES.get(filter_key)
+    page_title = 'Cloud VPS Hosting'
+    if rule:
+        page_title = rule['title']
+        inc = rule['include']
+        exc = rule['exclude']
+        seen_names = set()
+        deduped = []
+        for p in packages:
+            nl = p.name.lower()
+            if any(kw in nl for kw in inc) and not any(ex in nl for ex in exc):
+                clean_key = nl.split('(#')[0].strip()
+                if clean_key not in seen_names:
+                    seen_names.add(clean_key)
+                    deduped.append(p)
+        packages = deduped
     return render(request, 'pages/hosting_vps.html', {
-        'page_title': 'Cloud VPS Hosting',
-        'packages': get_packages_for_page('vps'),
+        'page_title': page_title,
+        'packages': packages,
+        'active_filter': filter_key,
     })
 
 

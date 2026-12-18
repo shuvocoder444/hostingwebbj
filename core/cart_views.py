@@ -570,8 +570,8 @@ def cart_configure_view(request):
     if package:
         monthly_price = package.sell_monthly_price or Decimal('0.00')
         annual_price = package.sell_annual_price or (monthly_price * 10 if monthly_price > 0 else Decimal('0.00'))
-        biennial_price = package.apply_markup(getattr(package, 'biennial_price', None)) or (annual_price * Decimal('1.80'))
-        triennial_price = package.apply_markup(getattr(package, 'triennial_price', None)) or (annual_price * Decimal('2.50'))
+        biennial_price = package.sell_biennial_price or (annual_price * Decimal('1.80'))
+        triennial_price = package.sell_triennial_price or (annual_price * Decimal('2.50'))
 
     # Determine domain registration fee if option is register or transfer
     domain_price = Decimal('0.00')
@@ -740,10 +740,10 @@ def cart_checkout_view(request):
             hosting_price = package.sell_semi_annual_price
             cycle_label = 'Semi-Annual (6 Months)'
         elif billing_cycle == 'biennial':
-            hosting_price = package.apply_markup(getattr(package, 'biennial_price', None)) or (a_price * Decimal('1.80'))
+            hosting_price = package.sell_biennial_price or (a_price * Decimal('1.80'))
             cycle_label = 'Biennially (2 Years)'
         elif billing_cycle == 'triennial':
-            hosting_price = package.apply_markup(getattr(package, 'triennial_price', None)) or (a_price * Decimal('2.50'))
+            hosting_price = package.sell_triennial_price or (a_price * Decimal('2.50'))
             cycle_label = 'Triennially (3 Years)'
         else:
             billing_cycle = 'annual'
@@ -1068,9 +1068,9 @@ def cart_complete_order_view(request):
             elif billing_cycle == 'semi_annual' and package.sell_semi_annual_price:
                 hosting_amount = package.sell_semi_annual_price
             elif billing_cycle == 'biennial':
-                hosting_amount = package.apply_markup(getattr(package, 'biennial_price', None)) or (a_price * Decimal('1.80'))
+                hosting_amount = package.sell_biennial_price or (a_price * Decimal('1.80'))
             elif billing_cycle == 'triennial':
-                hosting_amount = package.apply_markup(getattr(package, 'triennial_price', None)) or (a_price * Decimal('2.50'))
+                hosting_amount = package.sell_triennial_price or (a_price * Decimal('2.50'))
             else:
                 billing_cycle = 'annual'
                 hosting_amount = a_price

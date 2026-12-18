@@ -231,6 +231,8 @@ class HostingPackage(models.Model):
     quarterly_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     semi_annual_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     annual_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    biennial_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
+    triennial_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     regular_price = models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True, help_text='Strikethrough old regular price, e.g. 3099.00')
     markup_percent = models.DecimalField(
         max_digits=6, decimal_places=2, null=True, blank=True,
@@ -299,6 +301,14 @@ class HostingPackage(models.Model):
         return self.apply_markup(self.annual_price)
 
     @property
+    def sell_biennial_price(self) -> Decimal | None:
+        return self.apply_markup(self.biennial_price)
+
+    @property
+    def sell_triennial_price(self) -> Decimal | None:
+        return self.apply_markup(self.triennial_price)
+
+    @property
     def sell_regular_price(self) -> Decimal | None:
         return self.apply_markup(self.regular_price)
 
@@ -312,8 +322,8 @@ class HostingPackage(models.Model):
             'quarterly': self.quarterly_price or (m_base * 3),
             'semi_annual': self.semi_annual_price or (m_base * 6),
             'annual': a_base,
-            'biennial': a_base * 2,
-            'triennial': a_base * 3,
+            'biennial': self.biennial_price or (a_base * 2),
+            'triennial': self.triennial_price or (a_base * 3),
         }
         return self.apply_markup(base_map.get(cycle, m_base if m_base > 0 else a_base))
 

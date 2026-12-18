@@ -19,7 +19,6 @@ import uuid
 from datetime import datetime
 from decimal import Decimal
 
-from django.conf import settings as dj_settings
 from django.contrib import messages
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
@@ -31,8 +30,13 @@ from django.utils import timezone
 from django.utils.text import slugify
 
 from accounts.models import ClientProfile
-from billing.models import Gateway, Invoice, InvoiceItem, Transaction, Coupon, CouponUsage
-from tickets.models import Department, Ticket, TicketMessage, TicketAttachment
+from billing.models import (
+    Coupon,
+    Gateway,
+    Invoice,
+    InvoiceItem,
+    Transaction,
+)
 from core.models import SiteSetting
 from domains.drivers.factory import get_registrar_driver
 from domains.models import Domain, DomainRegistrar, RegistrarType, TLDPricing
@@ -48,6 +52,7 @@ from hosting.models import (
 )
 from hosting.services import ProvisioningService
 from hosting.tasks import provision_hosting_account
+from tickets.models import Department, Ticket, TicketMessage
 
 User = get_user_model()
 logger = logging.getLogger('admin_dashboard')
@@ -823,6 +828,7 @@ def admin_action_handler_view(request, action_type):
         total_created = 0
         total_updated = 0
         errors = []
+        bdt_rate = Decimal(str(getattr(SiteSetting.get_settings(), 'bdt_per_usd', '127.00') or '127.00'))
 
         for srv in servers:
             try:
@@ -869,9 +875,30 @@ def admin_action_handler_view(request, action_type):
                         existing.panel_package_name = panel_pkg_key
                         existing.disk_quota_mb = p.get('disk_quota_mb', existing.disk_quota_mb)
                         existing.bandwidth_mb = p.get('bandwidth_mb', existing.bandwidth_mb)
-                        if not is_products_reseller:
+                        if is_products_reseller:
+                            raw_pr = p.get('pricing')
+                            reg_pr = raw_pr.get('productregister', raw_pr) if isinstance(raw_pr, dict) else {}
+                            if isinstance(reg_pr, dict):
+                                if reg_pr.get('monthly') not in (None, '', '-1', '-1.00'):
+                                    existing.monthly_price = (Decimal(str(reg_pr['monthly'])) * bdt_rate).quantize(Decimal('0.01'))
+                                if reg_pr.get('quarterly') not in (None, '', '-1', '-1.00'):
+                                    existing.quarterly_price = (Decimal(str(reg_pr['quarterly'])) * bdt_rate).quantize(Decimal('0.01'))
+                                if reg_pr.get('semiannually') not in (None, '', '-1', '-1.00'):
+                                    existing.semi_annual_price = (Decimal(str(reg_pr['semiannually'])) * bdt_rate).quantize(Decimal('0.01'))
+                                if reg_pr.get('annually') not in (None, '', '-1', '-1.00'):
+                                    existing.annual_price = (Decimal(str(reg_pr['annually'])) * bdt_rate).quantize(Decimal('0.01'))
+                                if reg_pr.get('biennially') not in (None, '', '-1', '-1.00'):
+                                    existing.biennial_price = (Decimal(str(reg_pr['biennially'])) * bdt_rate).quantize(Decimal('0.01'))
+                                if reg_pr.get('triennially') not in (None, '', '-1', '-1.00'):
+                                    existing.triennial_price = (Decimal(str(reg_pr['triennially'])) * bdt_rate).quantize(Decimal('0.01'))
+                            existing.save(update_fields=[
+                                'panel_package_name', 'disk_quota_mb', 'bandwidth_mb',
+                                'monthly_price', 'quarterly_price', 'semi_annual_price',
+                                'annual_price', 'biennial_price', 'triennial_price', 'updated_at',
+                            ])
+                        else:
                             existing.is_active = True
-                        existing.save(update_fields=['panel_package_name', 'disk_quota_mb', 'bandwidth_mb', 'is_active', 'updated_at'])
+                            existing.save(update_fields=['panel_package_name', 'disk_quota_mb', 'bandwidth_mb', 'is_active', 'updated_at'])
                         total_updated += 1
                     else:
                         candidate_name = base_title
@@ -920,12 +947,17 @@ def admin_action_handler_view(request, action_type):
                             if c: matched_cats.append(c)
                             target_pages = ['vps']
 
+                        raw_pr = p.get('pricing') if is_products_reseller else None
+                        reg_pr = raw_pr.get('productregister', raw_pr) if isinstance(raw_pr, dict) else {}
+                        m_pr = (Decimal(str(reg_pr['monthly'])) * bdt_rate).quantize(Decimal('0.01')) if is_products_reseller and isinstance(reg_pr, dict) and reg_pr.get('monthly') not in (None, '', '-1', '-1.00') else (Decimal('0.00') if is_products_reseller else Decimal('500.00'))
+                        a_pr = (Decimal(str(reg_pr['annually'])) * bdt_rate).quantize(Decimal('0.01')) if is_products_reseller and isinstance(reg_pr, dict) and reg_pr.get('annually') not in (None, '', '-1', '-1.00') else (Decimal('0.00') if is_products_reseller else Decimal('5000.00'))
+
                         new_pkg = HostingPackage.objects.create(
                             name=candidate_name,
                             server=srv,
                             panel_package_name=panel_pkg_key,
-                            monthly_price=Decimal('0.00') if is_products_reseller else Decimal('500.00'),
-                            annual_price=Decimal('0.00') if is_products_reseller else Decimal('5000.00'),
+                            monthly_price=m_pr,
+                            annual_price=a_pr,
                             disk_quota_mb=p.get('disk_quota_mb', 0 if is_products_reseller else 5120),
                             bandwidth_mb=p.get('bandwidth_mb', 0 if is_products_reseller else 51200),
                             is_featured=False,
@@ -960,7 +992,7 @@ def admin_action_handler_view(request, action_type):
         raw_pct = request.POST.get('package_markup_percent', '0').strip()
         try:
             pct = Decimal(raw_pct or '0.00')
-            if pct < Decimal('-100') or pct > Decimal('1000'):
+            if pct < Decimal(-100) or pct > Decimal(1000):
                 raise ValueError("Markup percentage must be between -100 and 1000.")
             setting = SiteSetting.get_settings()
             if hasattr(setting, 'save'):
@@ -1511,6 +1543,7 @@ def admin_action_handler_view(request, action_type):
         total_created = 0
         total_updated = 0
         errors = []
+        bdt_rate = Decimal(str(getattr(SiteSetting.get_settings(), 'bdt_per_usd', '127.00') or '127.00'))
 
         for srv in servers:
             try:
@@ -2204,8 +2237,7 @@ def admin_action_handler_view(request, action_type):
                         f.seek(0)
                         file_path = os.path.join(d, filename)
                         with open(file_path, 'wb+') as dest:
-                            for chunk in f.chunks():
-                                dest.write(chunk)
+                            dest.writelines(f.chunks())
                     except Exception as fe:
                         logger.warning("Could not write QR image to %s: %s", d, fe)
                 # Also save default bangla_qr.png
@@ -2214,8 +2246,7 @@ def admin_action_handler_view(request, action_type):
                         f.seek(0)
                         file_path = os.path.join(d, f"bangla_qr{ext}")
                         with open(file_path, 'wb+') as dest:
-                            for chunk in f.chunks():
-                                dest.write(chunk)
+                            dest.writelines(f.chunks())
                     except Exception as fe:
                         logger.warning("Could not write default QR image to %s: %s", d, fe)
                 site.bangla_qr_image_url = f"/static/img/{filename}"
@@ -2368,8 +2399,9 @@ def admin_action_handler_view(request, action_type):
 
     # ── 10. DAILY AUTOMATION MANUAL TRIGGER ──────────────────────────────────
     elif action_type == 'run_daily_automation':
-        from django.core.management import call_command
         import io
+
+        from django.core.management import call_command
         out = io.StringIO()
         call_command('run_daily_automation', stdout=out)
         res = out.getvalue()
