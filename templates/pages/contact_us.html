@@ -1,116 +1,192 @@
 {% extends 'base.html' %}
 {% load i18n_tags %}
+{% load static %}
 
-{% block title %}{{ page_title }} | {{ COMPANY_NAME }}{% endblock %}
+{% block title %}{{ page_title|default:"Contact Support" }} | {{ COMPANY_NAME }}{% endblock %}
 
 {% block content %}
-<div class="bg-[#EDF4FF] py-12 sm:py-20">
- <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+<style>
+    .vh-contact-hero {
+        position: relative;
+        overflow: hidden;
+        min-height: 360px;
+        display: flex;
+        align-items: center;
+        padding: 44px 0 52px;
+        border-bottom: 1px solid #e2e8f0;
+        background-color: #EDF4FF;
+        background-image:
+            linear-gradient(180deg, rgba(237,244,255,0.92) 0%, rgba(248,250,252,0.84) 100%),
+            url('{% static "images/velohoster-page-banner.jpg" %}');
+        background-position: center center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    @media (min-width: 640px) {
+        .vh-contact-hero {
+            min-height: 410px;
+            padding: 56px 0 64px;
+            background-image:
+                linear-gradient(180deg, rgba(237,244,255,0.75) 0%, rgba(237,244,255,0) 14%, rgba(248,250,252,0) 86%, rgba(248,250,252,0.82) 100%),
+                linear-gradient(90deg, rgba(237,244,255,0.96) 0%, rgba(248,250,252,0.88) 54%, rgba(248,250,252,0.20) 84%, rgba(248,250,252,0.02) 100%),
+                url('{% static "images/velohoster-page-banner.jpg" %}');
+            background-position: right center;
+        }
+    }
+    @media (min-width: 1024px) {
+        .vh-contact-hero {
+            min-height: 450px;
+            padding: 68px 0 76px;
+            background-image:
+                linear-gradient(180deg, rgba(237,244,255,0.78) 0%, rgba(237,244,255,0) 16%, rgba(248,250,252,0) 84%, rgba(248,250,252,0.85) 100%),
+                linear-gradient(90deg, rgba(237,244,255,0.97) 0%, rgba(248,250,252,0.88) 45%, rgba(248,250,252,0.12) 74%, rgba(248,250,252,0.0) 100%),
+                url('{% static "images/velohoster-page-banner.jpg" %}');
+            background-position: right center;
+        }
+    }
+    .vh-contact-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 20px; }
+    @media (min-width: 768px) { .vh-contact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .vh-channel-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; box-shadow: 0 2px 10px rgba(15,23,42,0.04); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .vh-channel-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15,23,42,0.08); border-color: #93c5fd; }
+</style>
 
- <!-- Header -->
- <div class="text-center max-w-2xl mx-auto space-y-3">
- <span class="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200">
- Support and sales
- </span>
- <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight">
- {% t "Contact" "যোগাযোগ করুন" %} <span class="text-brand-700">{{ COMPANY_NAME }}</span>
- </h1>
- <p class="text-slate-600 text-sm leading-relaxed">
- Have questions about server plans, migration assistance, or billing? Reach out through any of our channels below.
- </p>
- </div>
+<!-- Section 1: Hero -->
+<section class="vh-contact-hero">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-4">
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-50 text-emerald-700 border border-emerald-200 inline-block">
+                    <i class="fa-solid fa-headset mr-1"></i> Support &amp; Sales
+                </span>
+                <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+                    {% t "Contact" "যোগাযোগ করুন" %} <span class="text-brand-700">{{ COMPANY_NAME }}</span>
+                </h1>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    Have questions about server plans, VPS/RDP configuration, migration assistance, or billing? Reach out through any channel below.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
 
- <!-- Contact Channels Grid -->
- <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
- 
- <!-- WhatsApp Chat Card -->
- <a href="https://wa.me/{{ WHATSAPP_NUMBER }}?text=Hello%20{{ COMPANY_NAME }}%20Support,%20I%20have%20an%20inquiry." 
- target="_blank" 
- class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs hover:border-emerald-300 hover:shadow-lg transition group flex flex-col justify-between">
- <div class="space-y-4">
- <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl group-hover:scale-110 transition">
- <i class="fa-brands fa-whatsapp"></i>
- </div>
- <div>
- <h3 class="font-bold text-slate-900 text-base">WhatsApp</h3>
- <p class="text-xs text-slate-500 mt-1">Send the team a message on WhatsApp.</p>
- </div>
- </div>
- <div class="pt-6 border-t border-slate-100 mt-6 flex items-center justify-between text-xs font-bold text-emerald-600">
- <span>Chat Now on WhatsApp</span>
- <i class="fa-solid fa-arrow-right transform group-hover:translate-x-1 transition"></i>
- </div>
- </a>
+<!-- Section 2: Contact Channels (Pure White) -->
+<section style="background: #FFFFFF; padding: 64px 0; border-bottom: 1px solid #e2e8f0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="vh-contact-grid">
+            <!-- WhatsApp Chat Card -->
+            <a href="https://wa.me/{{ WHATSAPP_NUMBER }}?text=Hello%20{{ COMPANY_NAME }}%20Support,%20I%20have%20an%20inquiry."
+               target="_blank" rel="noopener" class="vh-channel-card">
+                <div class="space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl">
+                        <i class="fa-brands fa-whatsapp"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-slate-900 text-base">WhatsApp Live Chat</h3>
+                        <p class="text-xs text-slate-500 mt-1">Instant pre-sales advice and fast technical support on WhatsApp.</p>
+                    </div>
+                </div>
+                <div class="pt-5 border-t border-slate-100 mt-5 flex items-center justify-between text-xs font-extrabold text-emerald-600">
+                    <span>Chat Now on WhatsApp</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </a>
 
- <!-- Official Email Card -->
- <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs hover:border-brand-300 hover:shadow-lg transition group flex flex-col justify-between">
- <div class="space-y-4">
- <div class="w-12 h-12 rounded-2xl bg-brand-100 text-brand-600 flex items-center justify-center text-2xl group-hover:scale-110 transition">
- <i class="fa-solid fa-envelope"></i>
- </div>
- <div>
- <h3 class="font-bold text-slate-900 text-base">Email Helpdesk</h3>
- <p class="text-xs text-slate-500 mt-1">For sales inquiries, custom server quotes, and formal support tickets.</p>
- </div>
- </div>
- <div class="pt-6 border-t border-slate-100 mt-6 flex items-center justify-between text-xs font-bold text-brand-600">
- <a href="mailto:{{ SUPPORT_EMAIL }}" class="hover:underline">{{ SUPPORT_EMAIL }}</a>
- <i class="fa-solid fa-arrow-right"></i>
- </div>
- </div>
+            <!-- Official Email Card -->
+            <div class="vh-channel-card">
+                <div class="space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-slate-900 text-base">Email Helpdesk</h3>
+                        <p class="text-xs text-slate-500 mt-1">For sales inquiries, custom server quotes, and formal support tickets.</p>
+                    </div>
+                </div>
+                <div class="pt-5 border-t border-slate-100 mt-5 flex items-center justify-between text-xs font-extrabold text-blue-600">
+                    <a href="mailto:{{ SUPPORT_EMAIL }}" class="hover:underline">{{ SUPPORT_EMAIL }}</a>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </div>
+            </div>
 
- <!-- Phone / Office Card -->
- <div class="bg-white p-6 rounded-3xl border border-slate-200 shadow-xs hover:border-indigo-300 hover:shadow-lg transition group flex flex-col justify-between">
- <div class="space-y-4">
- <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl group-hover:scale-110 transition">
- <i class="fa-solid fa-phone"></i>
- </div>
- <div>
- <h3 class="font-bold text-slate-900 text-base">Hotline & Office</h3>
- <p class="text-xs text-slate-500 mt-1">{{ OFFICE_ADDRESS }}</p>
- </div>
- </div>
- <div class="pt-6 border-t border-slate-100 mt-6 flex items-center justify-between text-xs font-bold text-indigo-600">
- <span>{{ SUPPORT_PHONE }}</span>
- <i class="fa-solid fa-headset"></i>
- </div>
- </div>
+            <!-- Phone / Office Card -->
+            <div class="vh-channel-card">
+                <div class="space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-extrabold text-slate-900 text-base">Hotline &amp; Office</h3>
+                        <p class="text-xs text-slate-500 mt-1">{{ OFFICE_ADDRESS }}</p>
+                    </div>
+                </div>
+                <div class="pt-5 border-t border-slate-100 mt-5 flex items-center justify-between text-xs font-extrabold text-indigo-600">
+                    <span>{{ SUPPORT_PHONE }}</span>
+                    <i class="fa-solid fa-headset"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
- </div>
+<!-- Section 3: Direct Message Form (Cool Slate) -->
+<section style="background: #F1F5F9; padding: 64px 0; border-bottom: 1px solid #e2e8f0;">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-white p-8 sm:p-10 rounded-2xl border border-slate-200 shadow-sm">
+            <h2 class="text-xl sm:text-2xl font-black text-slate-900 mb-2">Send Us a Direct Message</h2>
+            <p class="text-xs text-slate-500 mb-6">Send a message to our support team. We will reply to the email address you provide.</p>
 
- <!-- Contact Form Box -->
- <div class="bg-white p-8 sm:p-12 rounded-3xl border border-slate-200 shadow-sm max-w-3xl mx-auto">
- <h2 class="text-xl sm:text-2xl font-black text-slate-900 mb-2">Send Us a Direct Message</h2>
- <p class="text-xs text-slate-500 mb-6">Send a message to the support email listed above. We will reply to the address you provide.</p>
+            <form method="POST" action="{% url 'contact_us' %}" class="space-y-4">
+                {% csrf_token %}
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Your Full Name <span class="text-rose-500">*</span></label>
+                        <input type="text" name="name" required placeholder="John Doe" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Email Address <span class="text-rose-500">*</span></label>
+                        <input type="email" name="email" required placeholder="john@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Subject</label>
+                    <input type="text" name="subject" placeholder="Hosting Migration, Billing or Pre-Sales Query" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Your Message <span class="text-rose-500">*</span></label>
+                    <textarea name="message" rows="4" required placeholder="Tell us how we can assist you..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-blue-500 focus:outline-none leading-relaxed"></textarea>
+                </div>
+                <div class="pt-2">
+                    <button type="submit" style="background: #0055FF; color: #ffffff; padding: 12px 26px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; border: none;">
+                        <i class="fa-solid fa-paper-plane mr-2"></i> Submit Inquiry
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
 
- <form method="POST" action="{% url 'contact_us' %}" class="space-y-4">
- {% csrf_token %}
- <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
- <div>
- <label class="block text-xs font-bold text-slate-700 mb-1">Your Full Name <span class="text-rose-500">*</span></label>
- <input type="text" name="name" required placeholder="John Doe" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none">
- </div>
- <div>
- <label class="block text-xs font-bold text-slate-700 mb-1">Email Address <span class="text-rose-500">*</span></label>
- <input type="email" name="email" required placeholder="john@example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none">
- </div>
- </div>
- <div>
- <label class="block text-xs font-bold text-slate-700 mb-1">Subject</label>
- <input type="text" name="subject" placeholder="Hosting Migration, Billing or Pre-Sales Query" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none">
- </div>
- <div>
- <label class="block text-xs font-bold text-slate-700 mb-1">Your Message <span class="text-rose-500">*</span></label>
- <textarea name="message" rows="4" required placeholder="Tell us how we can assist you..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-500 focus:outline-none leading-relaxed"></textarea>
- </div>
- <div class="pt-2">
- <button type="submit" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-md shadow-brand-500/25 transition cursor-pointer">
- <i class="fa-solid fa-paper-plane mr-2"></i> Submit Inquiry
- </button>
- </div>
- </form>
- </div>
-
- </div>
-</div>
+<!-- Section 4: Dark Navy CTA Banner -->
+<section style="background: #0B192C; padding: 64px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="max-w-2xl mx-auto space-y-4">
+            <span style="display: inline-block; background: #FACC15; color: #0B192C; font-size: 10px; font-weight: 900; letter-spacing: 0.08em; padding: 4px 12px; border-radius: 6px; text-transform: uppercase;">
+                [ READY TO LAUNCH ]
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
+                Launch Your Website on <span style="border-bottom: 3px solid #FACC15; padding-bottom: 2px;">VeloHoster Today</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto">
+                Create your account in seconds or talk directly to our support team on WhatsApp if you need advice.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <a href="{% url 'register' %}" style="background: #0055FF; color: #ffffff; padding: 12px 22px; border-radius: 10px; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+                    <i class="fa-solid fa-user-plus"></i> Create Free Account
+                </a>
+                <a href="https://wa.me/{{ WHATSAPP_NUMBER|default:'8801700000000' }}" target="_blank" rel="noopener" style="background: #ffffff; color: #0B192C; padding: 12px 22px; border-radius: 10px; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+                    <i class="fa-brands fa-whatsapp text-emerald-600"></i> Talk to Us on WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

@@ -5,7 +5,7 @@
 {% block title %}{{ page_title }} | {{ COMPANY_NAME }}{% endblock %}
 
 {% block content %}
-<!-- Section 1: Hero (Responsive Across Mobile, Tablet & Desktop) -->
+<!-- Section 1: Hero (Full-Section Background Image, Responsive Across All Devices) -->
 <style>
     .vps-hero {
         position: relative;
@@ -17,9 +17,8 @@
         border-bottom: 1px solid #e2e8f0;
         background-color: #EDF4FF;
         background-image:
-            linear-gradient(180deg, rgba(237,244,255,0.65) 0%, rgba(237,244,255,0) 14%, rgba(248,250,252,0) 86%, rgba(248,250,252,0.75) 100%),
             linear-gradient(180deg, rgba(237,244,255,0.92) 0%, rgba(248,250,252,0.84) 100%),
-            url('{% static "images/velohoster-banner.jpg" %}');
+            url('{% static "images/velohoster-page-banner.jpg" %}');
         background-position: center center;
         background-size: cover;
         background-repeat: no-repeat;
@@ -29,10 +28,11 @@
             min-height: 450px;
             padding: 60px 0 68px;
             background-image:
-                linear-gradient(180deg, rgba(237,244,255,0.65) 0%, rgba(237,244,255,0) 14%, rgba(248,250,252,0) 86%, rgba(248,250,252,0.75) 100%),
-                linear-gradient(90deg, rgba(237,244,255,0.96) 0%, rgba(248,250,252,0.88) 54%, rgba(248,250,252,0.22) 84%, rgba(248,250,252,0.04) 100%),
-                url('{% static "images/velohoster-banner.jpg" %}');
-            background-position: 78% center;
+                linear-gradient(180deg, rgba(237,244,255,0.75) 0%, rgba(237,244,255,0) 14%, rgba(248,250,252,0) 86%, rgba(248,250,252,0.82) 100%),
+                linear-gradient(90deg, rgba(237,244,255,0.96) 0%, rgba(248,250,252,0.88) 54%, rgba(248,250,252,0.20) 84%, rgba(248,250,252,0.02) 100%),
+                url('{% static "images/velohoster-page-banner.jpg" %}');
+            background-position: right center;
+            background-size: cover;
         }
     }
     @media (min-width: 1024px) {
@@ -40,10 +40,11 @@
             min-height: 520px;
             padding: 80px 0 88px;
             background-image:
-                linear-gradient(180deg, rgba(237,244,255,0.70) 0%, rgba(237,244,255,0) 15%, rgba(248,250,252,0) 85%, rgba(248,250,252,0.78) 100%),
-                linear-gradient(90deg, rgba(237,244,255,0.97) 0%, rgba(248,250,252,0.88) 45%, rgba(248,250,252,0.14) 74%, rgba(248,250,252,0.0) 100%),
-                url('{% static "images/velohoster-banner.jpg" %}');
+                linear-gradient(180deg, rgba(237,244,255,0.78) 0%, rgba(237,244,255,0) 16%, rgba(248,250,252,0) 84%, rgba(248,250,252,0.85) 100%),
+                linear-gradient(90deg, rgba(237,244,255,0.97) 0%, rgba(248,250,252,0.88) 45%, rgba(248,250,252,0.12) 74%, rgba(248,250,252,0.0) 100%),
+                url('{% static "images/velohoster-page-banner.jpg" %}');
             background-position: right center;
+            background-size: cover;
         }
     }
 </style>

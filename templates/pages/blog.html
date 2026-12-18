@@ -1,34 +1,157 @@
 {% extends 'base.html' %}
 {% load i18n_tags %}
+{% load static %}
 
-{% block title %}{{ page_title }} | {{ COMPANY_NAME }}{% endblock %}
+{% block title %}{{ page_title|default:"Tech & Hosting Blog" }} | {{ COMPANY_NAME }}{% endblock %}
 
 {% block content %}
-<main class="bg-white">
-    <section class="border-b-2 border-[#0B192C] bg-[#EDF4FF] py-16 sm:py-24">
-        <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <p class="mb-4 text-sm font-semibold text-brand-700">Resources</p>
-            <h1 class="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-slate-900 sm:text-5xl">{% t "Guidance for choosing and managing your services." "আপনার হোস্টিং ও ডোমেইন সার্ভিস বেছে নেওয়া এবং পরিচালনার গাইডলাইন।" %}</h1>
-            <p class="mt-6 max-w-2xl text-base leading-7 text-slate-600">Browse hosting locations, compare current plan details, or start a domain transfer. Product availability and included features are shown on each service page.</p>
+<style>
+    .vh-blog-hero {
+        position: relative;
+        overflow: hidden;
+        min-height: 380px;
+        display: flex;
+        align-items: center;
+        padding: 44px 0 52px;
+        border-bottom: 1px solid #e2e8f0;
+        background-color: #EDF4FF;
+        background-image:
+            linear-gradient(180deg, rgba(237,244,255,0.92) 0%, rgba(248,250,252,0.84) 100%),
+            url('{% static "images/velohoster-page-banner.jpg" %}');
+        background-position: center center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    @media (min-width: 640px) {
+        .vh-blog-hero {
+            min-height: 440px;
+            padding: 60px 0 68px;
+            background-image:
+                linear-gradient(180deg, rgba(237,244,255,0.75) 0%, rgba(237,244,255,0) 14%, rgba(248,250,252,0) 86%, rgba(248,250,252,0.82) 100%),
+                linear-gradient(90deg, rgba(237,244,255,0.96) 0%, rgba(248,250,252,0.88) 54%, rgba(248,250,252,0.20) 84%, rgba(248,250,252,0.02) 100%),
+                url('{% static "images/velohoster-page-banner.jpg" %}');
+            background-position: right center;
+        }
+    }
+    @media (min-width: 1024px) {
+        .vh-blog-hero {
+            min-height: 480px;
+            padding: 72px 0 80px;
+            background-image:
+                linear-gradient(180deg, rgba(237,244,255,0.78) 0%, rgba(237,244,255,0) 16%, rgba(248,250,252,0) 84%, rgba(248,250,252,0.85) 100%),
+                linear-gradient(90deg, rgba(237,244,255,0.97) 0%, rgba(248,250,252,0.88) 45%, rgba(248,250,252,0.12) 74%, rgba(248,250,252,0.0) 100%),
+                url('{% static "images/velohoster-page-banner.jpg" %}');
+            background-position: right center;
+        }
+    }
+    .vh-blog-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 20px; }
+    @media (min-width: 768px) { .vh-blog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .vh-blog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .vh-article-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; text-decoration: none; box-shadow: 0 2px 10px rgba(15,23,42,0.04); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .vh-article-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15,23,42,0.08); border-color: #93c5fd; }
+</style>
+
+<!-- Section 1: Hero -->
+<section class="vh-blog-hero">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-4">
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200 inline-block">
+                    <i class="fa-solid fa-newspaper mr-1"></i> Tech &amp; Hosting Guides
+                </span>
+                <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+                    <span class="text-brand-700">{% t "Guidance for choosing and managing your services." "আপনার হোস্টিং ও ডোমেইন সার্ভিস বেছে নেওয়া এবং পরিচালনার গাইডলাইন।" %}</span>
+                </h1>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    Browse hosting locations, compare KVM VPS &amp; Windows RDP specs, or search for your perfect domain name.
+                </p>
+            </div>
         </div>
-    </section>
-    <section class="mx-auto grid max-w-5xl gap-8 px-4 py-14 sm:px-6 sm:py-20 md:grid-cols-2 lg:px-8">
-        <a href="{% url 'hosting_bdix' %}" class="border-t-2 border-brand-600 py-5 group">
-            <p class="text-sm font-medium text-slate-500">Hosting</p><h2 class="mt-2 text-xl font-semibold text-slate-900 group-hover:text-brand-700">Hosting in Bangladesh</h2>
-            <p class="mt-2 text-sm leading-6 text-slate-600">Review current plans and their specifications.</p><span class="mt-4 inline-block text-sm font-semibold text-brand-700">View plans →</span>
-        </a>
-        <a href="{% url 'hosting_singapore' %}" class="border-t-2 border-brand-600 py-5 group">
-            <p class="text-sm font-medium text-slate-500">Hosting</p><h2 class="mt-2 text-xl font-semibold text-slate-900 group-hover:text-brand-700">Hosting in Singapore</h2>
-            <p class="mt-2 text-sm leading-6 text-slate-600">Compare available packages and billing periods.</p><span class="mt-4 inline-block text-sm font-semibold text-brand-700">View plans →</span>
-        </a>
-        <a href="{% url 'domain_transfer' %}" class="border-t-2 border-brand-600 py-5 group">
-            <p class="text-sm font-medium text-slate-500">Domains</p><h2 class="mt-2 text-xl font-semibold text-slate-900 group-hover:text-brand-700">Transfer a domain</h2>
-            <p class="mt-2 text-sm leading-6 text-slate-600">Check transfer requirements and continue to the order flow.</p><span class="mt-4 inline-block text-sm font-semibold text-brand-700">Transfer domain →</span>
-        </a>
-        <a href="{% url 'contact_us' %}" class="border-t-2 border-brand-600 py-5 group">
-            <p class="text-sm font-medium text-slate-500">Support</p><h2 class="mt-2 text-xl font-semibold text-slate-900 group-hover:text-brand-700">Talk to the team</h2>
-            <p class="mt-2 text-sm leading-6 text-slate-600">Contact details and support options.</p><span class="mt-4 inline-block text-sm font-semibold text-brand-700">Contact us →</span>
-        </a>
-    </section>
-</main>
+    </div>
+</section>
+
+<!-- Section 2: Guides & Articles Grid (Pure White) -->
+<section style="background: #FFFFFF; padding: 68px 0; border-bottom: 1px solid #e2e8f0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Hosting &amp; Infrastructure Guides</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Practical resources to pick the right server, region, and domain setup.</p>
+        </div>
+        <div class="vh-blog-grid">
+            <a href="{% url 'hosting_bdix' %}" class="vh-article-card space-y-4">
+                <div class="space-y-2">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-extrabold uppercase">BDIX Hosting</span>
+                    <h3 class="text-base font-extrabold text-slate-900">Why Choose BDIX Hosting in Bangladesh?</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Learn how 1–10 Gbps local BDIX peering reduces latency to 1–5 ms for Bangladeshi visitors.</p>
+                </div>
+                <span class="text-xs font-extrabold text-blue-600">View BDIX plans &rarr;</span>
+            </a>
+            <a href="{% url 'hosting_vps_category' category_slug='bdix-nvme' %}" class="vh-article-card space-y-4">
+                <div class="space-y-2">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-blue-50 text-blue-700 text-[10px] font-extrabold uppercase">KVM VPS</span>
+                    <h3 class="text-base font-extrabold text-slate-900">Shared Hosting vs. NVMe KVM VPS</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Compare dedicated CPU/RAM isolation, root access, and scaling options for growing apps.</p>
+                </div>
+                <span class="text-xs font-extrabold text-blue-600">Compare VPS plans &rarr;</span>
+            </a>
+            <a href="{% url 'hosting_vps_category' category_slug='bdix-rdp' %}" class="vh-article-card space-y-4">
+                <div class="space-y-2">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-sky-50 text-sky-700 text-[10px] font-extrabold uppercase">Windows RDP</span>
+                    <h3 class="text-base font-extrabold text-slate-900">Getting Started with Windows RDP VPS</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Run 24/7 desktop workloads, trading tools, or remote offices on NVMe Windows Server 2022.</p>
+                </div>
+                <span class="text-xs font-extrabold text-blue-600">Explore RDP plans &rarr;</span>
+            </a>
+            <a href="{% url 'hosting_singapore' %}" class="vh-article-card space-y-4">
+                <div class="space-y-2">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-red-50 text-red-700 text-[10px] font-extrabold uppercase">Singapore</span>
+                    <h3 class="text-base font-extrabold text-slate-900">Hosting in Singapore for Global Reach</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Low-latency Asia-Pacific routing with LiteSpeed Enterprise and Free AutoSSL.</p>
+                </div>
+                <span class="text-xs font-extrabold text-blue-600">View Singapore plans &rarr;</span>
+            </a>
+            <a href="{% url 'domain_register' %}" class="vh-article-card space-y-4">
+                <div class="space-y-2">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 text-[10px] font-extrabold uppercase">Domains</span>
+                    <h3 class="text-base font-extrabold text-slate-900">Choosing the Right Domain Name</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Search .com, .net, .org, .xyz, and .bd extensions with instant registration and DNS management.</p>
+                </div>
+                <span class="text-xs font-extrabold text-blue-600">Search domains &rarr;</span>
+            </a>
+            <a href="{% url 'contact_us' %}" class="vh-article-card space-y-4">
+                <div class="space-y-2">
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 text-[10px] font-extrabold uppercase">Support</span>
+                    <h3 class="text-base font-extrabold text-slate-900">Free Website &amp; cPanel Migration</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Moving from another provider? Our team handles full cPanel, WordPress, and database transfers.</p>
+                </div>
+                <span class="text-xs font-extrabold text-blue-600">Talk to support &rarr;</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Section 3: Dark Navy CTA Banner -->
+<section style="background: #0B192C; padding: 68px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="max-w-2xl mx-auto space-y-4">
+            <span style="display: inline-block; background: #FACC15; color: #0B192C; font-size: 10px; font-weight: 900; letter-spacing: 0.08em; padding: 4px 12px; border-radius: 6px; text-transform: uppercase;">
+                [ READY TO LAUNCH ]
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
+                Launch Your Website on <span style="border-bottom: 3px solid #FACC15; padding-bottom: 2px;">VeloHoster Today</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto">
+                Create your account in seconds or talk directly to our support team on WhatsApp if you need advice.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <a href="{% url 'register' %}" style="background: #0055FF; color: #ffffff; padding: 12px 22px; border-radius: 10px; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+                    <i class="fa-solid fa-user-plus"></i> Create Free Account
+                </a>
+                <a href="https://wa.me/{{ WHATSAPP_NUMBER|default:'8801700000000' }}" target="_blank" rel="noopener" style="background: #ffffff; color: #0B192C; padding: 12px 22px; border-radius: 10px; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+                    <i class="fa-brands fa-whatsapp text-emerald-600"></i> Talk to Us on WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

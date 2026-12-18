@@ -128,6 +128,14 @@ class SiteSetting(models.Model):
     )
 
     # ── Bangla QR Payment Gateway Settings ──
+    enable_webkoders_pay = models.BooleanField(
+        default=True,
+        help_text='Enable WebKoders Pay on checkout and invoice payment pages.'
+    )
+    enable_direct_crypto = models.BooleanField(
+        default=True,
+        help_text='Enable Direct Crypto (USDT / Binance Pay) on checkout and invoice payment pages.'
+    )
     enable_bangla_qr = models.BooleanField(
         default=True,
         help_text='Enable Bangla QR (বাংলা কিউআর) on checkout and invoice payment pages.'
@@ -349,6 +357,9 @@ class SiteSetting(models.Model):
                 webkoders_api_key = ''
                 webkoders_api_secret = ''
                 webkoders_webhook_url = 'https://velohoster.com/payments/webhook/'
+                enable_webkoders_pay = True
+                enable_direct_crypto = True
+                enable_bangla_qr = True
                 bdt_per_usd = 127.00
                 package_markup_percent = 0.00
                 enable_google_login = True

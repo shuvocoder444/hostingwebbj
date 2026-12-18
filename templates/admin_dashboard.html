@@ -2336,7 +2336,11 @@
                                 <i class="fa-solid fa-bolt text-emerald-600"></i>
                                 <span class="text-xs font-bold text-slate-900">1. WebKoders Pay (অটোমেটেড গেটওয়ে: বিকাশ, নগদ, রকেট ও ভিসা/মাস্টারকার্ড)</span>
                             </div>
-                            <span class="text-[10px] text-emerald-700 font-mono font-bold bg-white px-2 py-0.5 rounded border border-emerald-200">payment.webkoders.com</span>
+                            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                <input type="checkbox" name="enable_webkoders_pay" value="1" class="sr-only peer" {% if site_settings.enable_webkoders_pay %}checked{% endif %}>
+                                <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                                <span class="ml-2.5 text-xs font-bold text-slate-700">Enable Gateway</span>
+                            </label>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <div>
@@ -2402,7 +2406,11 @@
                                 <i class="fa-solid fa-wallet text-emerald-600"></i>
                                 <span class="text-xs font-bold text-slate-900">2. Direct Crypto &amp; Binance Pay (Manual TxHash / Pay ID Verification)</span>
                             </div>
-                            <span class="text-[10px] text-emerald-700 font-bold bg-emerald-100 px-2 py-0.5 rounded-full">0% Fee</span>
+                            <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                                <input type="checkbox" name="enable_direct_crypto" value="1" class="sr-only peer" {% if site_settings.enable_direct_crypto %}checked{% endif %}>
+                                <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-amber-500"></div>
+                                <span class="ml-2.5 text-xs font-bold text-slate-700">Enable Gateway</span>
+                            </label>
                         </div>
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <div>

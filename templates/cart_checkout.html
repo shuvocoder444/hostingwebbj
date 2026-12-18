@@ -358,13 +358,14 @@
 
                         <!-- 3 Payment Gateways Grid -->
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                            {% if site_settings.enable_webkoders_pay %}
                             <!-- 1. WebKoders Pay (Instant bKash/Nagad/Rocket/Cards) -->
                             <div id="card-gateway-webkoders" onclick="selectPaymentGateway('webkoders')"
                                 class="relative p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50/80 shadow-xs cursor-pointer flex flex-col gap-2.5 transition-all duration-200 group ring-2 ring-emerald-500/20">
-                                <input type="radio" id="radio-gateway-webkoders" name="payment_gateway" value="webkoders" checked class="sr-only">
+                                <input type="radio" id="radio-gateway-webkoders" name="payment_gateway" value="webkoders" class="sr-only">
                                 <div class="flex items-center justify-between">
                                     <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white font-extrabold text-[10px] shadow-xs tracking-wider uppercase flex items-center gap-1">
-                                        <i class="fa-solid fa-bolt"></i> Instant Auto
+                                        <i class="fa-solid fa-bolt"></i> {% t "Instant Auto" "ইনস্ট্যান্ট অটো" %}
                                     </span>
                                     <span id="check-gateway-webkoders" class="w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px]">
                                         <i class="fa-solid fa-check"></i>
@@ -376,19 +377,21 @@
                                     </div>
                                     <div>
                                         <strong class="text-sm font-black text-slate-900 block">WebKoders Pay</strong>
-                                        <span class="text-xs text-emerald-800 font-bold">bKash, Nagad, Cards</span>
+                                        <span class="text-xs text-emerald-800 font-bold">{% t "bKash, Nagad, Cards" "বিকাশ, নগদ, কার্ড" %}</span>
                                     </div>
                                 </div>
-                                <p class="text-[11px] text-slate-600 leading-snug">বিকাশ, নগদ, রকেট ও ভিসা/মাস্টারকার্ড দিয়ে তাৎক্ষণিক অটো পেমেন্ট।</p>
+                                <p class="text-[11px] text-slate-600 leading-snug">{% t "Instant automated payment via bKash, Nagad, Rocket & Visa/MasterCard." "বিকাশ, নগদ, রকেট ও ভিসা/মাস্টারকার্ড দিয়ে তাৎক্ষণিক অটো পেমেন্ট।" %}</p>
                             </div>
+                            {% endif %}
 
+                            {% if site_settings.enable_bangla_qr %}
                             <!-- 2. Bangla QR (বাংলা কিউআর) -->
                             <div id="card-gateway-bangla_qr" onclick="selectPaymentGateway('bangla_qr')"
                                 class="relative p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-rose-400 hover:bg-rose-50/30 cursor-pointer flex flex-col gap-2.5 transition-all duration-200 group">
                                 <input type="radio" id="radio-gateway-bangla_qr" name="payment_gateway" value="bangla_qr" class="sr-only">
                                 <div class="flex items-center justify-between">
                                     <span class="px-2.5 py-0.5 rounded-full bg-rose-600 text-white font-extrabold text-[10px] shadow-xs tracking-wider uppercase flex items-center gap-1">
-                                        <i class="fa-solid fa-qrcode"></i> বাংলা কিউআর
+                                        <i class="fa-solid fa-qrcode"></i> {% t "Bangla QR" "বাংলা কিউআর" %}
                                     </span>
                                     <span id="check-gateway-bangla_qr" class="w-5 h-5 rounded-full bg-rose-600 text-white hidden items-center justify-center text-[10px]">
                                         <i class="fa-solid fa-check"></i>
@@ -399,20 +402,22 @@
                                         <i class="fa-solid fa-qrcode"></i>
                                     </div>
                                     <div>
-                                        <strong class="text-sm font-black text-slate-900 block">বাংলা কিউআর (QR)</strong>
-                                        <span class="text-xs text-rose-800 font-bold">ব্যাংক ও বিকাশ/নগদ স্ক্যান</span>
+                                        <strong class="text-sm font-black text-slate-900 block">{% t "Bangla QR (QR)" "বাংলা কিউআর (QR)" %}</strong>
+                                        <span class="text-xs text-rose-800 font-bold">{% t "Bank & bKash/Nagad Scan" "ব্যাংক ও বিকাশ/নগদ স্ক্যান" %}</span>
                                     </div>
                                 </div>
-                                <p class="text-[11px] text-slate-600 leading-snug">যেকোনো ব্যাংক অ্যাপ বা বিকাশ/নগদ এর বাংলা কিউআর স্ক্যান করে পে করুন।</p>
+                                <p class="text-[11px] text-slate-600 leading-snug">{% t "Scan Bangla QR from any Bank app or bKash/Nagad to pay easily." "যেকোনো ব্যাংক অ্যাপ বা বিকাশ/নগদ এর বাংলা কিউআর স্ক্যান করে পে করুন।" %}</p>
                             </div>
+                            {% endif %}
 
+                            {% if site_settings.enable_direct_crypto %}
                             <!-- 3. Direct Crypto & Binance Pay (0% Fee) -->
                             <div id="card-gateway-direct_crypto" onclick="selectPaymentGateway('direct_crypto')"
                                 class="relative p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-amber-400 hover:bg-amber-50/30 cursor-pointer flex flex-col gap-2.5 transition-all duration-200 group">
                                 <input type="radio" id="radio-gateway-direct_crypto" name="payment_gateway" value="direct_crypto" class="sr-only">
                                 <div class="flex items-center justify-between">
                                     <span class="px-2.5 py-0.5 rounded-full bg-amber-500 text-white font-extrabold text-[10px] shadow-xs tracking-wider uppercase flex items-center gap-1">
-                                        <i class="fa-solid fa-coins"></i> 0% Fee • USDT
+                                        <i class="fa-solid fa-coins"></i> {% t "0% Fee • USDT" "০% ফি • USDT" %}
                                     </span>
                                     <span id="check-gateway-direct_crypto" class="w-5 h-5 rounded-full bg-amber-500 text-white hidden items-center justify-center text-[10px]">
                                         <i class="fa-solid fa-check"></i>
@@ -427,9 +432,15 @@
                                         <span class="text-xs text-amber-800 font-bold">USDT / Binance Pay</span>
                                     </div>
                                 </div>
-                                <p class="text-[11px] text-slate-600 leading-snug">বাইনান্স পে অথবা ক্রিপ্টো ওয়ালেট দিয়ে সরাসরি USDT পাঠান।</p>
+                                <p class="text-[11px] text-slate-600 leading-snug">{% t "Send USDT directly via Binance Pay or your crypto wallet." "বাইনান্স পে অথবা ক্রিপ্টো ওয়ালেট দিয়ে সরাসরি USDT পাঠান।" %}</p>
                             </div>
+                            {% endif %}
                         </div>
+                        {% if not site_settings.enable_webkoders_pay and not site_settings.enable_bangla_qr and not site_settings.enable_direct_crypto %}
+                        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900">
+                            {% t "No payment gateways are currently enabled. Please contact support." "বর্তমানে কোনো পেমেন্ট গেটওয়ে চালু নেই। অনুগ্রহ করে সাপোর্টে যোগাযোগ করুন।" %}
+                        </div>
+                        {% endif %}
                     </div>
 
                     <!-- Payment Guidelines Box (Dynamic) -->
@@ -471,7 +482,7 @@
 
                     <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-500 leading-relaxed flex items-center gap-2">
                         <i class="fa-solid fa-shield-halved text-emerald-600 text-sm shrink-0"></i>
-                        <span>অর্ডার সাবমিট হলে আমাদের সিস্টেম ট্রানজেকশন ও Webhook IPN যাচাই করে স্বয়ংক্রিয়ভাবে cPanel হোস্টিং ও ডোমেইন প্রভিশন করবে।</span>
+                        <span>{% t "Once submitted, our system verifies the transaction / Webhook IPN and automatically provisions your hosting & domain." "অর্ডার সাবমিট হলে আমাদের সিস্টেম ট্রানজেকশন ও Webhook IPN যাচাই করে স্বয়ংক্রিয়ভাবে cPanel হোস্টিং ও ডোমেইন প্রভিশন করবে।" %}</span>
                     </div>
                 </div>
 
@@ -710,14 +721,14 @@ const GATEWAY_CONFIG = {
         cardClass: 'relative p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50/80 shadow-xs cursor-pointer flex flex-col gap-2.5 transition-all duration-200 group ring-2 ring-emerald-500/20',
         guideBoxClass: 'p-4 sm:p-5 bg-gradient-to-r from-emerald-50 via-teal-50 to-sky-50 border border-emerald-200 rounded-2xl text-xs text-emerald-950 leading-relaxed space-y-3 transition-all shadow-xs',
         guideTitleClass: 'font-bold flex items-center gap-2 text-emerald-900',
-        guideTitle: '<i class="fa-solid fa-bolt text-emerald-600 text-sm"></i> WebKoders Pay - তাৎক্ষণিক অটোমেটেড পেমেন্ট গেটওয়ে:',
+        guideTitle: '<i class="fa-solid fa-bolt text-emerald-600 text-sm"></i> {% t "WebKoders Pay - Instant Automated Payment Gateway:" "WebKoders Pay - তাৎক্ষণিক অটোমেটেড পেমেন্ট গেটওয়ে:" %}',
         guideDesc: `
             <div class="space-y-2">
-                <p class="leading-relaxed text-slate-800">অর্ডার সাবমিট করার সাথে সাথেই আপনি সরাসরি <strong>WebKoders পেমেন্ট গেটওয়েতে</strong> চলে যাবেন। সেখানে <strong>বিকাশ, নগদ, রকেট</strong> বা <strong>ভিসা/মাস্টারকার্ড</strong> দিয়ে সহজে পেমেন্ট সম্পন্ন করতে পারবেন। পেমেন্ট হওয়া মাত্রই আপনার সার্ভিস অটোমেটিক সক্রিয় হবে!</p>
+                <p class="leading-relaxed text-slate-800">{% t "Upon submitting your order, you will be redirected to the <strong>WebKoders Payment Gateway</strong> where you can pay easily via <strong>bKash, Nagad, Rocket</strong> or <strong>Visa/MasterCard</strong>. Your service activates automatically right after payment!" "অর্ডার সাবমিট করার সাথে সাথেই আপনি সরাসরি <strong>WebKoders পেমেন্ট গেটওয়েতে</strong> চলে যাবেন। সেখানে <strong>বিকাশ, নগদ, রকেট</strong> বা <strong>ভিসা/মাস্টারকার্ড</strong> দিয়ে সহজে পেমেন্ট সম্পন্ন করতে পারবেন। পেমেন্ট হওয়া মাত্রই আপনার সার্ভিস অটোমেটিক সক্রিয় হবে!" %}</p>
                 <div class="flex flex-wrap items-center gap-2 pt-1 font-bold text-[11px] text-emerald-800">
                     <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 shadow-2xs"><i class="fa-solid fa-circle-check text-emerald-600"></i> Instant bKash / Nagad / Rocket</span>
                     <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 shadow-2xs"><i class="fa-solid fa-credit-card text-sky-600"></i> Visa / MasterCard</span>
-                    <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 shadow-2xs"><i class="fa-solid fa-bolt text-amber-500"></i> স্বয়ংক্রিয় ইনস্ট্যান্ট অ্যাক্টিভেশন</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white border border-emerald-200 shadow-2xs"><i class="fa-solid fa-bolt text-amber-500"></i> {% t "Instant Auto Activation" "স্বয়ংক্রিয় ইনস্ট্যান্ট অ্যাক্টিভেশন" %}</span>
                 </div>
             </div>
         `,
@@ -732,34 +743,34 @@ const GATEWAY_CONFIG = {
         cardClass: 'relative p-4 rounded-2xl border-2 border-rose-500 bg-rose-50/80 shadow-xs cursor-pointer flex flex-col gap-2.5 transition-all duration-200 group ring-2 ring-rose-500/20',
         guideBoxClass: 'p-4 sm:p-5 bg-gradient-to-br from-rose-50 via-pink-50/40 to-red-50 border border-rose-200 rounded-2xl text-xs text-rose-950 leading-relaxed space-y-4 transition-all shadow-xs',
         guideTitleClass: 'font-bold flex items-center gap-2 text-rose-900',
-        guideTitle: '<i class="fa-solid fa-qrcode text-rose-600 text-sm"></i> বাংলা কিউআর (Bangla QR) পেমেন্ট স্ক্যানার:',
+        guideTitle: '<i class="fa-solid fa-qrcode text-rose-600 text-sm"></i> {% t "Bangla QR Payment Scanner:" "বাংলা কিউআর (Bangla QR) পেমেন্ট স্ক্যানার:" %}',
         guideDesc: `
             <div class="space-y-3">
-                <div class="p-4 bg-white rounded-2xl border border-rose-200/80 shadow-xs flex flex-col sm:flex-row items-center gap-4">
-                    <div class="relative p-2 bg-slate-50 rounded-xl border border-slate-200 shrink-0 text-center group">
-                        ${BANGLA_QR_IMG ? `<img src="${BANGLA_QR_IMG}" alt="Bangla QR" class="w-36 h-36 sm:w-40 sm:h-40 rounded-lg object-contain mx-auto bg-white p-1">` : `<div class="w-36 h-36 flex flex-col items-center justify-center bg-rose-50 rounded-lg text-rose-400 border border-rose-200"><i class="fa-solid fa-qrcode text-5xl mb-1"></i><span class="text-[10px] font-bold">Bangla QR</span></div>`}
-                        <div class="mt-1 flex items-center justify-center gap-1 text-[10px] font-bold text-rose-700">
-                            <i class="fa-solid fa-qrcode"></i> Scan with Bank / MFS App
+                <div class="p-4 sm:p-5 bg-white rounded-2xl border border-rose-200/80 shadow-xs flex flex-col md:flex-row items-center gap-6">
+                    <div class="relative p-3 bg-white rounded-2xl border-2 border-rose-200 shrink-0 text-center shadow-sm">
+                        ${BANGLA_QR_IMG ? `<img src="${BANGLA_QR_IMG}" alt="Bangla QR" style="width: 240px; height: 240px; max-width: 100%; image-rendering: crisp-edges;" class="rounded-xl object-contain mx-auto bg-white">` : `<div class="w-56 h-56 flex flex-col items-center justify-center bg-rose-50 rounded-xl text-rose-400 border border-rose-200"><i class="fa-solid fa-qrcode text-6xl mb-2"></i><span class="text-xs font-bold">Bangla QR</span></div>`}
+                        <div class="mt-2 flex items-center justify-center gap-1.5 text-[11px] font-extrabold text-rose-700">
+                            <i class="fa-solid fa-qrcode"></i> {% t "Scan with Bank / MFS App" "ব্যাংক / বিকাশ / নগদ অ্যাপ দিয়ে স্ক্যান করুন" %}
                         </div>
                     </div>
-                    <div class="space-y-2 flex-1 text-left min-w-0 w-full">
+                    <div class="space-y-3 flex-1 text-left min-w-0 w-full">
                         <div class="flex items-center justify-between gap-2 flex-wrap">
-                            <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold uppercase border bg-rose-100 text-rose-800 border-rose-200">বাংলা কিউআর (Bangla QR)</span>
-                            <span class="text-xs font-extrabold text-rose-700">মোট প্রদেয়: <strong>৳{{ total }} BDT</strong>{% if IS_USD %} <span class="text-[11px] text-slate-500 font-semibold">(${{ total_usd }} USD)</span>{% endif %}</span>
+                            <span class="px-2.5 py-1 rounded-md text-[11px] font-extrabold uppercase border bg-rose-100 text-rose-800 border-rose-200">{% t "Bangla QR" "বাংলা কিউআর (Bangla QR)" %}</span>
+                            <span class="text-sm font-extrabold text-rose-700">{% t "Payable:" "মোট প্রদেয়:" %} <strong>৳{{ total }} BDT</strong>{% if IS_USD %} <span class="text-xs text-slate-500 font-semibold">(${{ total_usd }} USD)</span>{% endif %}</span>
                         </div>
-                        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1">
-                            <div class="flex items-center justify-between">
-                                <span class="text-slate-500 text-[11px]">মার্চেন্ট / প্রাপক:</span>
-                                <strong class="text-slate-900 font-bold">${BANGLA_QR_MERCHANT}</strong>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-slate-600 font-semibold">{% t "Merchant / Payee:" "মার্চেন্ট / প্রাপক:" %}</span>
+                                <strong class="text-slate-900 font-extrabold">${BANGLA_QR_MERCHANT}</strong>
                             </div>
                             ${BANGLA_QR_NUMBER ? `
-                            <div class="flex items-center justify-between">
-                                <span class="text-slate-500 text-[11px]">মার্চেন্ট / মোবাইল নং:</span>
-                                <strong class="font-mono text-slate-900 font-bold">${BANGLA_QR_NUMBER}</strong>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-slate-600 font-semibold">{% t "Merchant Phone:" "মার্চেন্ট / মোবাইল নং:" %}</span>
+                                <strong class="font-mono text-slate-900 font-extrabold">${BANGLA_QR_NUMBER}</strong>
                             </div>` : ''}
                         </div>
-                        <p class="text-[11px] text-slate-700 leading-snug whitespace-pre-line">${BANGLA_QR_INSTRUCTIONS}</p>
-                        <p class="text-[10px] text-slate-400">পেমেন্ট সম্পন্ন করার পর নিচে আপনার প্রেরক মোবাইল নম্বর ও <strong>TrxID (Transaction ID)</strong> দিন।</p>
+                        <p class="text-xs text-slate-700 leading-relaxed whitespace-pre-line">${BANGLA_QR_INSTRUCTIONS}</p>
+                        <p class="text-[11px] text-slate-500 font-medium">{% t "After completing payment, enter your sender mobile number and <strong>TrxID (Transaction ID)</strong> below." "পেমেন্ট সম্পন্ন করার পর নিচে আপনার প্রেরক মোবাইল নম্বর ও <strong>TrxID (Transaction ID)</strong> দিন।" %}</p>
                     </div>
                 </div>
             </div>
@@ -904,9 +915,14 @@ function selectPaymentGateway(gateway) {
     }
 }
 
-// Initialize default gateway on page load
+// Initialize first enabled gateway on page load
 document.addEventListener('DOMContentLoaded', () => {
-    selectPaymentGateway('webkoders');
+    const firstEnabled = ['webkoders', 'bangla_qr', 'direct_crypto'].find(
+        g => document.getElementById(`card-gateway-${g}`)
+    );
+    if (firstEnabled) {
+        selectPaymentGateway(firstEnabled);
+    }
 });
 
 async function sendCheckoutOTP() {

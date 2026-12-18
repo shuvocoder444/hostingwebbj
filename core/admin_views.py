@@ -2212,7 +2212,17 @@ def admin_action_handler_view(request, action_type):
         site.usdt_bep20_wallet = request.POST.get('usdt_bep20_wallet', site.usdt_bep20_wallet).strip()
         site.binance_pay_id = request.POST.get('binance_pay_id', site.binance_pay_id).strip()
 
-        # Bangla QR Settings & File Upload
+        # Gateway Enable/Disable Toggles + Bangla QR Settings
+        if 'enable_webkoders_pay' in request.POST:
+            site.enable_webkoders_pay = request.POST.get('enable_webkoders_pay') in ('true', '1', 'on')
+        elif 'webkoders_base_url' in request.POST:
+            site.enable_webkoders_pay = False
+
+        if 'enable_direct_crypto' in request.POST:
+            site.enable_direct_crypto = request.POST.get('enable_direct_crypto') in ('true', '1', 'on')
+        elif 'usdt_trc20_wallet' in request.POST:
+            site.enable_direct_crypto = False
+
         if 'enable_bangla_qr' in request.POST:
             site.enable_bangla_qr = request.POST.get('enable_bangla_qr') in ('true', '1', 'on')
         elif 'bangla_qr_merchant_name' in request.POST:

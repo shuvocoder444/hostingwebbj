@@ -1,45 +1,302 @@
 {% extends 'base.html' %}
 {% load i18n_tags %}
+{% load static %}
 
-{% block title %}{{ page_title }} | {{ COMPANY_NAME }}{% endblock %}
+{% block title %}{{ page_title|default:"Global Datacenters" }} | {{ COMPANY_NAME }}{% endblock %}
 
 {% block content %}
-<main class="bg-white">
-    <section class="border-b-2 border-[#0B192C] bg-[#EDF4FF] py-16 sm:py-24">
-        <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <p class="mb-4 text-sm font-semibold text-brand-700">Hosting locations</p>
-            <h1 class="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-slate-900 sm:text-5xl">
-                {% t "Choose a location for your hosting plan." "আপনার হোস্টিং প্ল্যানের জন্য পছন্দের সার্ভার লোকেশন বেছে নিন।" %}
-            </h1>
-            <p class="mt-6 max-w-2xl text-base leading-7 text-slate-600">
-                Location availability and plan specifications vary. Review the details on each product page before ordering.
-            </p>
-        </div>
-    </section>
+<style>
+    .dc-hero {
+        position: relative;
+        overflow: hidden;
+        min-height: 390px;
+        display: flex;
+        align-items: center;
+        padding: 44px 0 52px;
+        border-bottom: 1px solid #e2e8f0;
+        background-color: #EDF4FF;
+        background-image:
+            linear-gradient(180deg, rgba(237,244,255,0.92) 0%, rgba(248,250,252,0.84) 100%),
+            url('{% static "images/velohoster-page-banner.jpg" %}');
+        background-position: center center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    @media (min-width: 640px) {
+        .dc-hero {
+            min-height: 450px;
+            padding: 60px 0 68px;
+            background-image:
+                linear-gradient(180deg, rgba(237,244,255,0.75) 0%, rgba(237,244,255,0) 14%, rgba(248,250,252,0) 86%, rgba(248,250,252,0.82) 100%),
+                linear-gradient(90deg, rgba(237,244,255,0.96) 0%, rgba(248,250,252,0.88) 54%, rgba(248,250,252,0.20) 84%, rgba(248,250,252,0.02) 100%),
+                url('{% static "images/velohoster-page-banner.jpg" %}');
+            background-position: right center;
+            background-size: cover;
+        }
+    }
+    @media (min-width: 1024px) {
+        .dc-hero {
+            min-height: 500px;
+            padding: 76px 0 84px;
+            background-image:
+                linear-gradient(180deg, rgba(237,244,255,0.78) 0%, rgba(237,244,255,0) 16%, rgba(248,250,252,0) 84%, rgba(248,250,252,0.85) 100%),
+                linear-gradient(90deg, rgba(237,244,255,0.97) 0%, rgba(248,250,252,0.88) 45%, rgba(248,250,252,0.12) 74%, rgba(248,250,252,0.0) 100%),
+                url('{% static "images/velohoster-page-banner.jpg" %}');
+            background-position: right center;
+            background-size: cover;
+        }
+    }
+    .dc-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 20px; }
+    @media (min-width: 768px) { .dc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .dc-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .dc-card {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 16px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+        transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .dc-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 28px rgba(15,23,42,0.08);
+        border-color: #93c5fd;
+    }
+    .dc-link-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 13px;
+        border-radius: 9px;
+        font-size: 11px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: all .15s ease;
+        background: #0B192C;
+        color: #ffffff;
+    }
+    .dc-link-btn:hover { background: #0055FF; color: #ffffff; }
+    .dc-link-alt {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 13px;
+        border-radius: 9px;
+        font-size: 11px;
+        font-weight: 800;
+        text-decoration: none;
+        transition: all .15s ease;
+        background: #EDF4FF;
+        color: #0055FF;
+        border: 1px solid #bfdbfe;
+    }
+    .dc-link-alt:hover { background: #0055FF; color: #ffffff; border-color: #0055FF; }
+</style>
 
-    <section class="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
-        <div class="divide-y divide-slate-200">
-            <a href="{% url 'hosting_bdix' %}" class="group flex flex-col gap-2 py-6 sm:flex-row sm:items-center sm:justify-between">
-                <div><h2 class="text-lg font-semibold text-slate-900 group-hover:text-brand-700">Bangladesh</h2><p class="mt-1 text-sm text-slate-600">BDIX hosting plans</p></div>
-                <span class="text-sm font-semibold text-brand-700">View plans <span aria-hidden="true">→</span></span>
-            </a>
-            <a href="{% url 'hosting_singapore' %}" class="group flex flex-col gap-2 py-6 sm:flex-row sm:items-center sm:justify-between">
-                <div><h2 class="text-lg font-semibold text-slate-900 group-hover:text-brand-700">Singapore</h2><p class="mt-1 text-sm text-slate-600">Singapore hosting plans</p></div>
-                <span class="text-sm font-semibold text-brand-700">View plans <span aria-hidden="true">→</span></span>
-            </a>
-            <a href="{% url 'hosting_usa' %}" class="group flex flex-col gap-2 py-6 sm:flex-row sm:items-center sm:justify-between">
-                <div><h2 class="text-lg font-semibold text-slate-900 group-hover:text-brand-700">United States</h2><p class="mt-1 text-sm text-slate-600">USA hosting plans</p></div>
-                <span class="text-sm font-semibold text-brand-700">View plans <span aria-hidden="true">→</span></span>
-            </a>
-            <a href="{% url 'hosting_germany' %}" class="group flex flex-col gap-2 py-6 sm:flex-row sm:items-center sm:justify-between">
-                <div><h2 class="text-lg font-semibold text-slate-900 group-hover:text-brand-700">Germany</h2><p class="mt-1 text-sm text-slate-600">Germany hosting plans</p></div>
-                <span class="text-sm font-semibold text-brand-700">View plans <span aria-hidden="true">→</span></span>
-            </a>
-            <a href="{% url 'hosting_finland' %}" class="group flex flex-col gap-2 py-6 sm:flex-row sm:items-center sm:justify-between">
-                <div><h2 class="text-lg font-semibold text-slate-900 group-hover:text-brand-700">Finland</h2><p class="mt-1 text-sm text-slate-600">Finland hosting plans</p></div>
-                <span class="text-sm font-semibold text-brand-700">View plans <span aria-hidden="true">→</span></span>
-            </a>
+<!-- Section 1: Hero -->
+<section class="dc-hero">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-4">
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200 inline-block">
+                    <i class="fa-solid fa-globe mr-1"></i> Global Datacenters
+                </span>
+                <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+                    <span class="text-brand-700">{% t "Global Cloud Infrastructure" "গ্লোবাল ক্লাউড ইনফ্রাস্ট্রাকচার" %}</span>
+                </h1>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    {% t "Deploy your websites, KVM VPS, and Windows RDP closer to your users across Tier-III/IV datacenters in Bangladesh, Asia, North America, and Europe." "বাংলাদেশ, এশিয়া, আমেরিকা ও ইউরোপের আধুনিক ডেটাসেন্টারে আপনার ওয়েবসাইট, ভিপিএস ও আরডিপি হোস্ট করুন।" %}
+                </p>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <a href="#dc-locations" style="background: #0055FF; color: #ffffff; padding: 11px 20px; border-radius: 10px; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; box-shadow: 0 6px 16px rgba(0,85,255,0.25);">
+                        <span>Browse Locations</span> <i class="fa-solid fa-arrow-down text-xs"></i>
+                    </a>
+                    <a href="https://wa.me/{{ WHATSAPP_NUMBER|default:'8801700000000' }}" target="_blank" rel="noopener" style="background: #ffffff; color: #0B192C; border: 1px solid #cbd5e1; padding: 11px 18px; border-radius: 10px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+                        <i class="fa-brands fa-whatsapp text-emerald-600"></i> <span>Ask an Engineer</span>
+                    </a>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-center shadow-xs">
+                        <span class="text-lg sm:text-xl font-black text-indigo-600 block">7 Locations</span>
+                        <span class="text-[11px] font-semibold text-slate-600">Global Regions</span>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-center shadow-xs">
+                        <span class="text-lg sm:text-xl font-black text-emerald-600 block">99.9%</span>
+                        <span class="text-[11px] font-semibold text-slate-600">Uptime SLA</span>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-center shadow-xs">
+                        <span class="text-lg sm:text-xl font-black text-purple-600 block">NVMe Gen4</span>
+                        <span class="text-[11px] font-semibold text-slate-600">Enterprise SSD</span>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-center shadow-xs">
+                        <span class="text-lg sm:text-xl font-black text-blue-600 block">1–10 Gbps</span>
+                        <span class="text-[11px] font-semibold text-slate-600">Redundant Uplinks</span>
+                    </div>
+                </div>
+            </div>
         </div>
-    </section>
-</main>
+    </div>
+</section>
+
+<!-- Section 2: Datacenter Locations Grid (Pure White) -->
+<section id="dc-locations" style="background: #FFFFFF; padding: 68px 0; border-bottom: 1px solid #e2e8f0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Choose Your Server Location</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Pick the region nearest to your visitors for ultra-low latency and maximum speed.</p>
+        </div>
+
+        <div class="dc-grid">
+            <!-- 1. Bangladesh BDIX -->
+            <div class="dc-card space-y-5">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-[11px] font-extrabold">BD • DHAKA</span>
+                        <span class="text-[11px] font-bold text-emerald-600">1–10 Gbps BDIX</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Dhaka, Bangladesh (BDIX)</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Ultra-low 1–5 ms local Bangladesh latency with direct BDIX peering, ideal for local businesses, news portals, and RDP.</p>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                    <a href="{% url 'hosting_bdix' %}" class="dc-link-btn">Web Hosting &rarr;</a>
+                    <a href="{% url 'hosting_vps_category' category_slug='bdix-nvme' %}" class="dc-link-alt">BDIX VPS</a>
+                    <a href="{% url 'hosting_vps_category' category_slug='bdix-rdp' %}" class="dc-link-alt">BDIX RDP</a>
+                </div>
+            </div>
+
+            <!-- 2. Singapore -->
+            <div class="dc-card space-y-5">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-red-50 text-red-700 border border-red-200 text-[11px] font-extrabold">SG • SINGAPORE</span>
+                        <span class="text-[11px] font-bold text-blue-600">Asia-Pacific Hub</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Singapore</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Lowest international ping from Bangladesh &amp; South-East Asia with LiteSpeed NVMe web hosting and enterprise routing.</p>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                    <a href="{% url 'hosting_singapore' %}" class="dc-link-btn">Singapore Hosting &rarr;</a>
+                </div>
+            </div>
+
+            <!-- 3. United States -->
+            <div class="dc-card space-y-5">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-extrabold">US • UNITED STATES</span>
+                        <span class="text-[11px] font-bold text-blue-600">AMD EPYC NVMe</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">United States</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">High-clock AMD EPYC infrastructure for North American &amp; global audiences across Web Hosting, KVM VPS, and Windows RDP.</p>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                    <a href="{% url 'hosting_usa' %}" class="dc-link-btn">USA Hosting &rarr;</a>
+                    <a href="{% url 'hosting_vps_category' category_slug='usa-kvm' %}" class="dc-link-alt">USA VPS</a>
+                    <a href="{% url 'hosting_vps_category' category_slug='usa-rdp' %}" class="dc-link-alt">USA RDP</a>
+                </div>
+            </div>
+
+            <!-- 4. Germany -->
+            <div class="dc-card space-y-5">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-extrabold">DE • FRANKFURT</span>
+                        <span class="text-[11px] font-bold text-slate-600">GDPR Compliant</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Frankfurt, Germany</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Central European Tier-1 connectivity with strict EU data privacy standards and NVMe LiteSpeed performance.</p>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                    <a href="{% url 'hosting_germany' %}" class="dc-link-btn">Germany Hosting &rarr;</a>
+                </div>
+            </div>
+
+            <!-- 5. Finland -->
+            <div class="dc-card space-y-5">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 border border-teal-200 text-[11px] font-extrabold">FI • HELSINKI</span>
+                        <span class="text-[11px] font-bold text-teal-600">Nordic Green DC</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Helsinki, Finland</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">100% renewable-powered European cloud hosting with resilient Nordic &amp; Baltic fiber routing.</p>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                    <a href="{% url 'hosting_finland' %}" class="dc-link-btn">Finland Hosting &rarr;</a>
+                </div>
+            </div>
+
+            <!-- 6. UK & Netherlands -->
+            <div class="dc-card space-y-5">
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 border border-purple-200 text-[11px] font-extrabold">EU • UK &amp; NL</span>
+                        <span class="text-[11px] font-bold text-purple-600">AMD EPYC KVM</span>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">UK &amp; Netherlands</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed">Dedicated KVM VPS nodes in Coventry (UK) and Amsterdam (NL) for European &amp; UK workloads.</p>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-100">
+                    <a href="{% url 'hosting_vps_category' category_slug='uk-kvm' %}" class="dc-link-btn">UK VPS &rarr;</a>
+                    <a href="{% url 'hosting_vps_category' category_slug='netherlands-kvm' %}" class="dc-link-alt">Netherlands VPS</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 3: Infrastructure Highlights (Cool Slate) -->
+<section style="background: #F1F5F9; padding: 64px 0; border-bottom: 1px solid #e2e8f0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Enterprise Reliability Across Every Region</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Every datacenter is equipped with redundant power, cooling, and multi-homed BGP transit.</p>
+        </div>
+        <div class="dc-grid">
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 space-y-2">
+                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-bolt"></i></div>
+                <h3 class="text-sm font-extrabold text-slate-900">Redundant Power &amp; N+1 Cooling</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">Dual-feed UPS battery banks and diesel backup generators maintain continuous uptime.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 space-y-2">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3 class="text-sm font-extrabold text-slate-900">Always-On DDoS Mitigation</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">Automated network scrubbing protects your websites and VPS instances from volumetric attacks.</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 space-y-2">
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-network-wired"></i></div>
+                <h3 class="text-sm font-extrabold text-slate-900">Tier-1 BGP &amp; BDIX Peering</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">Direct local and international carrier peering ensures fast, low-jitter packet delivery.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 4: Dark Navy CTA Banner -->
+<section style="background: #0B192C; padding: 68px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="max-w-2xl mx-auto space-y-4">
+            <span style="display: inline-block; background: #FACC15; color: #0B192C; font-size: 10px; font-weight: 900; letter-spacing: 0.08em; padding: 4px 12px; border-radius: 6px; text-transform: uppercase;">
+                [ READY TO LAUNCH ]
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
+                Launch Your Website on <span style="border-bottom: 3px solid #FACC15; padding-bottom: 2px;">VeloHoster Today</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto">
+                Create your account in seconds or talk directly to our support team on WhatsApp if you need advice.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <a href="{% url 'register' %}" style="background: #0055FF; color: #ffffff; padding: 12px 22px; border-radius: 10px; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+                    <i class="fa-solid fa-user-plus"></i> Create Free Account
+                </a>
+                <a href="https://wa.me/{{ WHATSAPP_NUMBER|default:'8801700000000' }}" target="_blank" rel="noopener" style="background: #ffffff; color: #0B192C; padding: 12px 22px; border-radius: 10px; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+                    <i class="fa-brands fa-whatsapp text-emerald-600"></i> Talk to Us on WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock %}

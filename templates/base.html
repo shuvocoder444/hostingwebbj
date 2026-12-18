@@ -354,13 +354,6 @@
                                 <p class="text-[10px] text-slate-400">{% t "Complete TLD price list & extension rates" "সব এক্সটেনশনের সম্পূর্ণ মূল্য" %}</p>
                             </div>
                         </a>
-                        <a href="{% url 'domain_transfer' %}" class="flex items-center gap-3 p-2.5 rounded-xl hover:bg-indigo-50 transition group/item">
-                            <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold"><i class="fa-solid fa-arrow-right-arrow-left"></i></div>
-                            <div>
-                                <h4 class="text-xs font-bold text-slate-900 group-hover/item:text-indigo-600">{% t "Transfer Your Domain" "ডোমেইন ট্রান্সফার করুন" %}</h4>
-                                <p class="text-[10px] text-slate-400">{% t "+1 Year Extension Included" "+১ বছর মেয়াদ বৃদ্ধি সহ" %}</p>
-                            </div>
-                        </a>
                     </div>
                 </div>
 
@@ -585,13 +578,6 @@
                                         <div class="text-[10px] text-slate-400">Complete TLD price list & rates</div>
                                     </div>
                                 </a>
-                                <a href="{% url 'domain_transfer' %}" class="flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs font-semibold text-slate-700 hover:bg-brand-50 hover:text-brand-600 transition">
-                                    <i class="fa-solid fa-arrow-right-arrow-left text-indigo-600 w-4 text-center"></i>
-                                    <div>
-                                        <div class="font-bold">Transfer Your Domain</div>
-                                        <div class="text-[10px] text-slate-400">+1 Year Extension Included</div>
-                                    </div>
-                                </a>
                             </div>
                         </div>
                     </div>
@@ -791,7 +777,7 @@
                     <div class="flex items-center gap-3">
                         {% include 'partials/brand_logo.html' %}
                     </div>
-                    <p class="text-xs text-[#475569] font-medium leading-relaxed">
+                    <p class="text-xs text-[#0B192C] font-semibold leading-relaxed">
                         {{ META_DESCRIPTION|default:'Web hosting, domain registration and account management from VeloHoster.' }}
                     </p>
                     <div class="flex items-center gap-2 text-[#0B192C] flex-wrap">
@@ -821,15 +807,10 @@
                 <div>
                     <h4 class="font-mono-tech text-[11px] font-extrabold text-[#0055FF] uppercase tracking-wider mb-4">[ {% t "Hosting Solutions" "হোস্টিং সল্যুশন" %} ]</h4>
                     <ul class="space-y-2 text-xs text-[#0B192C] font-bold">
-                        <li><a href="{% url 'hosting_singapore' %}" class="hover:text-[#0055FF] transition flex items-center gap-1.5"><span class="w-5 text-center text-red-600 font-mono-tech text-[10px] font-extrabold">SG</span> Singapore Hosting</a></li>
-                        <li><a href="{% url 'hosting_usa' %}" class="hover:text-[#0055FF] transition flex items-center gap-1.5"><span class="w-5 text-center text-[#0055FF] font-mono-tech text-[10px] font-extrabold">US</span> USA Hosting</a></li>
-                        <li><a href="{% url 'hosting_germany' %}" class="hover:text-[#0055FF] transition flex items-center gap-1.5"><span class="w-5 text-center text-amber-600 font-mono-tech text-[10px] font-extrabold">DE</span> Germany Hosting</a></li>
-                        <li><a href="{% url 'hosting_finland' %}" class="hover:text-[#0055FF] transition flex items-center gap-1.5"><span class="w-5 text-center text-teal-600 font-mono-tech text-[10px] font-extrabold">FI</span> Finland Hosting</a></li>
-                        <li><a href="{% url 'hosting_bdix' %}" class="hover:text-[#0055FF] transition flex items-center gap-1.5"><span class="w-5 text-center text-emerald-600 font-mono-tech text-[10px] font-extrabold">BD</span> BDIX Hosting</a></li>
-                        <li><a href="{% url 'hosting_turbo_cloud' %}" class="hover:text-[#0055FF] transition flex items-center gap-1.5"><i class="fa-solid fa-bolt text-amber-500 w-5 text-center"></i> Turbo Cloud E-Commerce</a></li>
-                        <li><a href="{% url 'hosting_premium' %}" class="hover:text-[#0055FF] transition flex items-center gap-1.5"><i class="fa-solid fa-briefcase text-[#0055FF] w-5 text-center"></i> Premium Business Plan</a></li>
-                        <li><a href="{% url 'hosting_reseller' %}" class="hover:text-[#0055FF] transition flex items-center gap-1.5"><i class="fa-solid fa-users text-teal-600 w-5 text-center"></i> Reseller Hosting</a></li>
-                        <li><a href="{% url 'hosting_vps' %}" class="hover:text-[#0055FF] transition flex items-center gap-1.5"><i class="fa-solid fa-terminal text-purple-600 w-5 text-center"></i> Managed Cloud VPS</a></li>
+                        <li><a href="{% url 'hosting_singapore' %}" class="hover:text-[#0055FF] transition">Singapore Hosting</a></li>
+                        <li><a href="{% url 'hosting_usa' %}" class="hover:text-[#0055FF] transition">USA Hosting</a></li>
+                        <li><a href="{% url 'hosting_bdix' %}" class="hover:text-[#0055FF] transition">BDIX Hosting</a></li>
+                        <li><a href="{% url 'hosting_reseller' %}" class="hover:text-[#0055FF] transition">Reseller Hosting</a></li>
                     </ul>
                 </div>
 
@@ -838,8 +819,6 @@
                     <h4 class="font-mono-tech text-[11px] font-extrabold text-[#0055FF] uppercase tracking-wider mb-4">[ {% t "Domains & Company" "ডোমেইন ও কোম্পানি" %} ]</h4>
                     <ul class="space-y-2 text-xs text-[#0B192C] font-bold">
                         <li><a href="{% url 'domain_register' %}" class="hover:text-[#0055FF] transition">{% t "Register Domain" "ডোমেইন রেজিস্টার" %}</a></li>
-                        <li><a href="{% url 'domain_transfer' %}" class="hover:text-[#0055FF] transition">{% t "Transfer Your Domain" "ডোমেইন ট্রান্সফার" %}</a></li>
-                        <li><a href="{% url 'our_datacenter' %}" class="hover:text-[#0055FF] transition">{% t "Hosting Locations" "হোস্টিং লোকেশন" %}</a></li>
                         <li><a href="{% url 'about_us' %}" class="hover:text-[#0055FF] transition">{% t "About Us" "আমাদের সম্পর্কে" %}</a></li>
                         <li><a href="{% url 'blog' %}" class="hover:text-[#0055FF] transition">{% t "Tech & Hosting Blog" "টেক ও হোস্টিং ব্লগ" %}</a></li>
                         <li><a href="{% url 'contact_us' %}" class="hover:text-[#0055FF] transition">{% t "Contact Support" "সাপোর্টে যোগাযোগ" %}</a></li>
@@ -849,11 +828,10 @@
                 <!-- Col 4: Payment Badges & Contact -->
                 <div class="space-y-4">
                     <h4 class="font-mono-tech text-[11px] font-extrabold text-[#0055FF] uppercase tracking-wider mb-4">[ {% t "Instant Automated Gateways" "তাৎক্ষণিক পেমেন্ট গেটওয়ে" %} ]</h4>
-                    <p class="text-xs text-[#475569] font-medium">{% t "Available payment methods:" "উপলব্ধ পেমেন্ট মাধ্যম:" %}</p>
+                    <p class="text-xs text-[#0B192C] font-semibold">{% t "Available payment methods:" "উপলব্ধ পেমেন্ট মাধ্যম:" %}</p>
                     <div class="flex flex-wrap gap-2">
                         <span class="px-2.5 py-1 rounded-md bg-[#EDF4FF] border-2 border-[#0B192C] text-[11px] font-extrabold text-[#0B192C] shadow-[2px_2px_0px_#0B192C]">bKash</span>
                         <span class="px-2.5 py-1 rounded-md bg-[#EDF4FF] border-2 border-[#0B192C] text-[11px] font-extrabold text-[#0B192C] shadow-[2px_2px_0px_#0B192C]">Nagad</span>
-                        <span class="px-2.5 py-1 rounded-md bg-[#EDF4FF] border-2 border-[#0B192C] text-[11px] font-extrabold text-[#0B192C] shadow-[2px_2px_0px_#0B192C]">SSLCommerz</span>
                         <span class="px-2.5 py-1 rounded-md bg-[#EDF4FF] border-2 border-[#0B192C] text-[11px] font-extrabold text-[#0B192C] shadow-[2px_2px_0px_#0B192C]">Visa / Mastercard</span>
                     </div>
                     <div class="p-3.5 rounded-xl bg-[#EDF4FF] border-2 border-[#0B192C] text-xs text-[#0B192C] space-y-1.5 font-bold">
