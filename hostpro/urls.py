@@ -86,6 +86,7 @@ from core.page_views import (
     hosting_singapore_view,
     hosting_turbo_cloud_view,
     hosting_usa_view,
+    hosting_vps_category_view,
     hosting_vps_view,
     our_datacenter_view,
     terms_of_service_view,
@@ -194,6 +195,7 @@ urlpatterns = [
     path('hosting/ecommerce/', hosting_turbo_cloud_view),
     path('hosting/reseller/', hosting_reseller_view, name='hosting_reseller'),
     path('hosting/vps/', hosting_vps_view, name='hosting_vps'),
+    path('vps/<slug:category_slug>/', hosting_vps_category_view, name='hosting_vps_category'),
 
     # ── Service Details & cPanel Management ───────────────────────────────────
     path('services/<uuid:account_id>/', service_detail_view, name='service_detail'),

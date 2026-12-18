@@ -5,15 +5,56 @@
 {% block title %}{{ page_title }} | {{ COMPANY_NAME }}{% endblock %}
 
 {% block content %}
-<!-- Section 1: Hero (Soft Brand Blue Tint) -->
-<section style="background: linear-gradient(180deg, #EDF4FF 0%, #F8FAFC 100%); padding: 56px 0 64px; border-bottom: 1px solid #e2e8f0;">
+<!-- Section 1: Hero (Responsive Across Mobile, Tablet & Desktop) -->
+<style>
+    .vps-hero {
+        position: relative;
+        overflow: hidden;
+        min-height: 390px;
+        display: flex;
+        align-items: center;
+        padding: 44px 0 52px;
+        border-bottom: 1px solid #e2e8f0;
+        background-color: #EDF4FF;
+        background-image:
+            linear-gradient(180deg, rgba(237,244,255,0.65) 0%, rgba(237,244,255,0) 14%, rgba(248,250,252,0) 86%, rgba(248,250,252,0.75) 100%),
+            linear-gradient(180deg, rgba(237,244,255,0.92) 0%, rgba(248,250,252,0.84) 100%),
+            url('{% static "images/velohoster-banner.jpg" %}');
+        background-position: center center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    @media (min-width: 640px) {
+        .vps-hero {
+            min-height: 450px;
+            padding: 60px 0 68px;
+            background-image:
+                linear-gradient(180deg, rgba(237,244,255,0.65) 0%, rgba(237,244,255,0) 14%, rgba(248,250,252,0) 86%, rgba(248,250,252,0.75) 100%),
+                linear-gradient(90deg, rgba(237,244,255,0.96) 0%, rgba(248,250,252,0.88) 54%, rgba(248,250,252,0.22) 84%, rgba(248,250,252,0.04) 100%),
+                url('{% static "images/velohoster-banner.jpg" %}');
+            background-position: 78% center;
+        }
+    }
+    @media (min-width: 1024px) {
+        .vps-hero {
+            min-height: 520px;
+            padding: 80px 0 88px;
+            background-image:
+                linear-gradient(180deg, rgba(237,244,255,0.70) 0%, rgba(237,244,255,0) 15%, rgba(248,250,252,0) 85%, rgba(248,250,252,0.78) 100%),
+                linear-gradient(90deg, rgba(237,244,255,0.97) 0%, rgba(248,250,252,0.88) 45%, rgba(248,250,252,0.14) 74%, rgba(248,250,252,0.0) 100%),
+                url('{% static "images/velohoster-banner.jpg" %}');
+            background-position: right center;
+        }
+    }
+</style>
+<section class="vps-hero">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         <!-- Hero Section with VPS Illustration -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div class="lg:col-span-7 space-y-4">
                 <span class="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200">
-                    <i class="fa-solid fa-terminal mr-1"></i> VPS plans
+                    <i class="fa-solid fa-terminal mr-1"></i> {{ hero_badge|default:"VPS plans" }}
                 </span>
                 <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
                     {% if active_filter %}
@@ -23,7 +64,7 @@
                     {% endif %}
                 </h1>
                 <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                    Compare available VPS plans and review their listed resources, operating system options, access and management terms.
+                    {{ hero_subtitle|default:"Compare available VPS plans and review their listed resources, operating system options, access and management terms." }}
                 </p>
                 <div class="flex flex-wrap items-center gap-3 pt-1">
                     <a href="#vps-plans" style="background: #0055FF; color: #ffffff; padding: 11px 20px; border-radius: 10px; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; box-shadow: 0 6px 16px rgba(0,85,255,0.25);">
@@ -51,13 +92,6 @@
                         <span class="text-lg sm:text-xl font-black text-blue-600 block">1–10 Gbps</span>
                         <span class="text-[11px] font-semibold text-slate-600">Dedicated IPv4</span>
                     </div>
-                </div>
-            </div>
-
-            <!-- VPS Architecture Graphic -->
-            <div class="lg:col-span-5">
-                <div class="rounded-3xl p-3 bg-slate-900 border border-slate-800 shadow-2xl">
-                    <img src="{% static 'images/vps-architecture.svg' %}" alt="Cloud VPS Architecture" class="w-full h-auto rounded-2xl" />
                 </div>
             </div>
         </div>
@@ -106,15 +140,18 @@
                 <p class="text-xs sm:text-sm text-slate-500">Transparent pricing in BDT &amp; USD. Pick a billing term — upgrade resources anytime.</p>
             </div>
 
-            <!-- Quick Category Switcher -->
+            <!-- Quick Category Switcher (Dedicated Pages) -->
             <div class="flex flex-wrap items-center justify-center gap-2">
-                <a href="{% url 'hosting_vps' %}?filter=bdix-nvme#vps-plans" class="vps-tab-link {% if active_filter == 'bdix-nvme' %}active{% endif %}">BDIX NVMe KVM</a>
-                <a href="{% url 'hosting_vps' %}?filter=platinum#vps-plans" class="vps-tab-link {% if active_filter == 'platinum' %}active{% endif %}">BDIX Platinum</a>
-                <a href="{% url 'hosting_vps' %}?filter=bdix-vps#vps-plans" class="vps-tab-link {% if active_filter == 'bdix-vps' %}active{% endif %}">BDIX Managed</a>
-                <a href="{% url 'hosting_vps' %}?filter=bdix-rdp#vps-plans" class="vps-tab-link {% if active_filter == 'bdix-rdp' %}active{% endif %}">BDIX Windows RDP</a>
-                <a href="{% url 'hosting_vps' %}?filter=backup#vps-plans" class="vps-tab-link {% if active_filter == 'backup' %}active{% endif %}">BDIX Backup</a>
-                <a href="{% url 'hosting_vps' %}?filter=usa-kvm#vps-plans" class="vps-tab-link {% if active_filter == 'usa-kvm' %}active{% endif %}">USA AMD EPYC</a>
-                <a href="{% url 'hosting_vps' %}?filter=usa-rdp#vps-plans" class="vps-tab-link {% if active_filter == 'usa-rdp' %}active{% endif %}">USA Windows RDP</a>
+                <a href="{% url 'hosting_vps_category' category_slug='bdix-nvme' %}#vps-plans" class="vps-tab-link {% if active_filter == 'bdix-nvme' %}active{% endif %}">BDIX NVMe KVM</a>
+                <a href="{% url 'hosting_vps_category' category_slug='bdix-platinum' %}#vps-plans" class="vps-tab-link {% if active_filter == 'bdix-platinum' %}active{% endif %}">BDIX Platinum</a>
+                <a href="{% url 'hosting_vps_category' category_slug='bdix-managed' %}#vps-plans" class="vps-tab-link {% if active_filter == 'bdix-managed' %}active{% endif %}">BDIX Managed</a>
+                <a href="{% url 'hosting_vps_category' category_slug='bdix-rdp' %}#vps-plans" class="vps-tab-link {% if active_filter == 'bdix-rdp' %}active{% endif %}">BDIX Windows RDP</a>
+                <a href="{% url 'hosting_vps_category' category_slug='bdix-platinum-rdp' %}#vps-plans" class="vps-tab-link {% if active_filter == 'bdix-platinum-rdp' %}active{% endif %}">BDIX Platinum RDP</a>
+                <a href="{% url 'hosting_vps_category' category_slug='bdix-backup' %}#vps-plans" class="vps-tab-link {% if active_filter == 'bdix-backup' %}active{% endif %}">BDIX Backup</a>
+                <a href="{% url 'hosting_vps_category' category_slug='usa-kvm' %}#vps-plans" class="vps-tab-link {% if active_filter == 'usa-kvm' %}active{% endif %}">USA AMD EPYC</a>
+                <a href="{% url 'hosting_vps_category' category_slug='usa-rdp' %}#vps-plans" class="vps-tab-link {% if active_filter == 'usa-rdp' %}active{% endif %}">USA Windows RDP</a>
+                <a href="{% url 'hosting_vps_category' category_slug='uk-kvm' %}#vps-plans" class="vps-tab-link {% if active_filter == 'uk-kvm' %}active{% endif %}">UK KVM</a>
+                <a href="{% url 'hosting_vps_category' category_slug='netherlands-kvm' %}#vps-plans" class="vps-tab-link {% if active_filter == 'netherlands-kvm' %}active{% endif %}">Netherlands KVM</a>
             </div>
 
             <!-- 4-Cycle Pill Switcher + No-Reload Currency Dropdown -->

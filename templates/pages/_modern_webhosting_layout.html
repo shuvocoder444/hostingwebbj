@@ -1,0 +1,396 @@
+{% load i18n_tags %}
+{% load static currency_tags %}
+
+<!-- Section 1: Hero (Responsive Across Mobile, Tablet & Desktop) -->
+<style>
+    .wh-hero {
+        position: relative;
+        overflow: hidden;
+        min-height: 390px;
+        display: flex;
+        align-items: center;
+        padding: 44px 0 52px;
+        border-bottom: 1px solid #e2e8f0;
+        background-color: #EDF4FF;
+        background-image:
+            linear-gradient(180deg, rgba(237,244,255,0.65) 0%, rgba(237,244,255,0) 14%, rgba(248,250,252,0) 86%, rgba(248,250,252,0.75) 100%),
+            linear-gradient(180deg, rgba(237,244,255,0.92) 0%, rgba(248,250,252,0.84) 100%),
+            url('{% static "images/velohoster-banner.jpg" %}');
+        background-position: center center;
+        background-size: cover;
+        background-repeat: no-repeat;
+    }
+    @media (min-width: 640px) {
+        .wh-hero {
+            min-height: 450px;
+            padding: 60px 0 68px;
+            background-image:
+                linear-gradient(180deg, rgba(237,244,255,0.65) 0%, rgba(237,244,255,0) 14%, rgba(248,250,252,0) 86%, rgba(248,250,252,0.75) 100%),
+                linear-gradient(90deg, rgba(237,244,255,0.96) 0%, rgba(248,250,252,0.88) 54%, rgba(248,250,252,0.22) 84%, rgba(248,250,252,0.04) 100%),
+                url('{% static "images/velohoster-banner.jpg" %}');
+            background-position: 78% center;
+        }
+    }
+    @media (min-width: 1024px) {
+        .wh-hero {
+            min-height: 520px;
+            padding: 80px 0 88px;
+            background-image:
+                linear-gradient(180deg, rgba(237,244,255,0.70) 0%, rgba(237,244,255,0) 15%, rgba(248,250,252,0) 85%, rgba(248,250,252,0.78) 100%),
+                linear-gradient(90deg, rgba(237,244,255,0.97) 0%, rgba(248,250,252,0.88) 45%, rgba(248,250,252,0.14) 74%, rgba(248,250,252,0.0) 100%),
+                url('{% static "images/velohoster-banner.jpg" %}');
+            background-position: right center;
+        }
+    }
+    .wh-plan-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 20px; }
+    @media (min-width: 640px) { .wh-plan-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .wh-plan-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .wh-cycle-pill { border-radius: 9999px; padding: 8px 16px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #e2e8f0; background: #ffffff; color: #0f172a; transition: all .15s ease; cursor: pointer; }
+    .wh-cycle-pill:hover { border-color: #0055FF; }
+    .wh-cycle-pill.active { background: #0055FF; color: #ffffff; border-color: #0055FF; box-shadow: 0 4px 12px rgba(0,85,255,.25); }
+    .wh-cycle-badge { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 9999px; background: #e6f4ea; color: #137333; }
+    .wh-cycle-pill.active .wh-cycle-badge { background: rgba(255,255,255,0.22); color: #ffffff; }
+    .wh-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 2px 10px rgba(15,23,42,0.04); transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; position: relative; }
+    .wh-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(15,23,42,0.08); border-color: #93c5fd; }
+    .wh-card-featured { border: 2px solid #0055FF; box-shadow: 0 12px 30px rgba(0,85,255,0.14); }
+    .wh-card-featured:hover { border-color: #0044CC; }
+    .wh-badge-popular { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #0055FF; color: #ffffff; font-size: 10px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; padding: 3px 14px; border-radius: 9999px; white-space: nowrap; box-shadow: 0 4px 10px rgba(0,85,255,0.3); }
+    .wh-btn { display: block; width: 100%; padding: 11px 14px; text-align: center; font-size: 12px; font-weight: 800; border-radius: 10px; transition: all .15s ease; text-decoration: none; cursor: pointer; }
+    .wh-btn-default { background: #0B192C; color: #ffffff; border: 1px solid #0B192C; }
+    .wh-btn-default:hover { background: #0055FF; border-color: #0055FF; color: #ffffff; box-shadow: 0 6px 16px rgba(0,85,255,0.28); }
+    .wh-btn-featured { background: #0055FF; color: #ffffff; border: 1px solid #0055FF; box-shadow: 0 4px 12px rgba(0,85,255,0.28); }
+    .wh-btn-featured:hover { background: #0B192C; border-color: #0B192C; color: #ffffff; }
+    .wh-curr-select { appearance: none; -webkit-appearance: none; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 9999px; padding: 8px 32px 8px 14px; font-size: 12px; font-weight: 800; color: #0B192C; cursor: pointer; box-shadow: 0 1px 3px rgba(15,23,42,0.06); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%230B192C' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+    .wh-curr-select:focus { outline: none; border-color: #0055FF; }
+    .wh-tab-link { padding: 7px 14px; border-radius: 9999px; font-size: 11px; font-weight: 700; border: 1px solid #e2e8f0; background: #f8fafc; color: #475569; text-decoration: none; transition: all .15s ease; white-space: nowrap; }
+    .wh-tab-link:hover { border-color: #0055FF; color: #0055FF; background: #eff6ff; }
+    .wh-tab-link.active { background: #0B192C; color: #ffffff; border-color: #0B192C; }
+    .wh-feat-grid { display: grid; grid-template-columns: repeat(1, minmax(0, 1fr)); gap: 20px; }
+    @media (min-width: 768px) { .wh-feat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .wh-feat-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px; transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+    .wh-feat-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,23,42,0.06); border-color: #bfdbfe; }
+    .wh-faq-item { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px 20px; }
+</style>
+
+<section class="wh-hero">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 space-y-4">
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-indigo-50 text-indigo-700 border border-indigo-200 inline-block">
+                    <i class="fa-solid fa-server mr-1"></i> {{ hero_badge }}
+                </span>
+                <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight leading-tight">
+                    <span class="text-brand-700">{{ hero_title }}</span>
+                </h1>
+                <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    {{ hero_subtitle }}
+                </p>
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <a href="#wh-plans" style="background: #0055FF; color: #ffffff; padding: 11px 20px; border-radius: 10px; font-size: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; box-shadow: 0 6px 16px rgba(0,85,255,0.25);">
+                        <span>Explore Plans</span> <i class="fa-solid fa-arrow-down text-xs"></i>
+                    </a>
+                    <a href="https://wa.me/{{ WHATSAPP_NUMBER|default:'8801700000000' }}" target="_blank" rel="noopener" style="background: #ffffff; color: #0B192C; border: 1px solid #cbd5e1; padding: 11px 18px; border-radius: 10px; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+                        <i class="fa-brands fa-whatsapp text-emerald-600"></i> <span>Ask an Engineer</span>
+                    </a>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-center shadow-xs">
+                        <span class="text-lg sm:text-xl font-black text-indigo-600 block">LiteSpeed</span>
+                        <span class="text-[11px] font-semibold text-slate-600">Enterprise LSCache</span>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-center shadow-xs">
+                        <span class="text-lg sm:text-xl font-black text-purple-600 block">NVMe SSD</span>
+                        <span class="text-[11px] font-semibold text-slate-600">Ultra-Fast I/O</span>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-center shadow-xs">
+                        <span class="text-lg sm:text-xl font-black text-emerald-600 block">cPanel</span>
+                        <span class="text-[11px] font-semibold text-slate-600">+ Softaculous</span>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-xl border border-slate-200 text-center shadow-xs">
+                        <span class="text-lg sm:text-xl font-black text-blue-600 block">Free SSL</span>
+                        <span class="text-[11px] font-semibold text-slate-600">99.9% Uptime SLA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 2: Pricing / Plans (Crisp Pure White) -->
+<section id="wh-plans" style="background: #FFFFFF; padding: 68px 0; border-bottom: 1px solid #e2e8f0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="space-y-8">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Choose your {{ page_title }} plan</h2>
+                <p class="text-xs sm:text-sm text-slate-500">Transparent pricing in BDT &amp; USD. Pick a billing term — upgrade anytime.</p>
+            </div>
+
+            <!-- Quick Location / Category Switcher -->
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <a href="{% url 'hosting_singapore' %}#wh-plans" class="wh-tab-link {% if active_tab == 'singapore' %}active{% endif %}">Singapore NVMe</a>
+                <a href="{% url 'hosting_usa' %}#wh-plans" class="wh-tab-link {% if active_tab == 'usa' %}active{% endif %}">USA Hosting</a>
+                <a href="{% url 'hosting_germany' %}#wh-plans" class="wh-tab-link {% if active_tab == 'germany' %}active{% endif %}">Germany Hosting</a>
+                <a href="{% url 'hosting_finland' %}#wh-plans" class="wh-tab-link {% if active_tab == 'finland' %}active{% endif %}">Finland Hosting</a>
+                <a href="{% url 'hosting_bdix' %}#wh-plans" class="wh-tab-link {% if active_tab == 'bdix' %}active{% endif %}">BDIX Hosting</a>
+                <a href="{% url 'hosting_turbo_cloud' %}#wh-plans" class="wh-tab-link {% if active_tab == 'turbo' %}active{% endif %}">Turbo Cloud</a>
+                <a href="{% url 'hosting_premium' %}#wh-plans" class="wh-tab-link {% if active_tab == 'premium' %}active{% endif %}">Premium Business</a>
+                <a href="{% url 'hosting_reseller' %}#wh-plans" class="wh-tab-link {% if active_tab == 'reseller' %}active{% endif %}">Reseller Hosting</a>
+            </div>
+
+            <!-- 4-Cycle Pill Switcher + No-Reload Currency Dropdown -->
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <div class="inline-flex flex-wrap items-center justify-center gap-2 bg-slate-100/80 p-1.5 rounded-full border border-slate-200">
+                    <button type="button" onclick="setWhCycle('monthly')" id="wh-pill-monthly" class="wh-cycle-pill">
+                        <span>Monthly</span>
+                    </button>
+                    <button type="button" onclick="setWhCycle('annual')" id="wh-pill-annual" class="wh-cycle-pill active">
+                        <span>12 months</span>
+                        <span class="wh-cycle-badge">Save</span>
+                    </button>
+                    <button type="button" onclick="setWhCycle('biennial')" id="wh-pill-biennial" class="wh-cycle-pill">
+                        <span>24 months</span>
+                        <span class="wh-cycle-badge">Best</span>
+                    </button>
+                    <button type="button" onclick="setWhCycle('triennial')" id="wh-pill-triennial" class="wh-cycle-pill">
+                        <span>36 months</span>
+                        <span class="wh-cycle-badge">Max Save</span>
+                    </button>
+                </div>
+                <select id="wh-currency-select" onchange="setWhCurrency(this.value)" class="wh-curr-select" aria-label="Select Currency">
+                    <option value="BDT" {% if CURRENT_CURRENCY == 'BDT' %}selected{% endif %}>৳ BDT</option>
+                    <option value="USD" {% if CURRENT_CURRENCY == 'USD' %}selected{% endif %}>$ USD</option>
+                </select>
+            </div>
+
+            <div class="wh-plan-grid">
+                {% if packages %}
+                    {% for pkg in packages %}
+                    <div class="wh-card {% if pkg.is_featured %}wh-card-featured{% endif %}">
+                        {% if pkg.badge_text %}
+                        <span class="wh-badge-popular">{{ pkg.badge_text }}</span>
+                        {% elif pkg.is_featured %}
+                        <span class="wh-badge-popular">MOST POPULAR</span>
+                        {% endif %}
+
+                        <div class="space-y-4">
+                            <div>
+                                <h3 class="font-bold text-slate-900 text-sm">{{ pkg.name }}</h3>
+                                {% if pkg.subtitle %}
+                                <p class="text-[11px] font-semibold text-blue-600 mt-0.5">{{ pkg.subtitle }}</p>
+                                {% endif %}
+                            </div>
+
+                            <!-- Dynamic Cycle & Currency Price Block -->
+                            <div class="wh-price-box space-y-0.5"
+                                 data-bdt-mo="{{ pkg.sell_monthly_price|currency_val:'BDT' }}"
+                                 data-bdt-yr="{{ pkg.sell_annual_price|default:pkg.sell_monthly_price|currency_val:'BDT' }}"
+                                 data-bdt-bi="{{ pkg.sell_biennial_price|default:pkg.sell_annual_price|currency_val:'BDT' }}"
+                                 data-bdt-tri="{{ pkg.sell_triennial_price|default:pkg.sell_annual_price|currency_val:'BDT' }}"
+                                 data-usd-mo="{{ pkg.sell_monthly_price|currency_val:'USD' }}"
+                                 data-usd-yr="{{ pkg.sell_annual_price|default:pkg.sell_monthly_price|currency_val:'USD' }}"
+                                 data-usd-bi="{{ pkg.sell_biennial_price|default:pkg.sell_annual_price|currency_val:'USD' }}"
+                                 data-usd-tri="{{ pkg.sell_triennial_price|default:pkg.sell_annual_price|currency_val:'USD' }}">
+                                <div class="flex items-baseline gap-1.5 flex-wrap">
+                                    {% if pkg.sell_regular_price %}
+                                    <span class="wh-reg-price text-xs font-bold text-slate-400 line-through"
+                                          data-bdt-reg="{{ pkg.sell_regular_price|currency_val:'BDT' }}"
+                                          data-usd-reg="{{ pkg.sell_regular_price|currency_val:'USD' }}">{{ CURRENCY_SYMBOL }}{{ pkg.sell_regular_price|currency_val:CURRENT_CURRENCY }}</span>
+                                    {% endif %}
+                                    <span class="wh-main-price text-2xl font-black text-slate-900 tracking-tight">{{ CURRENCY_SYMBOL }}{{ pkg.sell_monthly_price|currency_val:CURRENT_CURRENCY }}</span>
+                                    <span class="text-xs font-semibold text-slate-500">/mo</span>
+                                </div>
+                                <div class="wh-sub-text text-[11px] font-semibold text-slate-400">
+                                    12 months for {{ CURRENCY_SYMBOL }}{{ pkg.sell_annual_price|default:pkg.sell_monthly_price|currency_val:CURRENT_CURRENCY }}
+                                </div>
+                            </div>
+
+                            <ul class="text-xs text-slate-600 space-y-2 pt-3 border-t border-slate-100 font-medium">
+                                {% for feat in pkg.get_features %}
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-emerald-600 mt-0.5 text-[11px] shrink-0"></i>
+                                    <span>{{ feat }}</span>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+
+                        <div class="pt-5">
+                            <a href="{% url 'cart_domain' %}?package={{ pkg.id }}&billing_cycle=annual"
+                               data-base-href="{% url 'cart_domain' %}?package={{ pkg.id }}"
+                               class="wh-order-btn wh-btn {% if pkg.is_featured %}wh-btn-featured{% else %}wh-btn-default{% endif %}">
+                                Order now <span class="ml-1">&rarr;</span>
+                            </a>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-span-full text-center py-12 bg-slate-50 rounded-2xl border border-slate-200">
+                        <p class="text-sm font-bold text-slate-700">No plans published in this category yet.</p>
+                        <a href="{% url 'landing' %}" class="inline-block mt-3 text-xs font-bold text-brand-600 hover:underline">Back to Home &rarr;</a>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 3: Web Hosting Features (Soft Cool Slate Background) -->
+<section style="background: #F1F5F9; padding: 64px 0; border-bottom: 1px solid #e2e8f0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="text-center max-w-2xl mx-auto space-y-2">
+            <span class="inline-block px-3 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-blue-50 text-blue-700 border border-blue-200">Cloud Platform</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900">Everything Included With Your Hosting</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Optimized LiteSpeed servers, instant cPanel provisioning, and automated security.</p>
+        </div>
+        <div class="wh-feat-grid">
+            <div class="wh-feat-card space-y-2">
+                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-bolt"></i></div>
+                <h3 class="text-sm font-extrabold text-slate-900">LiteSpeed + LSCache</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">HTTP/3, QUIC, and server-level WordPress caching for blazing-fast page load times.</p>
+            </div>
+            <div class="wh-feat-card space-y-2">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center"><i class="fa-solid fa-hard-drive"></i></div>
+                <h3 class="text-sm font-extrabold text-slate-900">Pure NVMe Gen4 Storage</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">Enterprise NVMe SSD arrays deliver ultra-low latency for databases and PHP apps.</p>
+            </div>
+            <div class="wh-feat-card space-y-2">
+                <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center"><i class="fa-solid fa-sliders"></i></div>
+                <h3 class="text-sm font-extrabold text-slate-900">Official cPanel + Softaculous</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">1-Click WordPress, Laravel, Node.js, Python, and email management from cPanel.</p>
+            </div>
+            <div class="wh-feat-card space-y-2">
+                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center"><i class="fa-solid fa-lock"></i></div>
+                <h3 class="text-sm font-extrabold text-slate-900">Free Unlimited AutoSSL</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">Automatic HTTPS certificates issued and renewed for every domain and subdomain.</p>
+            </div>
+            <div class="wh-feat-card space-y-2">
+                <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center"><i class="fa-solid fa-shield-halved"></i></div>
+                <h3 class="text-sm font-extrabold text-slate-900">Imunify360 &amp; Daily Backups</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">Proactive malware protection, WAF firewall, and automated offsite backup snapshots.</p>
+            </div>
+            <div class="wh-feat-card space-y-2">
+                <div class="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center"><i class="fa-solid fa-headset"></i></div>
+                <h3 class="text-sm font-extrabold text-slate-900">24/7 Direct Human Support</h3>
+                <p class="text-xs text-slate-500 leading-relaxed">Free website migration and round-the-clock support via Ticket and WhatsApp.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section 3b: Clean FAQ Section (Pure White) -->
+<section style="background: #FFFFFF; padding: 60px 0; border-bottom: 1px solid #e2e8f0;">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="text-center space-y-2">
+            <h2 class="text-2xl font-black text-slate-900">Frequently Asked Questions</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Quick answers about activation, migrations, and upgrades.</p>
+        </div>
+        <div class="space-y-3">
+            <details class="wh-faq-item" open>
+                <summary class="text-sm font-extrabold text-slate-900 cursor-pointer">How fast is my hosting account activated?</summary>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Your cPanel hosting account is provisioned automatically right after payment confirmation, with instant SSO login from your Client Area.</p>
+            </details>
+            <details class="wh-faq-item">
+                <summary class="text-sm font-extrabold text-slate-900 cursor-pointer">Do you offer free website migration?</summary>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Yes, our support team migrates your cPanel, WordPress, or database files from your old host with zero downtime.</p>
+            </details>
+            <details class="wh-faq-item">
+                <summary class="text-sm font-extrabold text-slate-900 cursor-pointer">Can I upgrade my plan anytime?</summary>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">Yes, you can upgrade your storage, bandwidth, or plan tier anytime without losing files or emails.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+<!-- Section 4: Dark Navy Ready-to-Launch CTA Banner -->
+<section style="background: #0B192C; padding: 68px 0;">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <div class="max-w-2xl mx-auto space-y-4">
+            <span style="display: inline-block; background: #FACC15; color: #0B192C; font-size: 10px; font-weight: 900; letter-spacing: 0.08em; padding: 4px 12px; border-radius: 6px; text-transform: uppercase;">
+                [ READY TO LAUNCH ]
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-black text-white leading-tight">
+                Launch Your Website on <span style="border-bottom: 3px solid #FACC15; padding-bottom: 2px;">VeloHoster Today</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto">
+                Create your account in seconds or talk directly to our support team on WhatsApp if you need advice.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <a href="{% url 'register' %}" style="background: #0055FF; color: #ffffff; padding: 12px 22px; border-radius: 10px; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+                    <i class="fa-solid fa-user-plus"></i> Create Free Account
+                </a>
+                <a href="https://wa.me/{{ WHATSAPP_NUMBER|default:'8801700000000' }}" target="_blank" rel="noopener" style="background: #ffffff; color: #0B192C; padding: 12px 22px; border-radius: 10px; font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; text-decoration: none;">
+                    <i class="fa-brands fa-whatsapp text-emerald-600"></i> Talk to Us on WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+let currentWhCycle = 'annual';
+let currentWhCurrency = '{{ CURRENT_CURRENCY|default:"BDT" }}';
+
+function renderWhPrices() {
+    const monthsMap = { monthly: 1, annual: 12, biennial: 24, triennial: 36 };
+    const labelMap = {
+        monthly: 'Billed monthly',
+        annual: '12 months for ',
+        biennial: '24 months for ',
+        triennial: '36 months for '
+    };
+    const isUsd = (currentWhCurrency === 'USD');
+    const sym = isUsd ? '$' : '৳';
+    const prefix = isUsd ? 'usd' : 'bdt';
+    const fmt = (n) => isUsd ? n.toFixed(2) : Math.round(n).toLocaleString();
+
+    document.querySelectorAll('.wh-price-box').forEach(box => {
+        const rawMap = {
+            monthly: parseFloat(box.dataset[prefix + 'Mo'] || '0') || 0,
+            annual: parseFloat(box.dataset[prefix + 'Yr'] || '0') || 0,
+            biennial: parseFloat(box.dataset[prefix + 'Bi'] || '0') || 0,
+            triennial: parseFloat(box.dataset[prefix + 'Tri'] || '0') || 0,
+        };
+        const total = rawMap[currentWhCycle] || rawMap.monthly;
+        const months = monthsMap[currentWhCycle] || 1;
+        const perMonth = months > 1 ? (total / months) : total;
+
+        const mainEl = box.querySelector('.wh-main-price');
+        const subEl = box.querySelector('.wh-sub-text');
+        const regEl = box.querySelector('.wh-reg-price');
+        if (mainEl) mainEl.textContent = sym + fmt(perMonth);
+        if (subEl) {
+            subEl.textContent = currentWhCycle === 'monthly'
+                ? 'Billed monthly'
+                : labelMap[currentWhCycle] + sym + fmt(total);
+        }
+        if (regEl) {
+            const regVal = parseFloat(regEl.dataset[prefix + 'Reg'] || '0') || 0;
+            if (regVal > 0) regEl.textContent = sym + fmt(regVal);
+        }
+    });
+
+    document.querySelectorAll('.wh-order-btn').forEach(btn => {
+        const base = btn.dataset.baseHref;
+        if (base) btn.href = base + '&billing_cycle=' + currentWhCycle;
+    });
+}
+
+function setWhCycle(cycle) {
+    currentWhCycle = cycle;
+    ['monthly', 'annual', 'biennial', 'triennial'].forEach(c => {
+        const btn = document.getElementById('wh-pill-' + c);
+        if (btn) btn.classList.toggle('active', c === cycle);
+    });
+    renderWhPrices();
+}
+
+function setWhCurrency(curr) {
+    currentWhCurrency = (curr === 'USD') ? 'USD' : 'BDT';
+    renderWhPrices();
+    fetch('{% url "set_currency" %}?currency=' + encodeURIComponent(currentWhCurrency), {
+        credentials: 'same-origin'
+    }).catch(() => {});
+}
+
+document.addEventListener('DOMContentLoaded', () => setWhCycle('annual'));
+</script>

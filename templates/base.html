@@ -243,21 +243,21 @@
                             <div>
                                 <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-2.5 mb-2">BDIX VPS</div>
                                 <div class="space-y-1">
-                                    <a href="{% url 'hosting_vps' %}?filter=bdix-nvme" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-brand-50 transition group/item">
+                                    <a href="{% url 'hosting_vps_category' category_slug='bdix-nvme' %}" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-brand-50 transition group/item">
                                         <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100 shrink-0 mt-0.5"><i class="fa-solid fa-microchip text-xs"></i></div>
                                         <div>
                                             <h4 class="text-xs font-bold text-slate-900 group-hover/item:text-brand-600">BDIX NVMe KVM VPS (Intel Xeon)</h4>
                                             <p class="text-[10px] text-slate-400">Fastest local NVMe KVM</p>
                                         </div>
                                     </a>
-                                    <a href="{% url 'hosting_vps' %}?filter=platinum" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-brand-50 transition group/item">
+                                    <a href="{% url 'hosting_vps_category' category_slug='bdix-platinum' %}" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-brand-50 transition group/item">
                                         <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center border border-indigo-100 shrink-0 mt-0.5"><i class="fa-solid fa-bolt text-xs"></i></div>
                                         <div>
                                             <h4 class="text-xs font-bold text-slate-900 group-hover/item:text-brand-600">BDIX NVMe KVM VPS (Platinum)</h4>
                                             <p class="text-[10px] text-slate-400">Intel Xeon Platinum NVMe</p>
                                         </div>
                                     </a>
-                                    <a href="{% url 'hosting_vps' %}?filter=bdix-vps" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-brand-50 transition group/item">
+                                    <a href="{% url 'hosting_vps_category' category_slug='bdix-managed' %}" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-brand-50 transition group/item">
                                         <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100 shrink-0 mt-0.5"><i class="fa-solid fa-shield-halved text-xs"></i></div>
                                         <div>
                                             <h4 class="text-xs font-bold text-slate-900 group-hover/item:text-brand-600">BDIX Managed VPS</h4>
@@ -271,21 +271,21 @@
                             <div>
                                 <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-2.5 mb-2">WINDOWS &amp; STORAGE</div>
                                 <div class="space-y-1">
-                                    <a href="{% url 'hosting_vps' %}?filter=bdix-rdp" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-brand-50 transition group/item">
+                                    <a href="{% url 'hosting_vps_category' category_slug='bdix-rdp' %}" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-brand-50 transition group/item">
                                         <div class="w-8 h-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center border border-sky-100 shrink-0 mt-0.5"><i class="fa-brands fa-windows text-xs"></i></div>
                                         <div>
                                             <h4 class="text-xs font-bold text-slate-900 group-hover/item:text-brand-600">BDIX NVMe Windows RDP VPS</h4>
                                             <p class="text-[10px] text-slate-400">NVMe remote desktop</p>
                                         </div>
                                     </a>
-                                    <a href="{% url 'hosting_vps' %}?filter=platinum-rdp" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-brand-50 transition group/item">
+                                    <a href="{% url 'hosting_vps_category' category_slug='bdix-platinum-rdp' %}" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-brand-50 transition group/item">
                                         <div class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center border border-purple-100 shrink-0 mt-0.5"><i class="fa-solid fa-desktop text-xs"></i></div>
                                         <div>
                                             <h4 class="text-xs font-bold text-slate-900 group-hover/item:text-brand-600">BDIX Platinum Windows RDP</h4>
                                             <p class="text-[10px] text-slate-400">Intel Xeon Platinum Windows RDP</p>
                                         </div>
                                     </a>
-                                    <a href="{% url 'hosting_vps' %}?filter=backup" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-brand-50 transition group/item">
+                                    <a href="{% url 'hosting_vps_category' category_slug='bdix-backup' %}" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-brand-50 transition group/item">
                                         <div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-100 shrink-0 mt-0.5"><i class="fa-solid fa-hard-drive text-xs"></i></div>
                                         <div>
                                             <h4 class="text-xs font-bold text-slate-900 group-hover/item:text-brand-600">BDIX Backup / Storage Server</h4>
@@ -299,28 +299,28 @@
                             <div>
                                 <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400 px-2.5 mb-2">INTERNATIONAL</div>
                                 <div class="space-y-1">
-                                    <a href="{% url 'hosting_vps' %}?filter=usa-kvm" class="flex items-start gap-3 p-2 rounded-xl hover:bg-brand-50 transition group/item">
+                                    <a href="{% url 'hosting_vps_category' category_slug='usa-kvm' %}" class="flex items-start gap-3 p-2 rounded-xl hover:bg-brand-50 transition group/item">
                                         <div class="w-7 h-7 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100 shrink-0 mt-0.5"><i class="fa-solid fa-globe text-xs"></i></div>
                                         <div>
                                             <h4 class="text-xs font-bold text-slate-900 group-hover/item:text-brand-600">AMD EPYC KVM VPS (USA)</h4>
                                             <p class="text-[10px] text-slate-400">AMD EPYC NVMe, United States</p>
                                         </div>
                                     </a>
-                                    <a href="{% url 'hosting_vps' %}?filter=usa-rdp" class="flex items-start gap-3 p-2 rounded-xl hover:bg-brand-50 transition group/item">
+                                    <a href="{% url 'hosting_vps_category' category_slug='usa-rdp' %}" class="flex items-start gap-3 p-2 rounded-xl hover:bg-brand-50 transition group/item">
                                         <div class="w-7 h-7 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center border border-rose-100 shrink-0 mt-0.5"><i class="fa-solid fa-wave-square text-xs"></i></div>
                                         <div>
                                             <h4 class="text-xs font-bold text-slate-900 group-hover/item:text-brand-600">USA AMD EPYC Windows RDP</h4>
                                             <p class="text-[10px] text-slate-400">US Windows remote desktop</p>
                                         </div>
                                     </a>
-                                    <a href="{% url 'hosting_vps' %}?filter=uk" class="flex items-start gap-3 p-2 rounded-xl hover:bg-brand-50 transition group/item">
+                                    <a href="{% url 'hosting_vps_category' category_slug='uk-kvm' %}" class="flex items-start gap-3 p-2 rounded-xl hover:bg-brand-50 transition group/item">
                                         <div class="w-7 h-7 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center border border-teal-100 shrink-0 mt-0.5"><i class="fa-solid fa-server text-xs"></i></div>
                                         <div>
                                             <h4 class="text-xs font-bold text-slate-900 group-hover/item:text-brand-600">UK AMD EPYC KVM VPS</h4>
                                             <p class="text-[10px] text-slate-400">Coventry, United Kingdom</p>
                                         </div>
                                     </a>
-                                    <a href="{% url 'hosting_vps' %}?filter=nl" class="flex items-start gap-3 p-2 rounded-xl hover:bg-brand-50 transition group/item">
+                                    <a href="{% url 'hosting_vps_category' category_slug='netherlands-kvm' %}" class="flex items-start gap-3 p-2 rounded-xl hover:bg-brand-50 transition group/item">
                                         <div class="w-7 h-7 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center border border-orange-100 shrink-0 mt-0.5"><i class="fa-solid fa-network-wired text-xs"></i></div>
                                         <div>
                                             <h4 class="text-xs font-bold text-slate-900 group-hover/item:text-brand-600">Netherlands AMD EPYC KVM</h4>

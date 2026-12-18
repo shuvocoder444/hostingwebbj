@@ -151,68 +151,103 @@ def hosting_reseller_view(request):
     })
 
 
+from django.http import Http404
+
 _VPS_FILTER_RULES = {
     'bdix-nvme': {
         'title': 'BDIX NVMe KVM VPS (Intel Xeon)',
+        'badge': 'BDIX NVMe KVM',
+        'subtitle': 'Fastest local NVMe KVM virtual servers in Bangladesh with 1–10 Gbps BDIX peering and 1 Free Dedicated IPv4.',
         'include': ('bdix nvme vps',),
         'exclude': ('platinum', 'rdp'),
     },
-    'platinum': {
-        'title': 'BDIX NVMe KVM VPS (Intel Platinum)',
+    'bdix-platinum': {
+        'title': 'BDIX NVMe KVM VPS (Platinum)',
+        'badge': 'Intel Xeon Platinum',
+        'subtitle': 'Enterprise Intel Xeon Platinum NVMe KVM instances for demanding databases, high-traffic stores, and SaaS.',
         'include': ('bdix nvme platinum vps',),
         'exclude': ('rdp',),
     },
-    'bdix-vps': {
+    'bdix-managed': {
         'title': 'BDIX Managed VPS',
+        'badge': 'Managed BDIX VPS',
+        'subtitle': 'Fully managed Bangladesh KVM virtual servers — we handle setup, hardening, monitoring, and updates.',
         'include': ('bdix vps', 'bdix linux'),
         'exclude': ('nvme', 'rdp', 'platinum'),
     },
     'bdix-rdp': {
         'title': 'BDIX NVMe Windows RDP VPS',
+        'badge': 'BDIX Windows RDP',
+        'subtitle': 'Low-latency Windows Server 2022 / 2019 Remote Desktop VPS on pure NVMe storage in Bangladesh.',
         'include': ('bdix rdp', 'bdix nvme rdp'),
         'exclude': ('platinum',),
     },
-    'platinum-rdp': {
-        'title': 'BDIX Platinum Windows RDP VPS',
+    'bdix-platinum-rdp': {
+        'title': 'BDIX Platinum Windows RDP',
+        'badge': 'Platinum Windows RDP',
+        'subtitle': 'High-frequency Intel Xeon Platinum Windows RDP servers with dedicated Administrator access.',
         'include': ('bdix nvme platinum rdp',),
         'exclude': (),
     },
-    'backup': {
+    'bdix-backup': {
         'title': 'BDIX Backup / Storage Server',
+        'badge': 'BDIX Storage & Backup',
+        'subtitle': 'High-capacity 500 GB to 15 TB BDIX backup & archive servers with SFTP, Rsync, and SSH access.',
         'include': ('backup server',),
         'exclude': (),
     },
     'usa-kvm': {
         'title': 'AMD EPYC KVM VPS (USA)',
+        'badge': 'USA AMD EPYC KVM',
+        'subtitle': 'High-clock AMD EPYC NVMe KVM servers hosted in the United States with global low-latency transit.',
         'include': ('usa amd epyc kvm',),
         'exclude': ('rdp',),
     },
     'usa-rdp': {
-        'title': 'USA AMD EPYC Windows RDP VPS',
+        'title': 'USA AMD EPYC Windows RDP',
+        'badge': 'USA Windows RDP',
+        'subtitle': 'United States AMD EPYC Windows Server Remote Desktop VPS with full Administrator control.',
         'include': ('usa amd epyc kvm rdp', 'usa amd epyc rdp'),
         'exclude': (),
     },
-    'uk': {
+    'uk-kvm': {
         'title': 'UK AMD EPYC KVM VPS',
+        'badge': 'United Kingdom KVM',
+        'subtitle': 'AMD EPYC NVMe KVM virtual servers in Coventry, United Kingdom for UK & European audiences.',
         'include': ('uk amd epyc',),
         'exclude': (),
     },
-    'nl': {
-        'title': 'Netherlands AMD EPYC KVM VPS',
+    'netherlands-kvm': {
+        'title': 'Netherlands AMD EPYC KVM',
+        'badge': 'Netherlands KVM',
+        'subtitle': 'Privacy-focused AMD EPYC NVMe KVM servers in Amsterdam, Netherlands with Tier-1 EU routing.',
         'include': ('netherlands amd epyc',),
         'exclude': (),
     },
 }
 
+# Legacy query-param aliases -> canonical category slug
+_VPS_FILTER_ALIASES = {
+    'platinum': 'bdix-platinum',
+    'bdix-vps': 'bdix-managed',
+    'platinum-rdp': 'bdix-platinum-rdp',
+    'backup': 'bdix-backup',
+    'uk': 'uk-kvm',
+    'nl': 'netherlands-kvm',
+}
 
-def hosting_vps_view(request):
-    """Managed Cloud KVM VPS Hosting."""
+
+def _render_vps_page(request, filter_key: str):
     packages = get_packages_for_page('vps')
-    filter_key = (request.GET.get('filter') or '').strip().lower()
-    rule = _VPS_FILTER_RULES.get(filter_key)
+    canonical_key = _VPS_FILTER_ALIASES.get(filter_key, filter_key)
+    rule = _VPS_FILTER_RULES.get(canonical_key)
     page_title = 'Cloud VPS Hosting'
+    hero_badge = 'VPS plans'
+    hero_subtitle = 'Compare available VPS plans and review their listed resources, operating system options, access and management terms.'
     if rule:
         page_title = rule['title']
+        hero_badge = rule['badge']
+        hero_subtitle = rule['subtitle']
         inc = rule['include']
         exc = rule['exclude']
         seen_names = set()
@@ -227,9 +262,26 @@ def hosting_vps_view(request):
         packages = deduped
     return render(request, 'pages/hosting_vps.html', {
         'page_title': page_title,
+        'hero_badge': hero_badge,
+        'hero_subtitle': hero_subtitle,
         'packages': packages,
-        'active_filter': filter_key,
+        'active_filter': canonical_key,
     })
+
+
+def hosting_vps_view(request):
+    """Managed Cloud KVM VPS Hosting (all plans or ?filter=...)."""
+    filter_key = (request.GET.get('filter') or '').strip().lower()
+    return _render_vps_page(request, filter_key)
+
+
+def hosting_vps_category_view(request, category_slug):
+    """Dedicated page for each VPS/RDP/Backup sub-menu category."""
+    slug = (category_slug or '').strip().lower()
+    canonical = _VPS_FILTER_ALIASES.get(slug, slug)
+    if canonical not in _VPS_FILTER_RULES:
+        raise Http404("VPS category not found.")
+    return _render_vps_page(request, canonical)
 
 
 def terms_of_service_view(request):
